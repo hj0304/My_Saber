@@ -153,7 +153,7 @@
 </div>
 <script>
     // 1. Django에서 보낸 데이터 받기
-    const matrixData = JSON.parse('{{ matrix_json|safe }}');
+    const matrixData = JSON.parse('{{ matrix_json|escapejs }}');
     
     // 2. 초기화 및 헬퍼 함수
     function getWinRate(ip, runs) {

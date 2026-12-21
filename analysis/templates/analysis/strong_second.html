@@ -15,7 +15,6 @@
             
             <div class="flex space-x-2">
                 <button id="btn-mlb" class="px-5 py-2 rounded-lg font-bold transition text-sm shadow-md bg-primary text-white" onclick="setLeague('mlb')">MLB</button>
-                <button id="btn-kbo" class="px-5 py-2 rounded-lg font-bold transition text-sm bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300" onclick="setLeague('kbo')">KBO</button>
             </div>
 
             <div class="flex space-x-4 w-full md:w-auto">
@@ -110,19 +109,6 @@
 
     function setLeague(league) {
         currentLeague = league;
-        
-        const btnMlb = document.getElementById('btn-mlb');
-        const btnKbo = document.getElementById('btn-kbo');
-        const activeClass = "bg-primary text-white shadow-md";
-        const inactiveClass = "bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300";
-
-        if (league === 'mlb') {
-            btnMlb.className = `px-5 py-2 rounded-lg font-bold transition text-sm ${activeClass}`;
-            btnKbo.className = `px-5 py-2 rounded-lg font-bold transition text-sm ${inactiveClass}`;
-        } else {
-            btnMlb.className = `px-5 py-2 rounded-lg font-bold transition text-sm ${inactiveClass}`;
-            btnKbo.className = `px-5 py-2 rounded-lg font-bold transition text-sm ${activeClass}`;
-        }
 
         populateTeams();
         updateDashboard();
