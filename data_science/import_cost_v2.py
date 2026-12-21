@@ -1,6 +1,8 @@
 import os
 import django
+import glob
 import pandas as pd
+import re
 import sys
 import unicodedata
 
@@ -37,7 +39,9 @@ def clean_currency(value):
     return 0
 
 def import_data():
-    years = range(2020, 2026) 
+    # dollars_{batter|pitcher}_{year}.csv 파일이 있는 시즌 전부
+    years = sorted({int(re.search(r'_(\d{4})\.csv$', f).group(1))
+                    for f in glob.glob(os.path.join(DATA_DIR, 'dollars_*_*.csv'))})
     types = ['batter', 'pitcher']
     
     print("🗑️ 기존 데이터 삭제 중...")

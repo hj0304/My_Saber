@@ -8,7 +8,7 @@ class MlbPlayerCost(models.Model):
     )
 
     id = models.AutoField(primary_key=True)
-    year = models.IntegerField(db_index=True)      # 연도 (2020 ~ 2025)
+    year = models.IntegerField(db_index=True)      # 연도 (2020 ~)
     name = models.CharField(max_length=100, db_index=True) # 선수명
     team = models.CharField(max_length=50)         # 팀명
     player_type = models.CharField(max_length=10, choices=PLAYER_TYPES, default='batter') # 타자/투수 구분

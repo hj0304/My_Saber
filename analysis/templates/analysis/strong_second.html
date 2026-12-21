@@ -72,7 +72,7 @@
                         <span id="playerOps" class="text-xl font-bold">0.000</span>
                     </div>
                     <div>
-                        <span class="block text-xs opacity-60 uppercase text-yellow-300">Player wRC+</span>
+                        <span id="playerWrcLabel" class="block text-xs opacity-60 uppercase text-yellow-300">Player wRC+</span>
                         <span id="playerWrc" class="text-xl font-bold text-yellow-300">0</span>
                     </div>
                     <div>
@@ -83,6 +83,22 @@
             </div>
         </div>
     </div>
+
+    <div class="bg-white dark:bg-cardDark p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700">
+        <h3 class="text-xl font-bold mb-1">리그 전체: 타순 × 시즌 OPS</h3>
+        <p id="orderFinding" class="text-sm text-gray-600 dark:text-gray-400 mb-4"></p>
+        <div class="overflow-x-auto">
+            <table id="orderHeatmap" class="w-full text-center text-sm border-separate" style="border-spacing: 2px;"></table>
+        </div>
+        <p class="text-xs text-gray-500 mt-3">
+            * 각 칸은 30개 구단의 해당 타순 OPS 평균입니다. 색이 진할수록 그 시즌 안에서 OPS가 높은 타순이고, 테두리는 시즌 1위 타순입니다.
+        </p>
+    </div>
+
+    <p class="text-xs text-gray-500">
+        * 타순은 Statcast 투구 기록에서 직접 계산해 FanGraphs 타순별 기록과 대조했습니다.
+        '추정' 표시가 붙은 wRC+는 구장 보정 없이 wOBA로 추정한 값입니다 (FanGraphs 값과 평균 3 정도 차이).
+    </p>
 </div>
 
 
@@ -146,7 +162,7 @@
                 teamOpsTrend.push(data.team_ops);
                 teamMeta.push({
                     year: y,
-                    wrc: data.team_wrc,
+                    wrc: data.team_wrc + (data.wrc_estimated ? ' (추정)' : ''),
                     pa: data.team_pa
                 });
             } else {
@@ -237,6 +253,7 @@
             document.getElementById('playerTeam').innerText = `${selectedTeam} #${selectedOrder}`;
             document.getElementById('playerOps').innerText = playerData.player_ops.toFixed(3); // 개인 OPS
             document.getElementById('playerWrc').innerText = playerData.player_wrc;           // 개인 wRC+
+            document.getElementById('playerWrcLabel').innerText = playerData.wrc_estimated ? 'Player wRC+ (추정)' : 'Player wRC+';
             document.getElementById('playerGames').innerText = playerData.player_pa;            // 개인 PA
         } else {
             document.getElementById('playerName').innerText = "-";
@@ -246,6 +263,45 @@
             document.getElementById('playerGames').innerText = "-";
         }
     }
+
+    // --- C. 리그 전체 타순 × 시즌 히트맵 ---
+    function renderOrderHeatmap() {
+        if (!years.length) return;
+        const avgData = allData[currentLeague].avg_data;
+        const orders = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+        const opsOf = (y, o) => avgData[y]?.[o]?.ops ?? null;
+
+        // 시즌별 타순 순위 (OPS 내림차순)
+        const rankOf = {};
+        years.forEach(y => {
+            const sorted = orders.filter(o => opsOf(y, o) !== null).sort((a, b) => opsOf(y, b) - opsOf(y, a));
+            rankOf[y] = Object.fromEntries(sorted.map((o, i) => [o, i + 1]));
+        });
+
+        let html = '<thead><tr><th class="p-1 text-xs text-gray-500">타순</th>'
+            + years.map(y => `<th class="p-1 text-xs text-gray-500">${y}</th>`).join('') + '</tr></thead><tbody>';
+        orders.forEach(o => {
+            html += `<tr><td class="p-1 font-bold">${o}번</td>`;
+            years.forEach(y => {
+                const ops = opsOf(y, o);
+                if (ops === null) { html += '<td class="p-1 text-gray-400">-</td>'; return; }
+                const rank = rankOf[y][o];
+                const opacity = 0.1 + 0.8 * (9 - rank) / 8;  // 시즌 내 순위가 높을수록 진하게
+                const border = rank === 1 ? 'outline: 2px solid #3B82F6;' : '';
+                html += `<td class="p-1 rounded" style="background-color: rgba(59, 130, 246, ${opacity.toFixed(2)}); ${border}" title="${y}년 ${o}번: 9개 타순 중 ${rank}위">${ops.toFixed(3)}</td>`;
+            });
+            html += '</tr>';
+        });
+        document.getElementById('orderHeatmap').innerHTML = html + '</tbody>';
+
+        // 2번 타순의 순위 변화를 한 줄로
+        const first = years[0], last = years[years.length - 1];
+        const topCount = years.filter(y => rankOf[y][2] <= 2).length;
+        document.getElementById('orderFinding').innerText =
+            `2번 타순의 OPS 순위는 ${first}년 9개 타순 중 ${rankOf[first][2]}위에서 ${last}년 ${rankOf[last][2]}위로 올라왔습니다. `
+            + `${years.length}시즌 중 ${topCount}시즌에서 2위 안에 들었습니다.`;
+    }
+    renderOrderHeatmap();
 
     yearSelect.addEventListener('change', updateDashboard);
     teamSelect.addEventListener('change', updateDashboard);

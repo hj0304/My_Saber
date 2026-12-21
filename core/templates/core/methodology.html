@@ -1,0 +1,191 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto space-y-8 animate-fade-in-up">
+
+    <div class="text-center space-y-3">
+        <h1 class="text-4xl font-bold text-gray-900 dark:text-white">분석 방법과 검증</h1>
+        <p class="text-gray-600 dark:text-gray-400">
+            각 페이지의 숫자가 어떤 데이터에서, 어떤 계산으로 나왔고, 어떻게 확인했는지 정리했습니다.
+        </p>
+    </div>
+
+    <section class="bg-white dark:bg-cardDark p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 space-y-3">
+        <h2 class="text-xl font-bold">데이터</h2>
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+                <thead>
+                    <tr class="text-xs text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-gray-700">
+                        <th class="py-2 pr-4">출처</th>
+                        <th class="py-2 pr-4">내용</th>
+                        <th class="py-2">쓰이는 곳</th>
+                    </tr>
+                </thead>
+                <tbody class="text-gray-700 dark:text-gray-300">
+                    <tr class="border-b border-gray-100 dark:border-gray-800">
+                        <td class="py-2 pr-4 font-medium">MLB Statcast<br><span class="text-xs text-gray-500">(pybaseball로 수집)</span></td>
+                        <td class="py-2 pr-4">2016 시즌부터의 정규시즌 투구 전체. 투구 1개가 1행이며 시즌당 약 70만 행</td>
+                        <td class="py-2">강한 2번, 선발 메타, 샘플 사이즈, 피칭 시뮬레이터</td>
+                    </tr>
+                    <tr class="border-b border-gray-100 dark:border-gray-800">
+                        <td class="py-2 pr-4 font-medium">FanGraphs</td>
+                        <td class="py-2 pr-4">타순별 wRC+(2016~2025), 불펜 WPA·gmLI, 선수 가치(Dollars)</td>
+                        <td class="py-2">강한 2번, 불펜 지표, 선수 가치 지표</td>
+                    </tr>
+                    <tr>
+                        <td class="py-2 pr-4 font-medium">직접 정리한 자료</td>
+                        <td class="py-2 pr-4">KBO 불펜 기록, MLB 연봉(AAV)</td>
+                        <td class="py-2">불펜 지표, 선수 가치 지표</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="bg-white dark:bg-cardDark p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 space-y-3">
+        <h2 class="text-xl font-bold"><a href="{% url 'strong_second' %}" class="hover:text-primary">강한 2번 타자 &rarr;</a></h2>
+        <dl class="text-sm text-gray-700 dark:text-gray-300 space-y-3">
+            <div>
+                <dt class="font-bold text-gray-900 dark:text-white">방법</dt>
+                <dd>
+                    타순은 Statcast에 없어서 직접 계산합니다. 타순은 9명이 돌아가며 서고 대타는 교체된 선수의 자리를 그대로 잇기 때문에,
+                    한 팀의 경기 내 k번째 타석은 항상 ((k − 1) mod 9) + 1번 타순입니다.
+                    이렇게 타석마다 타순을 붙인 뒤 팀·타순별 OPS를 계산하고, 그 타순에 가장 많이 선 선수를 대표 선수로 표시합니다.
+                </dd>
+            </div>
+            <div>
+                <dt class="font-bold text-gray-900 dark:text-white">검증</dt>
+                <dd>
+                    FanGraphs 타순별 기록(2016~2025, 팀·타순 2,670칸)과 비교했습니다.
+                    타석 수는 96.3%의 칸에서 정확히 일치했고 차이가 나는 칸도 최대 3타석이었으며, OPS 차이는 평균 0.0009였습니다.
+                </dd>
+            </div>
+            <div>
+                <dt class="font-bold text-gray-900 dark:text-white">한계</dt>
+                <dd>
+                    wRC+는 구장 보정이 필요해 Statcast만으로는 계산할 수 없습니다. FanGraphs 값이 없는 칸은
+                    리그 평균 대비 wOBA로 추정하고 '추정'으로 표시합니다. 추정값은 FanGraphs 값과 평균 3 정도 차이가 나고,
+                    타자 친화 구장을 쓰는 팀은 실제보다 높게 나옵니다.
+                </dd>
+            </div>
+        </dl>
+    </section>
+
+    <section class="bg-white dark:bg-cardDark p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 space-y-3">
+        <h2 class="text-xl font-bold"><a href="{% url 'pitcher_meta' %}" class="hover:text-primary">선발 투수 메타 &rarr;</a></h2>
+        <dl class="text-sm text-gray-700 dark:text-gray-300 space-y-3">
+            <div>
+                <dt class="font-bold text-gray-900 dark:text-white">방법</dt>
+                <dd>
+                    경기마다 1회에 처음 던진 투수를 선발로 보고, 그 투수가 잡은 아웃 수(이닝, 반올림)와
+                    마운드에 있는 동안 내준 점수를 구합니다. 같은 (이닝, 실점) 조합의 등판을 모아 그 팀이 이긴 비율을 계산합니다.
+                </dd>
+            </div>
+            <div>
+                <dt class="font-bold text-gray-900 dark:text-white">한계</dt>
+                <dd>
+                    팀 승률이므로 타선의 득점 지원과 불펜의 영향이 섞여 있습니다. 투수 개인의 능력이 아니라
+                    '그런 등판이 나온 경기의 결과'로 읽어야 합니다. 경기 수가 적은 칸은 숫자가 크게 흔들립니다.
+                </dd>
+            </div>
+        </dl>
+    </section>
+
+    <section class="bg-white dark:bg-cardDark p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 space-y-3">
+        <h2 class="text-xl font-bold"><a href="{% url 'sample_size' %}" class="hover:text-primary">샘플 사이즈와 평균 회귀 &rarr;</a></h2>
+        <dl class="text-sm text-gray-700 dark:text-gray-300 space-y-3">
+            <div>
+                <dt class="font-bold text-gray-900 dark:text-white">방법</dt>
+                <dd>
+                    선수-시즌마다 첫 N개 표본을 홀수 번째와 짝수 번째로 나눠 두 절반의 상관을 구하고,
+                    Spearman-Brown 공식으로 전체 길이 기준 신뢰도로 보정합니다(반분 신뢰도).
+                    신뢰도가 N / (N + M) 꼴을 따른다고 보고 스탯별 M을 구하면, 표본 N개의 기록을 N / (N + M) 만큼만 믿고
+                    나머지를 리그 평균으로 채우는 평균 회귀 추정치를 만들 수 있습니다.
+                </dd>
+            </div>
+            <div>
+                <dt class="font-bold text-gray-900 dark:text-white">검증</dt>
+                <dd>
+                    계산 코드는 정답을 아는 가상 데이터(실력이 베타 분포를 따르는 선수들)로 이론값이 나오는지 테스트합니다.
+                    평균 회귀는 실제 데이터로도 확인했습니다. 시즌 전반기 기록으로 같은 선수의 후반기 기록을 예측하면,
+                    평균 회귀 추정치가 전반기 기록을 그대로 쓰는 것보다 오차가 작습니다(스탯별 결과는 해당 페이지의 표).
+                </dd>
+            </div>
+            <div>
+                <dt class="font-bold text-gray-900 dark:text-white">한계</dt>
+                <dd>
+                    한 시즌 안의 표본만 쓰기 때문에 600개가 넘는 구간은 볼 수 없습니다.
+                    회귀 상수 M은 검증에 쓴 것과 같은 시즌들에서 구했습니다(스탯당 숫자 1개).
+                </dd>
+            </div>
+        </dl>
+    </section>
+
+    <section class="bg-white dark:bg-cardDark p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 space-y-3">
+        <h2 class="text-xl font-bold"><a href="{% url 'pitch_tunnel' %}" class="hover:text-primary">피칭 시뮬레이터와 터널링 &rarr;</a></h2>
+        <dl class="text-sm text-gray-700 dark:text-gray-300 space-y-3">
+            <div>
+                <dt class="font-bold text-gray-900 dark:text-white">방법</dt>
+                <dd>
+                    Statcast는 투구마다 홈플레이트 50ft 앞에서의 속도와 가속도(vx0, vy0, vz0, ax, ay, az)를 제공합니다.
+                    이 값으로 등가속도 운동 방정식을 풀어 릴리스부터 홈플레이트까지의 궤적을 그립니다.
+                    터널링은 구종별 평균 궤적이 판단 지점(홈플레이트 23.8ft 앞)과 홈플레이트에서 각각 얼마나 떨어져 있는지로 계산합니다.
+                </dd>
+            </div>
+            <div>
+                <dt class="font-bold text-gray-900 dark:text-white">검증</dt>
+                <dd>
+                    화면에 그린 궤적이 홈플레이트를 지나는 위치를 Statcast 실측 위치(plate_x, plate_z)와 비교했습니다.
+                    오차는 평균 0.05인치 수준으로, 야구공 지름(약 2.9인치)의 2% 정도입니다.
+                    2026 시즌을 추가했을 때 이 검증에서 세로 오차가 약 1인치로 커졌는데, Statcast가 이 위치를 재는 평면이
+                    홈플레이트 앞면에서 중앙으로 바뀐 것이 원인이었습니다(ABS 존 도입). 그래서 판정과 터널링 계산은 투구의 시즌에 맞는 평면을 쓰며,
+                    그렇게 비교하면 2026 투구의 오차도 0.04인치입니다.
+                </dd>
+            </div>
+            <div>
+                <dt class="font-bold text-gray-900 dark:text-white">한계</dt>
+                <dd>
+                    터널링은 평균 궤적 기준이라 투수가 구종마다 다른 코스를 노리는 효과가 함께 들어 있습니다.
+                    타격 판정은 타이밍만 보는 단순한 모형입니다.
+                </dd>
+            </div>
+        </dl>
+    </section>
+
+    <section class="bg-white dark:bg-cardDark p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 space-y-3">
+        <h2 class="text-xl font-bold">
+            <a href="{% url 'relief_metrics' %}" class="hover:text-primary">불펜 지표</a> ·
+            <a href="{% url 'cost_effectiveness' %}" class="hover:text-primary">선수 가치 지표 &rarr;</a>
+        </h2>
+        <dl class="text-sm text-gray-700 dark:text-gray-300 space-y-3">
+            <div>
+                <dt class="font-bold text-gray-900 dark:text-white">방법</dt>
+                <dd>
+                    불펜 지표는 WPA(승리 확률 기여도)와 gmLI(등판 시점의 상황 중요도, 1.0이 평균)를 함께 보여줍니다.
+                    선수 가치 지표는 FanGraphs의 Dollars(WAR를 시장 가격으로 환산한 값)에서 연봉(AAV)을 뺀 잉여 가치를 계산합니다.
+                </dd>
+            </div>
+            <div>
+                <dt class="font-bold text-gray-900 dark:text-white">한계</dt>
+                <dd>
+                    두 페이지는 시즌별 상위 선수(불펜 MLB 30명·KBO 10명, 가치 30명)만 다룹니다.
+                    잘한 선수만 모은 표본이라 리그 전체에 대한 결론을 내릴 수는 없습니다.
+                </dd>
+            </div>
+        </dl>
+    </section>
+
+    <section class="bg-white dark:bg-cardDark p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 space-y-3">
+        <h2 class="text-xl font-bold">다시 만들기</h2>
+        <p class="text-sm text-gray-700 dark:text-gray-300">
+            새 시즌 수집부터 모든 분석 결과와 시뮬레이터 DB 재생성까지 명령 하나로 실행됩니다.
+        </p>
+        <pre class="text-sm bg-gray-100 dark:bg-gray-800 rounded-lg p-4 overflow-x-auto"><code>python manage.py refresh_data --year 2026
+python manage.py test</code></pre>
+        <p class="text-sm text-gray-700 dark:text-gray-300">
+            코드: <a href="https://github.com/hj0304/My_Saber" class="text-primary hover:underline">github.com/hj0304/My_Saber</a>
+        </p>
+    </section>
+
+</div>
+{% endblock %}

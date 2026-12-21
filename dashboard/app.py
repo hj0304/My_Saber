@@ -22,7 +22,8 @@ def load_summary():
 try:
     data = load_summary()
 
-    st.title("⚾ 2016-2025 MLB Statcast Data Overview")
+    seasons = sorted(data['years'])
+    st.title(f"⚾ {seasons[0]}-{seasons[-1]} MLB Statcast Data Overview")
     st.markdown("### 내가 수집한 데이터의 규모(Sample Size)를 확인합니다.")
 
     # 1. 핵심 지표 (Metric)

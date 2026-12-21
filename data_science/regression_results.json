@@ -1,0 +1,176 @@
+{
+    "seasons": [
+        2016,
+        2026
+    ],
+    "league_mean_season": 2026,
+    "min_half_sample": 50,
+    "stats": {
+        "Offense": {
+            "Swing%": {
+                "unit": "투구",
+                "m": 110,
+                "league_mean": 0.4753,
+                "players": 5059,
+                "rmse_raw": 0.0447,
+                "rmse_regressed": 0.0414,
+                "rmse_league": 0.0587
+            },
+            "Contact%": {
+                "unit": "스윙",
+                "m": 47,
+                "league_mean": 0.7714,
+                "players": 4493,
+                "rmse_raw": 0.0466,
+                "rmse_regressed": 0.0431,
+                "rmse_league": 0.0674
+            },
+            "Strikeout Rate": {
+                "unit": "PA",
+                "m": 54,
+                "league_mean": 0.2214,
+                "players": 3886,
+                "rmse_raw": 0.0509,
+                "rmse_regressed": 0.0472,
+                "rmse_league": 0.0681
+            },
+            "Walk Rate": {
+                "unit": "PA",
+                "m": 109,
+                "league_mean": 0.0859,
+                "players": 3886,
+                "rmse_raw": 0.0341,
+                "rmse_regressed": 0.0296,
+                "rmse_league": 0.0345
+            },
+            "Home Run Rate": {
+                "unit": "PA",
+                "m": 191,
+                "league_mean": 0.0303,
+                "players": 3886,
+                "rmse_raw": 0.0193,
+                "rmse_regressed": 0.0166,
+                "rmse_league": 0.0189
+            },
+            "AVG": {
+                "unit": "AB",
+                "m": 515,
+                "league_mean": 0.244,
+                "players": 3758,
+                "rmse_raw": 0.0514,
+                "rmse_regressed": 0.0411,
+                "rmse_league": 0.0428
+            },
+            "OBP": {
+                "unit": "PA",
+                "m": 360,
+                "league_mean": 0.3185,
+                "players": 3879,
+                "rmse_raw": 0.0544,
+                "rmse_regressed": 0.0444,
+                "rmse_league": 0.0472
+            },
+            "SLG": {
+                "unit": "AB",
+                "m": 327,
+                "league_mean": 0.4005,
+                "players": 3758,
+                "rmse_raw": 0.1044,
+                "rmse_regressed": 0.0861,
+                "rmse_league": 0.0919
+            },
+            "ISO": {
+                "unit": "AB",
+                "m": 176,
+                "league_mean": 0.1565,
+                "players": 3758,
+                "rmse_raw": 0.0697,
+                "rmse_regressed": 0.0596,
+                "rmse_league": 0.0673
+            },
+            "Line Drive%": {
+                "unit": "타구",
+                "m": 491,
+                "league_mean": 0.2358,
+                "players": 3381,
+                "rmse_raw": 0.0534,
+                "rmse_regressed": 0.0418,
+                "rmse_league": 0.0426
+            },
+            "Ground Ball%": {
+                "unit": "타구",
+                "m": 64,
+                "league_mean": 0.4237,
+                "players": 3381,
+                "rmse_raw": 0.0642,
+                "rmse_regressed": 0.0582,
+                "rmse_league": 0.0752
+            },
+            "Fly Ball%": {
+                "unit": "타구",
+                "m": 79,
+                "league_mean": 0.2672,
+                "players": 3381,
+                "rmse_raw": 0.0566,
+                "rmse_regressed": 0.051,
+                "rmse_league": 0.0618
+            },
+            "Popup%": {
+                "unit": "타구",
+                "m": 107,
+                "league_mean": 0.0733,
+                "players": 3381,
+                "rmse_raw": 0.034,
+                "rmse_regressed": 0.0297,
+                "rmse_league": 0.0342
+            }
+        },
+        "Pitching": {
+            "K/PA": {
+                "unit": "PA",
+                "m": 78,
+                "league_mean": 0.2214,
+                "players": 3999,
+                "rmse_raw": 0.0563,
+                "rmse_regressed": 0.0504,
+                "rmse_league": 0.0641
+            },
+            "BB/PA": {
+                "unit": "PA",
+                "m": 237,
+                "league_mean": 0.0859,
+                "players": 3999,
+                "rmse_raw": 0.0339,
+                "rmse_regressed": 0.0287,
+                "rmse_league": 0.0316
+            },
+            "HR/PA": {
+                "unit": "PA",
+                "m": 904,
+                "league_mean": 0.0303,
+                "players": 3999,
+                "rmse_raw": 0.0209,
+                "rmse_regressed": 0.0166,
+                "rmse_league": 0.0168
+            },
+            "GB%": {
+                "unit": "타구",
+                "m": 66,
+                "league_mean": 0.4237,
+                "players": 3381,
+                "rmse_raw": 0.0706,
+                "rmse_regressed": 0.065,
+                "rmse_league": 0.0866
+            },
+            "FB%": {
+                "unit": "타구",
+                "m": 102,
+                "league_mean": 0.2672,
+                "players": 3381,
+                "rmse_raw": 0.0604,
+                "rmse_regressed": 0.0526,
+                "rmse_league": 0.0613
+            }
+        }
+    }
+}

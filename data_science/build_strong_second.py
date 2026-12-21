@@ -1,119 +1,215 @@
 # data_science/build_strong_second.py
-import pandas as pd
-import os
+"""
+타순별 공격력 데이터 생성 -> analysis/data/strong_second_data.json
+
+Statcast 투구 데이터에서 타순을 직접 계산한다.
+타순은 순환하고 대타는 교체된 선수의 자리를 잇기 때문에,
+한 팀의 경기 내 k번째 타석은 항상 타순 ((k-1) % 9) + 1 이다.
+
+JSON에 이미 있는 칸(FanGraphs Splits Leaderboard에서 만든 값)은 그대로 두고,
+그 값과 Statcast 계산값을 비교해 방법을 검증한 뒤 JSON에 없는 칸만 채운다.
+(새 시즌 전체, 또는 원본 파일이 빠져 있던 기존 시즌의 타순)
+
+wRC+는 구장 보정이 필요해 Statcast만으로는 계산할 수 없다. 새로 채우는 칸은
+기존 칸의 (wOBA / 리그 wOBA) -> wRC+ 관계를 직선으로 맞춰 추정하고
+'wrc_estimated' 표시를 남긴다.
+"""
+import glob
 import json
+import os
+import re
+import sys
+import unicodedata
 
-# --------------------------------------------------------------------------------------
-# 1. 경로 설정
-# --------------------------------------------------------------------------------------
+import numpy as np
+import pandas as pd
+import requests
+
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
-BASE_DIR = os.path.dirname(CURRENT_DIR) # 프로젝트 루트
-DATA_DIR = os.path.join(BASE_DIR, 'analysis', 'data')
-OUTPUT_FILE = os.path.join(DATA_DIR, 'strong_second_data.json')
+sys.path.append(CURRENT_DIR)
+from calc_stabilization import HITS, NON_AB, NON_OBP, NON_PA, TOTAL_BASES
 
-TARGET_YEARS = list(range(2016, 2026))
+BASE_DIR = os.path.dirname(CURRENT_DIR)  # 프로젝트 루트
+STATCAST_DIR = os.path.join(BASE_DIR, 'simulation', 'data')
+OUTPUT_FILE = os.path.join(BASE_DIR, 'analysis', 'data', 'strong_second_data.json')
+
+LOAD_COLUMNS = ['game_pk', 'at_bat_number', 'pitch_number', 'inning_topbot', 'home_team', 'away_team',
+                'batter', 'events']
+
+# Statcast 팀 코드 -> 기존 JSON(FanGraphs)의 팀 코드
+TEAM_CODES = {'AZ': 'ARI', 'CWS': 'CHW', 'KC': 'KCR', 'SD': 'SDP', 'SF': 'SFG', 'TB': 'TBR', 'WSH': 'WSN'}
+
+# wOBA 선형 가중치 (근삿값, 전 시즌 공통). wRC+ 추정에는 리그 평균 대비 비율만 쓰므로 고정값으로 충분하다.
+# Statcast의 woba_value 컬럼은 실책 출루에도 값을 줘서 FanGraphs wRC+와 더 어긋나기 때문에 쓰지 않는다.
+WOBA_WEIGHTS = {'walk': 0.69, 'hit_by_pitch': 0.72, 'single': 0.88, 'double': 1.25, 'triple': 1.58, 'home_run': 2.03}
+# wOBA 분모(AB + BB - IBB + SF + HBP)에서 빠지는 타석
+NON_WOBA = ['intent_walk', 'sac_bunt', 'sac_bunt_double_play', 'catcher_interf']
+
+# 기존 연도와 비교했을 때 이보다 크게 어긋나면 저장하지 않고 멈춘다
+MAX_MEAN_OPS_DIFF = 0.002
+
+
+def assign_batting_order(df):
+    """투구 데이터를 타석 단위로 줄이고 공격 팀(team)과 타순(slot)을 붙인다."""
+    df = df.sort_values(['game_pk', 'at_bat_number', 'pitch_number'])
+    pa = df.groupby(['game_pk', 'at_bat_number'], sort=False).tail(1)
+    # 주자 아웃으로 이닝이 끝난 타석(truncated_pa)은 타순이 넘어가지 않으므로 제외
+    pa = pa[pa['events'].notna() & ~pa['events'].isin(NON_PA)].copy()
+
+    pa['team'] = np.where(pa['inning_topbot'] == 'Top', pa['away_team'], pa['home_team'])
+    pa['team'] = pa['team'].replace(TEAM_CODES)
+    pa['slot'] = pa.groupby(['game_pk', 'team']).cumcount() % 9 + 1
+    return pa
+
+
+def batting_lines(pa, by):
+    """타석 데이터를 by 기준으로 묶어 PA, OPS, wOBA를 계산한다."""
+    events = pa['events']
+    counts = pd.DataFrame({
+        'pa': 1,
+        'ab': ~events.isin(NON_AB),
+        'obp_pa': ~events.isin(NON_OBP),  # 출루율 분모 (AB + BB + HBP + SF)
+        'on_base': events.isin(HITS + ['walk', 'intent_walk', 'hit_by_pitch']),
+        'total_bases': events.map(TOTAL_BASES).fillna(0),
+        'woba_num': events.map(WOBA_WEIGHTS).fillna(0),
+        'woba_den': ~events.isin(NON_WOBA),
+    }, index=pa.index).astype(float)
+
+    lines = counts.groupby([pa[col] for col in by]).sum()
+    lines['ops'] = lines['on_base'] / lines['obp_pa'] + lines['total_bases'] / lines['ab']
+    lines['woba'] = lines['woba_num'] / lines['woba_den']
+    return lines
+
+
+def compute_year(year):
+    """한 시즌의 팀·타순별 기록, 타순별 최다 출장 선수 기록, 리그 wOBA를 계산한다."""
+    path = os.path.join(STATCAST_DIR, f'statcast_{year}.parquet')
+    pa = assign_batting_order(pd.read_parquet(path, columns=LOAD_COLUMNS))
+    if year < 2025:
+        # Statcast는 과거 시즌의 애슬레틱스도 ATH로 표기하지만 기존 JSON은 2024년까지 OAK
+        pa['team'] = pa['team'].replace({'ATH': 'OAK'})
+
+    teams = batting_lines(pa, ['team', 'slot'])
+
+    players = batting_lines(pa, ['team', 'slot', 'batter']).reset_index()
+    players = players.sort_values('pa', ascending=False).drop_duplicates(['team', 'slot'])
+    players = players.set_index(['team', 'slot'])
+
+    league_woba = pa['events'].map(WOBA_WEIGHTS).fillna(0).sum() / (~pa['events'].isin(NON_WOBA)).sum()
+    return teams, players, league_woba
+
+
+def fetch_player_names(player_ids):
+    """MLB Stats API로 선수 ID -> 이름을 조회한다. 기존 연도와 표기를 맞추려고 악센트는 뗀다."""
+    response = requests.get('https://statsapi.mlb.com/api/v1/people',
+                            params={'personIds': ','.join(str(int(i)) for i in player_ids)}, timeout=30)
+    response.raise_for_status()
+
+    names = {}
+    for person in response.json()['people']:
+        ascii_name = unicodedata.normalize('NFKD', person['fullName']).encode('ascii', 'ignore').decode()
+        names[person['id']] = ascii_name
+    return names
+
+
+def compare_with_existing(existing, computed):
+    """기존 JSON에 있는 연도의 값과 Statcast 계산값을 팀·타순 단위로 비교한다."""
+    rows = []
+    for team, by_year in existing['mlb_teams_data'].items():
+        for year, by_slot in by_year.items():
+            if int(year) not in computed:
+                continue
+            teams, _, league_woba = computed[int(year)]
+            for slot, old in by_slot.items():
+                key = (team, int(slot))
+                if key not in teams.index or old.get('wrc_estimated'):  # 이 스크립트가 채운 칸은 비교 대상이 아님
+                    continue
+                new = teams.loc[key]
+                rows.append({
+                    'pa_diff': new['pa'] - old['team_pa'],
+                    'ops_diff': new['ops'] - old['team_ops'],
+                    'relative_woba': new['woba'] / league_woba,
+                    'wrc': old['team_wrc'],
+                })
+    return pd.DataFrame(rows)
+
 
 def build_strong_second_data():
-    print("⚾ 강한 2번 타자 데이터 생성 시작...")
-    
-    mlb_data = {}
-    mlb_teams_set = set()
-    avg_data = {y: {} for y in TARGET_YEARS}
+    print("⚾ 타순별 공격력 데이터 생성 시작 (Statcast 기반)...")
 
-    suffixes = {1: '1st', 2: '2nd', 3: '3rd', 4: '4th', 
-                5: '5th', 6: '6th', 7: '7th', 8: '8th', 9: '9th'}
-    
-    # 데이터 처리 로직 (views.py에서 가져옴)
-    for folder_year in TARGET_YEARS:
-        print(f"   -> {folder_year}년 데이터 처리 중...")
-        for order, suffix in suffixes.items():
-            filename = f"Splits Leaderboard Data Batting {suffix}.csv"
-            stats_path = os.path.join(DATA_DIR, 'batting_order', str(folder_year), filename)
-            freq_path = os.path.join(DATA_DIR, 'frequency', str(folder_year), filename)
+    with open(OUTPUT_FILE, 'r', encoding='utf-8') as f:
+        output = json.load(f)
 
-            if not os.path.exists(stats_path) or not os.path.exists(freq_path):
-                continue
+    files = glob.glob(os.path.join(STATCAST_DIR, 'statcast_*.parquet'))
+    years = sorted(int(re.search(r'statcast_(\d{4})', f).group(1)) for f in files)
 
-            try:
-                # (1) 데이터 로드
-                df_stats = pd.read_csv(stats_path, encoding='utf-8-sig')
-                df_stats.columns = df_stats.columns.str.strip()
+    computed = {}
+    for year in years:
+        print(f"   -> {year}년 계산 중...")
+        computed[year] = compute_year(year)
 
-                df_freq = pd.read_csv(freq_path, encoding='utf-8-sig')
-                df_freq.columns = df_freq.columns.str.strip()
+    # 1) 검증: 기존 연도에서 Statcast 계산값이 FanGraphs 값을 재현하는지
+    check = compare_with_existing(output, computed)
+    if check.empty:
+        sys.exit("❌ FanGraphs 값이 있는 시즌(2016~2025)의 Statcast 파일이 없어 검증과 wRC+ 추정을 할 수 없습니다.")
+    print(f"🔎 기존 값과 비교 (팀·타순 {len(check):,}칸)")
+    print(f"   PA 일치: {(check['pa_diff'] == 0).mean() * 100:.1f}% (최대 차이 {check['pa_diff'].abs().max():.0f})")
+    print(f"   OPS 차이: 평균 {check['ops_diff'].abs().mean():.4f}, 최대 {check['ops_diff'].abs().max():.4f}")
+    if check['ops_diff'].abs().mean() > MAX_MEAN_OPS_DIFF:
+        sys.exit("❌ 기존 값과 차이가 커서 저장하지 않습니다. Statcast 컬럼이나 이벤트 정의가 바뀌었는지 확인하세요.")
 
-                # (2) 전처리
-                for col in ['OPS', 'wRC+', 'PA', 'Season']:
-                    if col in df_stats.columns:
-                        df_stats[col] = pd.to_numeric(df_stats[col], errors='coerce').fillna(0)
-                
-                for col in ['PA', 'OPS', 'wRC+']:
-                    if col in df_freq.columns:
-                        df_freq[col] = pd.to_numeric(df_freq[col], errors='coerce').fillna(0)
+    # 2) wRC+ 추정식: wRC+ = intercept + slope * (wOBA / 리그 wOBA)
+    slope, intercept = np.polyfit(check['relative_woba'], check['wrc'], 1)
+    estimate_error = (intercept + slope * check['relative_woba'] - check['wrc']).abs().mean()
+    print(f"   wRC+ 추정식: {intercept:.1f} + {slope:.1f} x (wOBA / 리그 wOBA), 평균 오차 {estimate_error:.1f}")
 
-                # (3) 대표 선수 추출
-                if not df_freq.empty and 'PA' in df_freq.columns:
-                    df_freq = df_freq.sort_values(by='PA', ascending=False)
-                    df_rep = df_freq.drop_duplicates(subset=['Tm'], keep='first').copy()
-                    
-                    rename_map = {'Name': 'PlayerName', 'PA': 'PlayerPA', 'OPS': 'PlayerOPS', 'wRC+': 'PlayerWRC'}
-                    rename_cols = {k: v for k, v in rename_map.items() if k in df_rep.columns}
-                    df_rep = df_rep.rename(columns=rename_cols)
-                else:
-                    df_rep = pd.DataFrame(columns=['Tm', 'PlayerName', 'PlayerPA', 'PlayerOPS', 'PlayerWRC'])
+    # 3) JSON에 없는 팀·타순 칸만 채운다
+    added = {}
+    for year in years:
+        teams, players, league_woba = computed[year]
+        year_key = str(year)
+        missing = [(team, slot) for team, slot in teams.index
+                   if str(slot) not in output['mlb_teams_data'].get(team, {}).get(year_key, {})]
+        if not missing:
+            continue
 
-                # (4) 병합
-                player_cols = [c for c in ['Tm', 'PlayerName', 'PlayerPA', 'PlayerOPS', 'PlayerWRC'] if c in df_rep.columns]
-                merged_df = pd.merge(df_stats, df_rep[player_cols], on='Tm', how='left')
+        names = fetch_player_names(players.loc[missing, 'batter'].unique())
 
-                # (5) 딕셔너리 구조화
-                for _, row in merged_df.iterrows():
-                    team = row['Tm']
-                    real_year = int(row['Season'])
-                    
-                    if real_year not in TARGET_YEARS: continue
+        def estimate_wrc(woba):
+            return round(float(intercept + slope * woba / league_woba), 1)
 
-                    if team not in mlb_data: mlb_data[team] = {}
-                    if real_year not in mlb_data[team]: mlb_data[team][real_year] = {}
-                    
-                    mlb_data[team][real_year][order] = {
-                        'team_ops': round(row['OPS'], 3),
-                        'team_wrc': round(row['wRC+'], 1) if 'wRC+' in row else 0.0,
-                        'team_pa': int(row['PA']) if 'PA' in row else 0,
-                        'player_name': row['PlayerName'] if pd.notna(row.get('PlayerName')) else "Unknown",
-                        'player_pa': int(row['PlayerPA']) if pd.notna(row.get('PlayerPA')) else 0,
-                        'player_ops': round(row['PlayerOPS'], 3) if pd.notna(row.get('PlayerOPS')) else 0.000,
-                        'player_wrc': round(row['PlayerWRC'], 1) if pd.notna(row.get('PlayerWRC')) else 0.0
-                    }
-                    mlb_teams_set.add(team)
+        for team, slot in missing:
+            line, player = teams.loc[(team, slot)], players.loc[(team, slot)]
+            output['mlb_teams_data'].setdefault(team, {}).setdefault(year_key, {})[str(slot)] = {
+                'team_ops': round(float(line['ops']), 3),
+                'team_wrc': estimate_wrc(line['woba']),
+                'team_pa': int(line['pa']),
+                'player_name': names.get(int(player['batter']), 'Unknown'),
+                'player_pa': int(player['pa']),
+                'player_ops': round(float(player['ops']), 3),
+                'player_wrc': estimate_wrc(player['woba']),
+                'wrc_estimated': True,
+            }
 
-                # (6) 평균 데이터
-                if not df_stats.empty:
-                    current_file_year = int(df_stats['Season'].mode()[0])
-                    if current_file_year in TARGET_YEARS:
-                        if order not in avg_data[current_file_year]:
-                            avg_data[current_file_year][order] = {}
-                        
-                        avg_data[current_file_year][order] = {
-                            'ops': round(df_stats['OPS'].mean(), 3),
-                            'wrc_plus': round(df_stats['wRC+'].mean(), 1) if 'wRC+' in df_stats.columns else 0.0
-                        }
+        year_avg = output['mlb_avg'].setdefault(year_key, {})
+        for slot, group in teams.reset_index().groupby('slot'):
+            if str(slot) not in year_avg:
+                year_avg[str(slot)] = {
+                    'ops': round(float(group['ops'].mean()), 3),
+                    'wrc_plus': round(float(group['woba'].map(estimate_wrc).mean()), 1),
+                    'wrc_estimated': True,
+                }
 
-            except Exception as e:
-                print(f"[Error] {folder_year}년 {order}순 처리 중: {e}")
+        added[year] = len(missing)
+        print(f"   -> {year}년: 팀·타순 {len(missing)}칸 추가")
 
-    # (7) 결과 저장
-    output_data = {
-        'mlb_teams_data': mlb_data,
-        'mlb_avg': avg_data,
-        'mlb_team_list': sorted(list(mlb_teams_set))
-    }
+    output['mlb_team_list'] = sorted(output['mlb_teams_data'].keys())
 
-    os.makedirs(DATA_DIR, exist_ok=True)
     with open(OUTPUT_FILE, 'w', encoding='utf-8') as f:
-        json.dump(output_data, f, indent=4)
+        json.dump(output, f, indent=4)
 
-    print(f"✅ 데이터 생성 완료: {OUTPUT_FILE}")
+    print(f"✅ 저장 완료: {OUTPUT_FILE} (추가: {added or '없음'})")
+
 
 if __name__ == "__main__":
     build_strong_second_data()
