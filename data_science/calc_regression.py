@@ -7,6 +7,8 @@
 2) 실력 추정: 표본 N개의 관측값을 N / (N + M) 만큼만 믿고 나머지는 리그 평균으로 채운다.
 3) 검증: 시즌 전반기 기록으로 같은 선수의 후반기 기록을 예측했을 때,
    평균 회귀를 적용한 값이 전반기 기록 그대로 쓰는 것보다 오차가 작은지 확인한다.
+4) 다음 시즌 예측: 직전 3시즌 기록을 최근일수록 크게 보고(가중 평균) 평균 회귀를 적용한 값으로
+   다음 시즌 기록을 예측해, 작년 기록을 그대로 쓰는 방법들과 오차를 비교한다.
 
 calc_stabilization.py를 먼저 실행해야 한다.
 """
@@ -26,6 +28,12 @@ STABILIZATION_FILE = os.path.join(current_dir, 'stabilization_results_v2.csv')
 OUTPUT_FILE = os.path.join(current_dir, 'regression_results.json')
 
 MIN_HALF_SAMPLE = 50  # 검증에 넣는 선수-시즌: 전반기·후반기 표본이 각각 이 이상
+
+# 다음 시즌 예측
+PLAYER_COLS = {'Offense': 'batter', 'Pitching': 'pitcher'}
+PROJECTION_WEIGHTS = (1.0, 0.8, 0.6)  # 직전 시즌, 2년 전, 3년 전의 가중치. Marcel 예측법의 5:4:3과 같은 비율
+MIN_TARGET_SAMPLE = 200  # 예측 검증에 넣는 선수: 예측 대상 시즌의 표본이 이 이상이고
+MIN_LAST_SAMPLE = 100    # 직전 시즌의 표본이 이 이상 ('작년 기록 그대로'와 비교하려면 작년 기록이 필요하다)
 
 
 def estimate_regression_constant(sample_sizes, reliabilities):
@@ -72,6 +80,53 @@ def validate_first_to_second_half(events, id_col, value_col, m):
     }
 
 
+def project_season(totals, target, m):
+    """
+    직전 3시즌 기록으로 target 시즌 기록을 예측하는 네 가지 방법의 값을 선수별로 돌려준다.
+
+    totals: 선수·시즌별 합계 (index: (선수, 시즌), columns: sum, count)
+    - last: 직전 시즌 기록 그대로
+    - weighted: 최근 시즌일수록 크게 본 3시즌 가중 평균
+    - league: 같은 가중치로 구한 리그 평균
+    - projection: 가중 평균을 표본 크기에 따라 리그 평균 쪽으로 당긴 값 (가중 평균 + 평균 회귀)
+    """
+    num = totals['sum'].unstack(fill_value=0)
+    den = totals['count'].unstack(fill_value=0)
+    history = [(weight, target - back) for back, weight in enumerate(PROJECTION_WEIGHTS, start=1)
+               if target - back in den]
+
+    weighted_num = sum(weight * num[year] for weight, year in history)
+    weighted_den = sum(weight * den[year] for weight, year in history)
+    league = weighted_num.sum() / weighted_den.sum()
+    weighted = weighted_num / weighted_den  # 지난 3시즌 기록이 없는 선수는 NaN
+
+    return pd.DataFrame({
+        'last': num[target - 1] / den[target - 1],
+        'weighted': weighted,
+        'league': league,
+        'projection': regress_to_mean(weighted.fillna(league), weighted_den, m, league),
+        'actual': num[target] / den[target],
+        'n_actual': den[target],
+        'n_last': den[target - 1],
+    })
+
+
+def projection_errors(projections):
+    """project_season 결과에서 예측 대상 시즌과 직전 시즌에 충분히 뛴 선수만 골라 방법별 오차(RMSE)를 구한다."""
+    table = projections[(projections['n_actual'] >= MIN_TARGET_SAMPLE) & (projections['n_last'] >= MIN_LAST_SAMPLE)]
+
+    def rmse(method):
+        return round(float(np.sqrt(((table[method] - table['actual']) ** 2).mean())), 4)
+
+    return {
+        'players': int(len(table)),
+        'rmse_last': rmse('last'),
+        'rmse_weighted': rmse('weighted'),
+        'rmse_league': rmse('league'),
+        'rmse_projection': rmse('projection'),
+    }
+
+
 def calculate_regression():
     reliability = pd.read_csv(STABILIZATION_FILE)
 
@@ -85,6 +140,8 @@ def calculate_regression():
     game_date = pd.to_datetime(df['game_date'])
     df['second_half'] = game_date > game_date.groupby(df['game_year']).transform('median')
     latest_year = df['game_year'].max()
+    # 직전 3시즌이 모두 있는 시즌만 예측 대상으로 삼는다
+    targets = [int(year) for year in sorted(df['game_year'].unique()) if year - len(PROJECTION_WEIGHTS) >= df['game_year'].min()]
 
     stats = {}
     for category, metrics in STATS_MAP.items():
@@ -101,6 +158,13 @@ def calculate_regression():
             m = estimate_regression_constant(curve['pa'], curve['correlation'])
             result = validate_first_to_second_half(events, id_col, val_col, m)
 
+            totals = events.groupby([PLAYER_COLS[category], 'game_year'])[val_col].agg(['sum', 'count'])
+            by_target = {target: project_season(totals, target, m) for target in targets}
+            projection = {
+                'latest': projection_errors(by_target[targets[-1]]),
+                'all': projection_errors(pd.concat(by_target.values())),
+            }
+
             stats[category][stat_name] = {
                 'unit': unit,
                 'm': round(m),
@@ -109,14 +173,23 @@ def calculate_regression():
                 'rmse_raw': round(result['rmse_raw'], 4),
                 'rmse_regressed': round(result['rmse_regressed'], 4),
                 'rmse_league': round(result['rmse_league'], 4),
+                'projection': projection,
             }
             print(f"   📊 [{category}] {stat_name}: M={m:.0f} | 전반기 그대로 {result['rmse_raw']:.4f} "
                   f"-> 평균 회귀 {result['rmse_regressed']:.4f} (리그 평균만 {result['rmse_league']:.4f})")
+            latest = projection['latest']
+            print(f"      {targets[-1]} 예측: 작년 그대로 {latest['rmse_last']:.4f} | 3시즌 가중 {latest['rmse_weighted']:.4f} "
+                  f"| 리그 평균 {latest['rmse_league']:.4f} -> 가중 + 평균 회귀 {latest['rmse_projection']:.4f} ({latest['players']}명)")
 
     output = {
         'seasons': [int(df['game_year'].min()), int(latest_year)],
         'league_mean_season': int(latest_year),
         'min_half_sample': MIN_HALF_SAMPLE,
+        'projection': {
+            'targets': [targets[0], targets[-1]],
+            'min_target_sample': MIN_TARGET_SAMPLE,
+            'min_last_sample': MIN_LAST_SAMPLE,
+        },
         'stats': stats,
     }
     with open(OUTPUT_FILE, 'w', encoding='utf-8') as f:

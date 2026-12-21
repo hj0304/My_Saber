@@ -82,6 +82,17 @@
             (각 {{ min_cell_games }}경기 이상인 칸끼리 비교)
         </p>
         {% endif %}
+        {% if effects %}
+        <p class="text-sm mb-6 p-4 rounded-xl bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-300">
+            <strong>📌 검증: 강한 팀의 선발이라서 그런 것은 아닐까?</strong>
+            강팀 선발은 오래 던지면서 타선 지원도 많이 받으므로, 위 차이가 투수가 아니라 팀 전력에서 나온 것일 수 있습니다.
+            표 범위의 등판 {{ effects.starts|intcomma }}건에 로지스틱 회귀를 적용해 보면, 아무것도 통제하지 않았을 때
+            1실점 감소는 {{ effects.unadjusted.run|floatformat:1 }}%p, 1이닝 추가는 {{ effects.unadjusted.inning|floatformat:1 }}%p입니다.
+            자기 팀과 상대 팀의 시즌 승률(해당 경기 제외), 홈 경기 여부를 통제해도
+            {{ effects.adjusted.run|floatformat:1 }}%p와 {{ effects.adjusted.inning|floatformat:1 }}%p로 거의 그대로입니다.
+            즉 위에서 본 차이는 팀 전력 차이로는 설명되지 않습니다.
+        </p>
+        {% endif %}
 
         <div class="overflow-x-auto">
             <table class="w-full text-center border-collapse">

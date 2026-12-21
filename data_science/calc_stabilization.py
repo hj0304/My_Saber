@@ -14,6 +14,7 @@ LOAD_COLUMNS = ['game_date', 'game_pk', 'at_bat_number', 'pitch_number', 'game_y
 
 THRESHOLDS = range(50, 601, 50)  # 구간 설정 (50 ~ 600)
 MIN_PLAYERS = 50                 # 선수-시즌이 이보다 적은 구간은 건너뜀
+BOOTSTRAP_ROUNDS = 500           # 신뢰 구간을 구할 때 선수를 다시 뽑는 횟수
 
 SWINGS = ['foul', 'foul_bunt', 'foul_tip', 'hit_into_play', 'swinging_strike', 'swinging_strike_blocked', 'missed_bunt']
 CONTACTS = ['foul', 'foul_bunt', 'foul_tip', 'hit_into_play']
@@ -29,29 +30,58 @@ NON_AB = ['walk', 'intent_walk', 'hit_by_pitch', 'sac_fly', 'sac_fly_double_play
 NON_OBP = ['sac_bunt', 'sac_bunt_double_play', 'catcher_interf']
 
 
-def split_half_reliability(df, id_col, value_col, n):
+def split_halves(df, id_col, value_col, n):
     """
-    표본 n개 시점의 반분 신뢰도(Spearman-Brown 보정)를 계산한다.
+    표본 n개 시점의 반분 신뢰도를 구하기 위해 선수별 기록을 두 절반으로 나눈다.
 
     df는 분모가 되는 이벤트 1건이 1행이고, 선수별로 시간순 정렬되어 있어야 한다.
     이벤트가 n개 이상인 선수만 골라 각자의 '첫 n개'만 사용하고,
-    홀수 번째 / 짝수 번째로 n/2개씩 나눠 두 절반 사이의 상관을 구한다.
+    홀수 번째 / 짝수 번째로 n/2개씩 나눈다.
 
-    반환: (신뢰도, 분석에 쓰인 선수 수)
+    반환: 선수별 두 절반의 평균 (행: 선수, 열: 0과 1)
     """
     seq = df.groupby(id_col).cumcount()
     size = df.groupby(id_col)[value_col].transform('size')
     use = (size >= n) & (seq < n)
 
     sample = df.loc[use, [id_col, value_col]].assign(half=seq[use] % 2)
-    halves = sample.groupby([id_col, 'half'])[value_col].mean().unstack()
+    return sample.groupby([id_col, 'half'])[value_col].mean().unstack()
+
+
+def spearman_brown(r):
+    """절반 길이끼리의 상관을 전체 길이의 신뢰도로 보정한다. (스피어만-브라운 공식)"""
+    return (2 * r) / (1 + r)
+
+
+def split_half_reliability(df, id_col, value_col, n):
+    """
+    표본 n개 시점의 반분 신뢰도(Spearman-Brown 보정)를 계산한다. 나누는 방법은 split_halves 참고.
+
+    반환: (신뢰도, 분석에 쓰인 선수 수)
+    """
+    halves = split_halves(df, id_col, value_col, n)
 
     if len(halves) < 3:  # 2명 이하면 상관이 항상 ±1이라 의미가 없음
         return np.nan, len(halves)
 
-    r = halves[0].corr(halves[1])
-    r_corrected = (2 * r) / (1 + r)  # 스피어만-브라운 보정 (절반 길이 -> 전체 길이)
-    return r_corrected, len(halves)
+    return spearman_brown(halves[0].corr(halves[1])), len(halves)
+
+
+def bootstrap_interval(halves, rounds=BOOTSTRAP_ROUNDS):
+    """
+    반분 신뢰도의 95% 구간 (하한, 상한). 분석 대상 선수를 복원 추출로 다시 뽑아 신뢰도를 반복 계산한다.
+    halves는 split_halves의 결과.
+    """
+    rng = np.random.default_rng(0)
+    first, second = halves[0].to_numpy(), halves[1].to_numpy()
+
+    draws = []
+    for _ in range(rounds):
+        picked = rng.integers(0, len(first), len(first))
+        draws.append(spearman_brown(np.corrcoef(first[picked], second[picked])[0, 1]))
+
+    low, high = np.percentile(draws, [2.5, 97.5])
+    return float(low), float(high)
 
 
 def prepare(df):
@@ -143,9 +173,13 @@ def calculate_correlations():
             target_df = df[df[filter_col]] if filter_col else df
 
             for threshold in THRESHOLDS:
-                r_corrected, n_players = split_half_reliability(target_df, id_col, val_col, threshold)
+                halves = split_halves(target_df, id_col, val_col, threshold)
+                n_players = len(halves)
+                if n_players < MIN_PLAYERS: continue
 
-                if n_players < MIN_PLAYERS or pd.isna(r_corrected): continue
+                r_corrected = spearman_brown(halves[0].corr(halves[1]))
+                if pd.isna(r_corrected): continue
+                ci_low, ci_high = bootstrap_interval(halves)
 
                 results.append({
                     'category': category,
@@ -153,7 +187,9 @@ def calculate_correlations():
                     'pa': threshold,
                     'correlation': round(r_corrected, 3),
                     'unit': unit,
-                    'n_players': n_players
+                    'n_players': n_players,
+                    'ci_low': round(ci_low, 3),
+                    'ci_high': round(ci_high, 3),
                 })
 
     # 저장

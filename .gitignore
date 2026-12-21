@@ -36,6 +36,7 @@ data_science/*.csv
 # 안정화 분석 결과는 직접 계산한 작은 파일이라 추적 (샘플 사이즈 페이지가 읽음)
 !data_science/stabilization_results_v2.csv
 !data_science/regression_results.json
+!data_science/tunneling_results.json
 data_science/*.xlsx
 
 

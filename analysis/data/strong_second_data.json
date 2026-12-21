@@ -408,12 +408,12 @@
                 },
                 "5": {
                     "team_ops": 0.785,
-                    "team_wrc": 109.1,
+                    "team_wrc": 108.2,
                     "team_pa": 254,
                     "player_name": "Shohei Ohtani",
                     "player_pa": 83,
                     "player_ops": 0.686,
-                    "player_wrc": 84.9,
+                    "player_wrc": 83.9,
                     "wrc_estimated": true
                 }
             },
@@ -835,92 +835,92 @@
             "2026": {
                 "1": {
                     "team_ops": 0.739,
-                    "team_wrc": 105.8,
+                    "team_wrc": 107.3,
                     "team_pa": 741,
                     "player_name": "Zach Neto",
                     "player_pa": 646,
                     "player_ops": 0.75,
-                    "player_wrc": 107.5,
+                    "player_wrc": 109.0,
                     "wrc_estimated": true
                 },
                 "2": {
                     "team_ops": 0.789,
-                    "team_wrc": 120.1,
+                    "team_wrc": 121.6,
                     "team_pa": 728,
                     "player_name": "Mike Trout",
                     "player_pa": 634,
                     "player_ops": 0.803,
-                    "player_wrc": 123.9,
+                    "player_wrc": 125.3,
                     "wrc_estimated": true
                 },
                 "3": {
                     "team_ops": 0.749,
-                    "team_wrc": 107.4,
+                    "team_wrc": 108.9,
                     "team_pa": 718,
                     "player_name": "Nolan Schanuel",
                     "player_pa": 297,
                     "player_ops": 0.744,
-                    "player_wrc": 106.5,
+                    "player_wrc": 108.0,
                     "wrc_estimated": true
                 },
                 "4": {
                     "team_ops": 0.706,
-                    "team_wrc": 94.7,
+                    "team_wrc": 96.1,
                     "team_pa": 699,
                     "player_name": "Jorge Soler",
                     "player_pa": 344,
                     "player_ops": 0.65,
-                    "player_wrc": 80.0,
+                    "player_wrc": 81.4,
                     "wrc_estimated": true
                 },
                 "5": {
                     "team_ops": 0.598,
-                    "team_wrc": 67.6,
+                    "team_wrc": 68.9,
                     "team_pa": 678,
                     "player_name": "Moises Ballesteros",
                     "player_pa": 113,
                     "player_ops": 0.612,
-                    "player_wrc": 72.1,
+                    "player_wrc": 73.4,
                     "wrc_estimated": true
                 },
                 "6": {
                     "team_ops": 0.636,
-                    "team_wrc": 75.2,
+                    "team_wrc": 76.5,
                     "team_pa": 660,
                     "player_name": "Jo Adell",
                     "player_pa": 177,
                     "player_ops": 0.699,
-                    "player_wrc": 91.7,
+                    "player_wrc": 93.0,
                     "wrc_estimated": true
                 },
                 "7": {
                     "team_ops": 0.657,
-                    "team_wrc": 82.3,
+                    "team_wrc": 83.6,
                     "team_pa": 642,
                     "player_name": "Josh Lowe",
                     "player_pa": 172,
                     "player_ops": 0.703,
-                    "player_wrc": 92.3,
+                    "player_wrc": 93.7,
                     "wrc_estimated": true
                 },
                 "8": {
                     "team_ops": 0.608,
-                    "team_wrc": 68.2,
+                    "team_wrc": 69.5,
                     "team_pa": 623,
                     "player_name": "Logan O'Hoppe",
                     "player_pa": 159,
                     "player_ops": 0.525,
-                    "player_wrc": 46.6,
+                    "player_wrc": 47.9,
                     "wrc_estimated": true
                 },
                 "9": {
                     "team_ops": 0.596,
-                    "team_wrc": 65.4,
+                    "team_wrc": 66.7,
                     "team_pa": 600,
                     "player_name": "Adam Frazier",
                     "player_pa": 118,
                     "player_ops": 0.693,
-                    "player_wrc": 94.4,
+                    "player_wrc": 95.8,
                     "wrc_estimated": true
                 }
             }
@@ -1333,12 +1333,12 @@
                 },
                 "5": {
                     "team_ops": 0.865,
-                    "team_wrc": 133.5,
+                    "team_wrc": 133.3,
                     "team_pa": 245,
                     "player_name": "Pedro Severino",
                     "player_pa": 66,
                     "player_ops": 0.618,
-                    "player_wrc": 64.1,
+                    "player_wrc": 63.7,
                     "wrc_estimated": true
                 }
             },
@@ -1760,92 +1760,92 @@
             "2026": {
                 "1": {
                     "team_ops": 0.655,
-                    "team_wrc": 83.7,
+                    "team_wrc": 84.9,
                     "team_pa": 749,
                     "player_name": "Taylor Ward",
                     "player_pa": 305,
                     "player_ops": 0.704,
-                    "player_wrc": 101.3,
+                    "player_wrc": 102.5,
                     "wrc_estimated": true
                 },
                 "2": {
                     "team_ops": 0.824,
-                    "team_wrc": 127.9,
+                    "team_wrc": 129.3,
                     "team_pa": 728,
                     "player_name": "Gunnar Henderson",
                     "player_pa": 276,
                     "player_ops": 0.714,
-                    "player_wrc": 95.9,
+                    "player_wrc": 97.1,
                     "wrc_estimated": true
                 },
                 "3": {
                     "team_ops": 0.773,
-                    "team_wrc": 112.3,
+                    "team_wrc": 113.6,
                     "team_pa": 708,
                     "player_name": "Adley Rutschman",
                     "player_pa": 197,
                     "player_ops": 0.785,
-                    "player_wrc": 112.3,
+                    "player_wrc": 113.5,
                     "wrc_estimated": true
                 },
                 "4": {
                     "team_ops": 0.741,
-                    "team_wrc": 104.4,
+                    "team_wrc": 105.7,
                     "team_pa": 689,
                     "player_name": "Pete Alonso",
                     "player_pa": 298,
                     "player_ops": 0.808,
-                    "player_wrc": 121.1,
+                    "player_wrc": 122.4,
                     "wrc_estimated": true
                 },
                 "5": {
                     "team_ops": 0.672,
-                    "team_wrc": 83.8,
+                    "team_wrc": 85.0,
                     "team_pa": 673,
                     "player_name": "Samuel Basallo",
                     "player_pa": 243,
                     "player_ops": 0.65,
-                    "player_wrc": 75.5,
+                    "player_wrc": 76.6,
                     "wrc_estimated": true
                 },
                 "6": {
                     "team_ops": 0.769,
-                    "team_wrc": 112.0,
+                    "team_wrc": 113.3,
                     "team_pa": 656,
                     "player_name": "Leody Taveras",
                     "player_pa": 192,
                     "player_ops": 0.642,
-                    "player_wrc": 80.3,
+                    "player_wrc": 81.5,
                     "wrc_estimated": true
                 },
                 "7": {
                     "team_ops": 0.616,
-                    "team_wrc": 69.6,
+                    "team_wrc": 70.8,
                     "team_pa": 641,
                     "player_name": "Colton Cowser",
                     "player_pa": 162,
                     "player_ops": 0.598,
-                    "player_wrc": 69.9,
+                    "player_wrc": 71.1,
                     "wrc_estimated": true
                 },
                 "8": {
                     "team_ops": 0.724,
-                    "team_wrc": 99.7,
+                    "team_wrc": 100.9,
                     "team_pa": 628,
                     "player_name": "Colton Cowser",
                     "player_pa": 103,
                     "player_ops": 0.809,
-                    "player_wrc": 120.9,
+                    "player_wrc": 122.2,
                     "wrc_estimated": true
                 },
                 "9": {
                     "team_ops": 0.606,
-                    "team_wrc": 67.4,
+                    "team_wrc": 68.5,
                     "team_pa": 607,
                     "player_name": "Blaze Alexander",
                     "player_pa": 158,
                     "player_ops": 0.706,
-                    "player_wrc": 97.3,
+                    "player_wrc": 98.5,
                     "wrc_estimated": true
                 }
             }
@@ -2258,12 +2258,12 @@
                 },
                 "5": {
                     "team_ops": 0.994,
-                    "team_wrc": 165.5,
+                    "team_wrc": 162.4,
                     "team_pa": 258,
                     "player_name": "Christian Vazquez",
                     "player_pa": 89,
                     "player_ops": 0.92,
-                    "player_wrc": 146.1,
+                    "player_wrc": 143.0,
                     "wrc_estimated": true
                 }
             },
@@ -2685,92 +2685,92 @@
             "2026": {
                 "1": {
                     "team_ops": 0.689,
-                    "team_wrc": 90.7,
+                    "team_wrc": 89.9,
                     "team_pa": 751,
                     "player_name": "Roman Anthony",
                     "player_pa": 213,
                     "player_ops": 0.718,
-                    "player_wrc": 100.3,
+                    "player_wrc": 99.5,
                     "wrc_estimated": true
                 },
                 "2": {
                     "team_ops": 0.703,
-                    "team_wrc": 93.2,
+                    "team_wrc": 92.4,
                     "team_pa": 732,
                     "player_name": "Ceddanne Rafaela",
                     "player_pa": 391,
                     "player_ops": 0.735,
-                    "player_wrc": 99.4,
+                    "player_wrc": 98.6,
                     "wrc_estimated": true
                 },
                 "3": {
                     "team_ops": 0.756,
-                    "team_wrc": 107.3,
+                    "team_wrc": 106.5,
                     "team_pa": 713,
                     "player_name": "Wilyer Abreu",
                     "player_pa": 468,
                     "player_ops": 0.758,
-                    "player_wrc": 105.7,
+                    "player_wrc": 105.0,
                     "wrc_estimated": true
                 },
                 "4": {
                     "team_ops": 0.778,
-                    "team_wrc": 117.2,
+                    "team_wrc": 116.4,
                     "team_pa": 701,
                     "player_name": "Willson Contreras",
                     "player_pa": 425,
                     "player_ops": 0.895,
-                    "player_wrc": 147.0,
+                    "player_wrc": 146.4,
                     "wrc_estimated": true
                 },
                 "5": {
                     "team_ops": 0.727,
-                    "team_wrc": 98.7,
+                    "team_wrc": 97.9,
                     "team_pa": 683,
                     "player_name": "Masataka Yoshida",
                     "player_pa": 141,
                     "player_ops": 0.796,
-                    "player_wrc": 115.8,
+                    "player_wrc": 115.0,
                     "wrc_estimated": true
                 },
                 "6": {
                     "team_ops": 0.776,
-                    "team_wrc": 116.3,
+                    "team_wrc": 115.6,
                     "team_pa": 663,
                     "player_name": "Caleb Durbin",
                     "player_pa": 273,
                     "player_ops": 0.724,
-                    "player_wrc": 105.1,
+                    "player_wrc": 104.3,
                     "wrc_estimated": true
                 },
                 "7": {
                     "team_ops": 0.704,
-                    "team_wrc": 93.9,
+                    "team_wrc": 93.1,
                     "team_pa": 646,
                     "player_name": "Jarren Duran",
                     "player_pa": 221,
                     "player_ops": 0.639,
-                    "player_wrc": 72.8,
+                    "player_wrc": 71.9,
                     "wrc_estimated": true
                 },
                 "8": {
                     "team_ops": 0.689,
-                    "team_wrc": 92.2,
+                    "team_wrc": 91.4,
                     "team_pa": 621,
                     "player_name": "Carlos Narvaez",
                     "player_pa": 121,
                     "player_ops": 0.539,
-                    "player_wrc": 51.0,
+                    "player_wrc": 50.0,
                     "wrc_estimated": true
                 },
                 "9": {
                     "team_ops": 0.619,
-                    "team_wrc": 72.4,
+                    "team_wrc": 71.5,
                     "team_pa": 602,
                     "player_name": "Connor Wong",
                     "player_pa": 130,
                     "player_ops": 0.678,
-                    "player_wrc": 88.5,
+                    "player_wrc": 87.7,
                     "wrc_estimated": true
                 }
             }
@@ -3183,12 +3183,12 @@
                 },
                 "5": {
                     "team_ops": 0.789,
-                    "team_wrc": 111.6,
+                    "team_wrc": 112.7,
                     "team_pa": 252,
                     "player_name": "Eloy Jimenez",
                     "player_pa": 99,
                     "player_ops": 0.945,
-                    "player_wrc": 150.5,
+                    "player_wrc": 151.7,
                     "wrc_estimated": true
                 }
             },
@@ -3610,92 +3610,92 @@
             "2026": {
                 "1": {
                     "team_ops": 0.806,
-                    "team_wrc": 123.4,
+                    "team_wrc": 125.1,
                     "team_pa": 755,
                     "player_name": "Sam Antonacci",
                     "player_pa": 403,
                     "player_ops": 0.741,
-                    "player_wrc": 111.2,
+                    "player_wrc": 112.9,
                     "wrc_estimated": true
                 },
                 "2": {
                     "team_ops": 0.821,
-                    "team_wrc": 125.4,
+                    "team_wrc": 127.1,
                     "team_pa": 735,
                     "player_name": "Munetaka Murakami",
                     "player_pa": 396,
                     "player_ops": 0.806,
-                    "player_wrc": 121.5,
+                    "player_wrc": 123.2,
                     "wrc_estimated": true
                 },
                 "3": {
                     "team_ops": 0.793,
-                    "team_wrc": 116.6,
+                    "team_wrc": 118.3,
                     "team_pa": 727,
                     "player_name": "Miguel Vargas",
                     "player_pa": 463,
                     "player_ops": 0.824,
-                    "player_wrc": 127.5,
+                    "player_wrc": 129.2,
                     "wrc_estimated": true
                 },
                 "4": {
                     "team_ops": 0.785,
-                    "team_wrc": 114.9,
+                    "team_wrc": 116.6,
                     "team_pa": 712,
                     "player_name": "Colson Montgomery",
                     "player_pa": 336,
                     "player_ops": 0.751,
-                    "player_wrc": 103.5,
+                    "player_wrc": 105.1,
                     "wrc_estimated": true
                 },
                 "5": {
                     "team_ops": 0.623,
-                    "team_wrc": 71.6,
+                    "team_wrc": 73.1,
                     "team_pa": 689,
                     "player_name": "Chase Meidroth",
                     "player_pa": 136,
                     "player_ops": 0.772,
-                    "player_wrc": 113.7,
+                    "player_wrc": 115.3,
                     "wrc_estimated": true
                 },
                 "6": {
                     "team_ops": 0.725,
-                    "team_wrc": 102.8,
+                    "team_wrc": 104.4,
                     "team_pa": 674,
                     "player_name": "Braden Montgomery",
                     "player_pa": 111,
                     "player_ops": 0.684,
-                    "player_wrc": 94.4,
+                    "player_wrc": 96.0,
                     "wrc_estimated": true
                 },
                 "7": {
                     "team_ops": 0.707,
-                    "team_wrc": 96.8,
+                    "team_wrc": 98.4,
                     "team_pa": 652,
                     "player_name": "Tristan Peters",
                     "player_pa": 156,
                     "player_ops": 0.8,
-                    "player_wrc": 123.6,
+                    "player_wrc": 125.3,
                     "wrc_estimated": true
                 },
                 "8": {
                     "team_ops": 0.677,
-                    "team_wrc": 86.8,
+                    "team_wrc": 88.3,
                     "team_pa": 632,
                     "player_name": "Tristan Peters",
                     "player_pa": 200,
                     "player_ops": 0.874,
-                    "player_wrc": 136.5,
+                    "player_wrc": 138.2,
                     "wrc_estimated": true
                 },
                 "9": {
                     "team_ops": 0.561,
-                    "team_wrc": 57.4,
+                    "team_wrc": 58.8,
                     "team_pa": 611,
                     "player_name": "Drew Romo",
                     "player_pa": 161,
                     "player_ops": 0.515,
-                    "player_wrc": 48.1,
+                    "player_wrc": 49.6,
                     "wrc_estimated": true
                 }
             }
@@ -4108,12 +4108,12 @@
                 },
                 "5": {
                     "team_ops": 0.775,
-                    "team_wrc": 107.6,
+                    "team_wrc": 105.8,
                     "team_pa": 252,
                     "player_name": "Franmil Reyes",
                     "player_pa": 240,
                     "player_ops": 0.798,
-                    "player_wrc": 113.4,
+                    "player_wrc": 111.6,
                     "wrc_estimated": true
                 }
             },
@@ -4535,92 +4535,92 @@
             "2026": {
                 "1": {
                     "team_ops": 0.709,
-                    "team_wrc": 98.8,
+                    "team_wrc": 97.3,
                     "team_pa": 740,
                     "player_name": "Steven Kwan",
                     "player_pa": 476,
                     "player_ops": 0.724,
-                    "player_wrc": 107.7,
+                    "player_wrc": 106.2,
                     "wrc_estimated": true
                 },
                 "2": {
                     "team_ops": 0.784,
-                    "team_wrc": 114.7,
+                    "team_wrc": 113.2,
                     "team_pa": 729,
                     "player_name": "Chase DeLauter",
                     "player_pa": 267,
                     "player_ops": 0.886,
-                    "player_wrc": 145.0,
+                    "player_wrc": 143.7,
                     "wrc_estimated": true
                 },
                 "3": {
                     "team_ops": 0.722,
-                    "team_wrc": 99.6,
+                    "team_wrc": 98.1,
                     "team_pa": 717,
                     "player_name": "Jose Ramirez",
                     "player_pa": 309,
                     "player_ops": 0.667,
-                    "player_wrc": 85.0,
+                    "player_wrc": 83.4,
                     "wrc_estimated": true
                 },
                 "4": {
                     "team_ops": 0.63,
-                    "team_wrc": 76.1,
+                    "team_wrc": 74.5,
                     "team_pa": 707,
                     "player_name": "Kyle Manzardo",
                     "player_pa": 238,
                     "player_ops": 0.607,
-                    "player_wrc": 71.4,
+                    "player_wrc": 69.8,
                     "wrc_estimated": true
                 },
                 "5": {
                     "team_ops": 0.718,
-                    "team_wrc": 98.4,
+                    "team_wrc": 96.8,
                     "team_pa": 693,
                     "player_name": "Rhys Hoskins",
                     "player_pa": 98,
                     "player_ops": 0.95,
-                    "player_wrc": 157.9,
+                    "player_wrc": 156.6,
                     "wrc_estimated": true
                 },
                 "6": {
                     "team_ops": 0.645,
-                    "team_wrc": 81.6,
+                    "team_wrc": 80.0,
                     "team_pa": 665,
                     "player_name": "Angel Martinez",
                     "player_pa": 122,
                     "player_ops": 0.575,
-                    "player_wrc": 56.0,
+                    "player_wrc": 54.3,
                     "wrc_estimated": true
                 },
                 "7": {
                     "team_ops": 0.611,
-                    "team_wrc": 71.3,
+                    "team_wrc": 69.7,
                     "team_pa": 641,
                     "player_name": "Steven Kwan",
                     "player_pa": 97,
                     "player_ops": 0.631,
-                    "player_wrc": 84.0,
+                    "player_wrc": 82.4,
                     "wrc_estimated": true
                 },
                 "8": {
                     "team_ops": 0.716,
-                    "team_wrc": 96.2,
+                    "team_wrc": 94.6,
                     "team_pa": 619,
                     "player_name": "Austin Hedges",
                     "player_pa": 224,
                     "player_ops": 0.735,
-                    "player_wrc": 105.1,
+                    "player_wrc": 103.6,
                     "wrc_estimated": true
                 },
                 "9": {
                     "team_ops": 0.721,
-                    "team_wrc": 100.3,
+                    "team_wrc": 98.8,
                     "team_pa": 606,
                     "player_name": "Brayan Rocchio",
                     "player_pa": 378,
                     "player_ops": 0.756,
-                    "player_wrc": 108.9,
+                    "player_wrc": 107.4,
                     "wrc_estimated": true
                 }
             }
@@ -5460,72 +5460,72 @@
             "2026": {
                 "1": {
                     "team_ops": 0.784,
-                    "team_wrc": 119.1,
+                    "team_wrc": 119.4,
                     "team_pa": 758,
                     "player_name": "Kevin McGonigle",
                     "player_pa": 401,
                     "player_ops": 0.896,
-                    "player_wrc": 149.3,
+                    "player_wrc": 149.7,
                     "wrc_estimated": true
                 },
                 "2": {
                     "team_ops": 0.703,
-                    "team_wrc": 97.4,
+                    "team_wrc": 97.6,
                     "team_pa": 741,
                     "player_name": "Gleyber Torres",
                     "player_pa": 216,
                     "player_ops": 0.737,
-                    "player_wrc": 113.5,
+                    "player_wrc": 113.7,
                     "wrc_estimated": true
                 },
                 "3": {
                     "team_ops": 0.743,
-                    "team_wrc": 104.1,
+                    "team_wrc": 104.3,
                     "team_pa": 725,
                     "player_name": "Colt Keith",
                     "player_pa": 161,
                     "player_ops": 0.688,
-                    "player_wrc": 89.3,
+                    "player_wrc": 89.4,
                     "wrc_estimated": true
                 },
                 "4": {
                     "team_ops": 0.781,
-                    "team_wrc": 112.6,
+                    "team_wrc": 112.9,
                     "team_pa": 703,
                     "player_name": "Riley Greene",
                     "player_pa": 395,
                     "player_ops": 0.822,
-                    "player_wrc": 125.2,
+                    "player_wrc": 125.5,
                     "wrc_estimated": true
                 },
                 "5": {
                     "team_ops": 0.788,
-                    "team_wrc": 117.3,
+                    "team_wrc": 117.6,
                     "team_pa": 686,
                     "player_name": "Spencer Torkelson",
                     "player_pa": 179,
                     "player_ops": 0.755,
-                    "player_wrc": 109.1,
+                    "player_wrc": 109.3,
                     "wrc_estimated": true
                 },
                 "6": {
                     "team_ops": 0.685,
-                    "team_wrc": 90.8,
+                    "team_wrc": 91.0,
                     "team_pa": 667,
                     "player_name": "Spencer Torkelson",
                     "player_pa": 142,
                     "player_ops": 0.728,
-                    "player_wrc": 103.5,
+                    "player_wrc": 103.7,
                     "wrc_estimated": true
                 },
                 "7": {
                     "team_ops": 0.694,
-                    "team_wrc": 92.1,
+                    "team_wrc": 92.3,
                     "team_pa": 653,
                     "player_name": "Spencer Torkelson",
                     "player_pa": 208,
                     "player_ops": 0.809,
-                    "player_wrc": 125.1,
+                    "player_wrc": 125.3,
                     "wrc_estimated": true
                 },
                 "8": {
@@ -5535,17 +5535,17 @@
                     "player_name": "Zach McKinstry",
                     "player_pa": 113,
                     "player_ops": 0.384,
-                    "player_wrc": 11.9,
+                    "player_wrc": 11.8,
                     "wrc_estimated": true
                 },
                 "9": {
                     "team_ops": 0.676,
-                    "team_wrc": 86.4,
+                    "team_wrc": 86.5,
                     "team_pa": 610,
                     "player_name": "Javier Baez",
                     "player_pa": 116,
                     "player_ops": 0.61,
-                    "player_wrc": 65.0,
+                    "player_wrc": 65.1,
                     "wrc_estimated": true
                 }
             }
@@ -5958,12 +5958,12 @@
                 },
                 "5": {
                     "team_ops": 0.645,
-                    "team_wrc": 77.1,
+                    "team_wrc": 74.9,
                     "team_pa": 248,
                     "player_name": "Maikel Franco",
                     "player_pa": 75,
                     "player_ops": 0.715,
-                    "player_wrc": 91.1,
+                    "player_wrc": 88.9,
                     "wrc_estimated": true
                 }
             },
@@ -6385,92 +6385,92 @@
             "2026": {
                 "1": {
                     "team_ops": 0.774,
-                    "team_wrc": 112.0,
+                    "team_wrc": 109.9,
                     "team_pa": 746,
                     "player_name": "Carter Jensen",
                     "player_pa": 370,
                     "player_ops": 0.862,
-                    "player_wrc": 133.4,
+                    "player_wrc": 131.4,
                     "wrc_estimated": true
                 },
                 "2": {
                     "team_ops": 0.766,
-                    "team_wrc": 109.2,
+                    "team_wrc": 107.2,
                     "team_pa": 729,
                     "player_name": "Bobby Witt Jr.",
                     "player_pa": 632,
                     "player_ops": 0.8,
-                    "player_wrc": 118.1,
+                    "player_wrc": 116.0,
                     "wrc_estimated": true
                 },
                 "3": {
                     "team_ops": 0.813,
-                    "team_wrc": 122.2,
+                    "team_wrc": 120.1,
                     "team_pa": 711,
                     "player_name": "Vinnie Pasquantino",
                     "player_pa": 296,
                     "player_ops": 0.701,
-                    "player_wrc": 93.1,
+                    "player_wrc": 91.0,
                     "wrc_estimated": true
                 },
                 "4": {
                     "team_ops": 0.691,
-                    "team_wrc": 88.0,
+                    "team_wrc": 85.8,
                     "team_pa": 691,
                     "player_name": "Salvador Perez",
                     "player_pa": 452,
                     "player_ops": 0.648,
-                    "player_wrc": 74.3,
+                    "player_wrc": 72.1,
                     "wrc_estimated": true
                 },
                 "5": {
                     "team_ops": 0.702,
-                    "team_wrc": 93.3,
+                    "team_wrc": 91.2,
                     "team_pa": 676,
                     "player_name": "Carter Jensen",
                     "player_pa": 158,
                     "player_ops": 0.682,
-                    "player_wrc": 87.2,
+                    "player_wrc": 85.0,
                     "wrc_estimated": true
                 },
                 "6": {
                     "team_ops": 0.693,
-                    "team_wrc": 92.4,
+                    "team_wrc": 90.3,
                     "team_pa": 666,
                     "player_name": "Nick Loftin",
                     "player_pa": 136,
                     "player_ops": 0.814,
-                    "player_wrc": 127.2,
+                    "player_wrc": 125.1,
                     "wrc_estimated": true
                 },
                 "7": {
                     "team_ops": 0.76,
-                    "team_wrc": 112.9,
+                    "team_wrc": 110.8,
                     "team_pa": 641,
                     "player_name": "Isaac Collins",
                     "player_pa": 165,
                     "player_ops": 0.725,
-                    "player_wrc": 110.7,
+                    "player_wrc": 108.7,
                     "wrc_estimated": true
                 },
                 "8": {
                     "team_ops": 0.612,
-                    "team_wrc": 70.0,
+                    "team_wrc": 67.8,
                     "team_pa": 620,
                     "player_name": "Isaac Collins",
                     "player_pa": 123,
                     "player_ops": 0.545,
-                    "player_wrc": 54.4,
+                    "player_wrc": 52.1,
                     "wrc_estimated": true
                 },
                 "9": {
                     "team_ops": 0.624,
-                    "team_wrc": 71.8,
+                    "team_wrc": 69.5,
                     "team_pa": 603,
                     "player_name": "Kyle Isbel",
                     "player_pa": 295,
                     "player_ops": 0.607,
-                    "player_wrc": 66.9,
+                    "player_wrc": 64.7,
                     "wrc_estimated": true
                 }
             }
@@ -6883,12 +6883,12 @@
                 },
                 "5": {
                     "team_ops": 0.668,
-                    "team_wrc": 75.8,
+                    "team_wrc": 76.4,
                     "team_pa": 240,
                     "player_name": "Eddie Rosario",
                     "player_pa": 67,
                     "player_ops": 0.717,
-                    "player_wrc": 89.2,
+                    "player_wrc": 89.8,
                     "wrc_estimated": true
                 }
             },
@@ -7310,92 +7310,92 @@
             "2026": {
                 "1": {
                     "team_ops": 0.867,
-                    "team_wrc": 138.3,
+                    "team_wrc": 137.1,
                     "team_pa": 751,
                     "player_name": "Byron Buxton",
                     "player_pa": 220,
                     "player_ops": 0.938,
-                    "player_wrc": 152.9,
+                    "player_wrc": 151.8,
                     "wrc_estimated": true
                 },
                 "2": {
                     "team_ops": 0.669,
-                    "team_wrc": 85.6,
+                    "team_wrc": 84.2,
                     "team_pa": 736,
                     "player_name": "Brooks Lee",
                     "player_pa": 247,
                     "player_ops": 0.63,
-                    "player_wrc": 71.5,
+                    "player_wrc": 70.0,
                     "wrc_estimated": true
                 },
                 "3": {
                     "team_ops": 0.703,
-                    "team_wrc": 93.5,
+                    "team_wrc": 92.1,
                     "team_pa": 715,
                     "player_name": "Kody Clemens",
                     "player_pa": 246,
                     "player_ops": 0.757,
-                    "player_wrc": 102.5,
+                    "player_wrc": 101.2,
                     "wrc_estimated": true
                 },
                 "4": {
                     "team_ops": 0.725,
-                    "team_wrc": 98.0,
+                    "team_wrc": 96.6,
                     "team_pa": 695,
                     "player_name": "Josh Bell",
                     "player_pa": 325,
                     "player_ops": 0.703,
-                    "player_wrc": 93.0,
+                    "player_wrc": 91.7,
                     "wrc_estimated": true
                 },
                 "5": {
                     "team_ops": 0.807,
-                    "team_wrc": 122.0,
+                    "team_wrc": 120.8,
                     "team_pa": 683,
                     "player_name": "Royce Lewis",
                     "player_pa": 153,
                     "player_ops": 0.829,
-                    "player_wrc": 127.3,
+                    "player_wrc": 126.1,
                     "wrc_estimated": true
                 },
                 "6": {
                     "team_ops": 0.648,
-                    "team_wrc": 78.7,
+                    "team_wrc": 77.3,
                     "team_pa": 664,
                     "player_name": "Victor Caratini",
                     "player_pa": 158,
                     "player_ops": 0.612,
-                    "player_wrc": 71.2,
+                    "player_wrc": 69.7,
                     "wrc_estimated": true
                 },
                 "7": {
                     "team_ops": 0.708,
-                    "team_wrc": 99.5,
+                    "team_wrc": 98.2,
                     "team_pa": 645,
                     "player_name": "Victor Caratini",
                     "player_pa": 99,
                     "player_ops": 0.816,
-                    "player_wrc": 132.0,
+                    "player_wrc": 130.8,
                     "wrc_estimated": true
                 },
                 "8": {
                     "team_ops": 0.724,
-                    "team_wrc": 101.1,
+                    "team_wrc": 99.8,
                     "team_pa": 629,
                     "player_name": "Brooks Lee",
                     "player_pa": 121,
                     "player_ops": 0.893,
-                    "player_wrc": 146.0,
+                    "player_wrc": 144.9,
                     "wrc_estimated": true
                 },
                 "9": {
                     "team_ops": 0.604,
-                    "team_wrc": 66.3,
+                    "team_wrc": 64.8,
                     "team_pa": 609,
                     "player_name": "Ryan Kreidler",
                     "player_pa": 140,
                     "player_ops": 0.596,
-                    "player_wrc": 62.9,
+                    "player_wrc": 61.4,
                     "wrc_estimated": true
                 }
             }
@@ -7808,12 +7808,12 @@
                 },
                 "5": {
                     "team_ops": 0.767,
-                    "team_wrc": 107.0,
+                    "team_wrc": 107.7,
                     "team_pa": 247,
                     "player_name": "Gleyber Torres",
                     "player_pa": 94,
                     "player_ops": 0.9,
-                    "player_wrc": 147.4,
+                    "player_wrc": 148.2,
                     "wrc_estimated": true
                 }
             },
@@ -8235,92 +8235,92 @@
             "2026": {
                 "1": {
                     "team_ops": 0.764,
-                    "team_wrc": 110.9,
+                    "team_wrc": 110.7,
                     "team_pa": 734,
                     "player_name": "Trent Grisham",
                     "player_pa": 358,
                     "player_ops": 0.68,
-                    "player_wrc": 89.4,
+                    "player_wrc": 89.1,
                     "wrc_estimated": true
                 },
                 "2": {
                     "team_ops": 0.801,
-                    "team_wrc": 118.5,
+                    "team_wrc": 118.3,
                     "team_pa": 718,
                     "player_name": "Ben Rice",
                     "player_pa": 373,
                     "player_ops": 0.812,
-                    "player_wrc": 121.8,
+                    "player_wrc": 121.6,
                     "wrc_estimated": true
                 },
                 "3": {
                     "team_ops": 0.735,
-                    "team_wrc": 100.8,
+                    "team_wrc": 100.6,
                     "team_pa": 705,
                     "player_name": "Cody Bellinger",
                     "player_pa": 187,
                     "player_ops": 0.789,
-                    "player_wrc": 116.7,
+                    "player_wrc": 116.6,
                     "wrc_estimated": true
                 },
                 "4": {
                     "team_ops": 0.767,
-                    "team_wrc": 111.6,
+                    "team_wrc": 111.4,
                     "team_pa": 689,
                     "player_name": "Cody Bellinger",
                     "player_pa": 249,
                     "player_ops": 0.753,
-                    "player_wrc": 109.5,
+                    "player_wrc": 109.3,
                     "wrc_estimated": true
                 },
                 "5": {
                     "team_ops": 0.695,
-                    "team_wrc": 91.5,
+                    "team_wrc": 91.3,
                     "team_pa": 672,
                     "player_name": "Jazz Chisholm Jr.",
                     "player_pa": 196,
                     "player_ops": 0.775,
-                    "player_wrc": 111.5,
+                    "player_wrc": 111.3,
                     "wrc_estimated": true
                 },
                 "6": {
                     "team_ops": 0.686,
-                    "team_wrc": 86.2,
+                    "team_wrc": 85.9,
                     "team_pa": 646,
                     "player_name": "Jazz Chisholm Jr.",
                     "player_pa": 209,
                     "player_ops": 0.628,
-                    "player_wrc": 71.9,
+                    "player_wrc": 71.6,
                     "wrc_estimated": true
                 },
                 "7": {
                     "team_ops": 0.771,
-                    "team_wrc": 111.6,
+                    "team_wrc": 111.4,
                     "team_pa": 630,
                     "player_name": "Ryan McMahon",
                     "player_pa": 113,
                     "player_ops": 0.623,
-                    "player_wrc": 71.5,
+                    "player_wrc": 71.2,
                     "wrc_estimated": true
                 },
                 "8": {
                     "team_ops": 0.693,
-                    "team_wrc": 93.4,
+                    "team_wrc": 93.2,
                     "team_pa": 609,
                     "player_name": "Jose Caballero",
                     "player_pa": 144,
                     "player_ops": 0.636,
-                    "player_wrc": 73.7,
+                    "player_wrc": 73.4,
                     "wrc_estimated": true
                 },
                 "9": {
                     "team_ops": 0.538,
-                    "team_wrc": 48.5,
+                    "team_wrc": 48.1,
                     "team_pa": 594,
                     "player_name": "Austin Wells",
                     "player_pa": 195,
                     "player_ops": 0.517,
-                    "player_wrc": 42.4,
+                    "player_wrc": 42.0,
                     "wrc_estimated": true
                 }
             }
@@ -8733,12 +8733,12 @@
                 },
                 "5": {
                     "team_ops": 0.676,
-                    "team_wrc": 81.9,
+                    "team_wrc": 86.9,
                     "team_pa": 248,
                     "player_name": "Mark Canha",
                     "player_pa": 124,
                     "player_ops": 0.755,
-                    "player_wrc": 102.0,
+                    "player_wrc": 107.1,
                     "wrc_estimated": true
                 }
             },
@@ -9483,12 +9483,12 @@
                 },
                 "5": {
                     "team_ops": 0.788,
-                    "team_wrc": 108.5,
+                    "team_wrc": 112.0,
                     "team_pa": 246,
                     "player_name": "Austin Nola",
                     "player_pa": 90,
                     "player_ops": 0.94,
-                    "player_wrc": 146.4,
+                    "player_wrc": 150.0,
                     "wrc_estimated": true
                 }
             },
@@ -9910,92 +9910,92 @@
             "2026": {
                 "1": {
                     "team_ops": 0.744,
-                    "team_wrc": 108.5,
+                    "team_wrc": 114.6,
                     "team_pa": 746,
                     "player_name": "J.P. Crawford",
                     "player_pa": 324,
                     "player_ops": 0.741,
-                    "player_wrc": 108.4,
+                    "player_wrc": 114.5,
                     "wrc_estimated": true
                 },
                 "2": {
                     "team_ops": 0.739,
-                    "team_wrc": 104.4,
+                    "team_wrc": 110.5,
                     "team_pa": 727,
                     "player_name": "Julio Rodriguez",
                     "player_pa": 224,
                     "player_ops": 0.698,
-                    "player_wrc": 91.7,
+                    "player_wrc": 97.7,
                     "wrc_estimated": true
                 },
                 "3": {
                     "team_ops": 0.685,
-                    "team_wrc": 88.0,
+                    "team_wrc": 94.0,
                     "team_pa": 715,
                     "player_name": "Julio Rodriguez",
                     "player_pa": 280,
                     "player_ops": 0.649,
-                    "player_wrc": 78.2,
+                    "player_wrc": 84.2,
                     "wrc_estimated": true
                 },
                 "4": {
                     "team_ops": 0.704,
-                    "team_wrc": 95.8,
+                    "team_wrc": 101.9,
                     "team_pa": 698,
                     "player_name": "Josh Naylor",
                     "player_pa": 236,
                     "player_ops": 0.693,
-                    "player_wrc": 93.5,
+                    "player_wrc": 99.5,
                     "wrc_estimated": true
                 },
                 "5": {
                     "team_ops": 0.716,
-                    "team_wrc": 99.0,
+                    "team_wrc": 105.1,
                     "team_pa": 684,
                     "player_name": "Josh Naylor",
                     "player_pa": 175,
                     "player_ops": 0.575,
-                    "player_wrc": 59.6,
+                    "player_wrc": 65.5,
                     "wrc_estimated": true
                 },
                 "6": {
                     "team_ops": 0.704,
-                    "team_wrc": 96.7,
+                    "team_wrc": 102.8,
                     "team_pa": 663,
                     "player_name": "Cole Young",
                     "player_pa": 150,
                     "player_ops": 0.621,
-                    "player_wrc": 74.5,
+                    "player_wrc": 80.5,
                     "wrc_estimated": true
                 },
                 "7": {
                     "team_ops": 0.704,
-                    "team_wrc": 93.9,
+                    "team_wrc": 99.9,
                     "team_pa": 641,
                     "player_name": "Cole Young",
                     "player_pa": 147,
                     "player_ops": 0.76,
-                    "player_wrc": 107.9,
+                    "player_wrc": 114.1,
                     "wrc_estimated": true
                 },
                 "8": {
                     "team_ops": 0.623,
-                    "team_wrc": 74.1,
+                    "team_wrc": 80.1,
                     "team_pa": 615,
                     "player_name": "Cole Young",
                     "player_pa": 126,
                     "player_ops": 0.652,
-                    "player_wrc": 81.7,
+                    "player_wrc": 87.7,
                     "wrc_estimated": true
                 },
                 "9": {
                     "team_ops": 0.587,
-                    "team_wrc": 64.8,
+                    "team_wrc": 70.8,
                     "team_pa": 600,
                     "player_name": "Colt Emerson",
                     "player_pa": 186,
                     "player_ops": 0.596,
-                    "player_wrc": 61.2,
+                    "player_wrc": 67.2,
                     "wrc_estimated": true
                 }
             }
@@ -10408,12 +10408,12 @@
                 },
                 "5": {
                     "team_ops": 0.768,
-                    "team_wrc": 105.5,
+                    "team_wrc": 108.4,
                     "team_pa": 253,
                     "player_name": "Willy Adames",
                     "player_pa": 58,
                     "player_ops": 0.846,
-                    "player_wrc": 123.1,
+                    "player_wrc": 126.0,
                     "wrc_estimated": true
                 }
             },
@@ -10835,17 +10835,17 @@
             "2026": {
                 "1": {
                     "team_ops": 0.733,
-                    "team_wrc": 102.0,
+                    "team_wrc": 101.9,
                     "team_pa": 746,
                     "player_name": "Yandy Diaz",
                     "player_pa": 547,
                     "player_ops": 0.791,
-                    "player_wrc": 118.0,
+                    "player_wrc": 117.9,
                     "wrc_estimated": true
                 },
                 "2": {
                     "team_ops": 0.789,
-                    "team_wrc": 118.0,
+                    "team_wrc": 117.9,
                     "team_pa": 729,
                     "player_name": "Jonathan Aranda",
                     "player_pa": 448,
@@ -10855,7 +10855,7 @@
                 },
                 "3": {
                     "team_ops": 0.835,
-                    "team_wrc": 127.0,
+                    "team_wrc": 126.9,
                     "team_pa": 720,
                     "player_name": "Junior Caminero",
                     "player_pa": 416,
@@ -10865,7 +10865,7 @@
                 },
                 "4": {
                     "team_ops": 0.799,
-                    "team_wrc": 118.1,
+                    "team_wrc": 118.0,
                     "team_pa": 694,
                     "player_name": "Yandy Diaz",
                     "player_pa": 139,
@@ -10875,52 +10875,52 @@
                 },
                 "5": {
                     "team_ops": 0.709,
-                    "team_wrc": 95.7,
+                    "team_wrc": 95.6,
                     "team_pa": 684,
                     "player_name": "Chandler Simpson",
                     "player_pa": 237,
                     "player_ops": 0.699,
-                    "player_wrc": 93.3,
+                    "player_wrc": 93.2,
                     "wrc_estimated": true
                 },
                 "6": {
                     "team_ops": 0.712,
-                    "team_wrc": 95.9,
+                    "team_wrc": 95.7,
                     "team_pa": 667,
                     "player_name": "Jonny DeLuca",
                     "player_pa": 144,
                     "player_ops": 0.712,
-                    "player_wrc": 93.7,
+                    "player_wrc": 93.6,
                     "wrc_estimated": true
                 },
                 "7": {
                     "team_ops": 0.652,
-                    "team_wrc": 80.4,
+                    "team_wrc": 80.2,
                     "team_pa": 645,
                     "player_name": "Cedric Mullins",
                     "player_pa": 155,
                     "player_ops": 0.601,
-                    "player_wrc": 65.4,
+                    "player_wrc": 65.1,
                     "wrc_estimated": true
                 },
                 "8": {
                     "team_ops": 0.662,
-                    "team_wrc": 85.7,
+                    "team_wrc": 85.5,
                     "team_pa": 620,
                     "player_name": "Nick Fortes",
                     "player_pa": 154,
                     "player_ops": 0.564,
-                    "player_wrc": 55.4,
+                    "player_wrc": 55.1,
                     "wrc_estimated": true
                 },
                 "9": {
                     "team_ops": 0.627,
-                    "team_wrc": 76.9,
+                    "team_wrc": 76.7,
                     "team_pa": 601,
                     "player_name": "Taylor Walls",
                     "player_pa": 305,
                     "player_ops": 0.592,
-                    "player_wrc": 68.5,
+                    "player_wrc": 68.3,
                     "wrc_estimated": true
                 }
             }
@@ -11333,12 +11333,12 @@
                 },
                 "5": {
                     "team_ops": 0.839,
-                    "team_wrc": 125.7,
+                    "team_wrc": 125.8,
                     "team_pa": 238,
                     "player_name": "Todd Frazier",
                     "player_pa": 57,
                     "player_ops": 0.747,
-                    "player_wrc": 101.1,
+                    "player_wrc": 101.2,
                     "wrc_estimated": true
                 }
             },
@@ -11760,92 +11760,92 @@
             "2026": {
                 "1": {
                     "team_ops": 0.857,
-                    "team_wrc": 133.9,
+                    "team_wrc": 139.0,
                     "team_pa": 739,
                     "player_name": "Joc Pederson",
                     "player_pa": 279,
                     "player_ops": 0.947,
-                    "player_wrc": 154.9,
+                    "player_wrc": 160.1,
                     "wrc_estimated": true
                 },
                 "2": {
                     "team_ops": 0.678,
-                    "team_wrc": 87.1,
+                    "team_wrc": 92.1,
                     "team_pa": 724,
                     "player_name": "Corey Seager",
                     "player_pa": 211,
                     "player_ops": 0.758,
-                    "player_wrc": 106.5,
+                    "player_wrc": 111.5,
                     "wrc_estimated": true
                 },
                 "3": {
                     "team_ops": 0.755,
-                    "team_wrc": 107.3,
+                    "team_wrc": 112.4,
                     "team_pa": 708,
                     "player_name": "Corey Seager",
                     "player_pa": 225,
                     "player_ops": 0.715,
-                    "player_wrc": 95.4,
+                    "player_wrc": 100.4,
                     "wrc_estimated": true
                 },
                 "4": {
                     "team_ops": 0.69,
-                    "team_wrc": 91.0,
+                    "team_wrc": 95.9,
                     "team_pa": 692,
                     "player_name": "Brandon Nimmo",
                     "player_pa": 292,
                     "player_ops": 0.703,
-                    "player_wrc": 94.6,
+                    "player_wrc": 99.6,
                     "wrc_estimated": true
                 },
                 "5": {
                     "team_ops": 0.725,
-                    "team_wrc": 101.6,
+                    "team_wrc": 106.7,
                     "team_pa": 667,
                     "player_name": "Ezequiel Duran",
                     "player_pa": 215,
                     "player_ops": 0.795,
-                    "player_wrc": 120.2,
+                    "player_wrc": 125.3,
                     "wrc_estimated": true
                 },
                 "6": {
                     "team_ops": 0.723,
-                    "team_wrc": 99.8,
+                    "team_wrc": 104.8,
                     "team_pa": 652,
                     "player_name": "Evan Carter",
                     "player_pa": 135,
                     "player_ops": 0.61,
-                    "player_wrc": 69.1,
+                    "player_wrc": 74.0,
                     "wrc_estimated": true
                 },
                 "7": {
                     "team_ops": 0.692,
-                    "team_wrc": 94.1,
+                    "team_wrc": 99.1,
                     "team_pa": 640,
                     "player_name": "Jake Burger",
                     "player_pa": 92,
                     "player_ops": 0.766,
-                    "player_wrc": 115.2,
+                    "player_wrc": 120.3,
                     "wrc_estimated": true
                 },
                 "8": {
                     "team_ops": 0.622,
-                    "team_wrc": 74.2,
+                    "team_wrc": 79.2,
                     "team_pa": 623,
                     "player_name": "Elias Diaz",
                     "player_pa": 118,
                     "player_ops": 0.56,
-                    "player_wrc": 50.8,
+                    "player_wrc": 55.7,
                     "wrc_estimated": true
                 },
                 "9": {
                     "team_ops": 0.646,
-                    "team_wrc": 78.7,
+                    "team_wrc": 83.6,
                     "team_pa": 598,
                     "player_name": "Nicky Lopez",
                     "player_pa": 119,
                     "player_ops": 0.55,
-                    "player_wrc": 53.4,
+                    "player_wrc": 58.3,
                     "wrc_estimated": true
                 }
             }
@@ -12258,12 +12258,12 @@
                 },
                 "5": {
                     "team_ops": 0.851,
-                    "team_wrc": 126.9,
+                    "team_wrc": 123.9,
                     "team_pa": 250,
                     "player_name": "Vladimir Guerrero Jr.",
                     "player_pa": 86,
                     "player_ops": 0.989,
-                    "player_wrc": 165.3,
+                    "player_wrc": 162.4,
                     "wrc_estimated": true
                 }
             },
@@ -12685,92 +12685,92 @@
             "2026": {
                 "1": {
                     "team_ops": 0.71,
-                    "team_wrc": 97.9,
+                    "team_wrc": 97.0,
                     "team_pa": 748,
                     "player_name": "George Springer",
                     "player_pa": 278,
                     "player_ops": 0.688,
-                    "player_wrc": 91.8,
+                    "player_wrc": 90.8,
                     "wrc_estimated": true
                 },
                 "2": {
                     "team_ops": 0.699,
-                    "team_wrc": 94.9,
+                    "team_wrc": 93.9,
                     "team_pa": 728,
                     "player_name": "Nathan Lukes",
                     "player_pa": 190,
                     "player_ops": 0.666,
-                    "player_wrc": 87.7,
+                    "player_wrc": 86.7,
                     "wrc_estimated": true
                 },
                 "3": {
                     "team_ops": 0.769,
-                    "team_wrc": 111.5,
+                    "team_wrc": 110.6,
                     "team_pa": 703,
                     "player_name": "Vladimir Guerrero Jr.",
                     "player_pa": 437,
                     "player_ops": 0.711,
-                    "player_wrc": 97.2,
+                    "player_wrc": 96.2,
                     "wrc_estimated": true
                 },
                 "4": {
                     "team_ops": 0.685,
-                    "team_wrc": 87.4,
+                    "team_wrc": 86.4,
                     "team_pa": 690,
                     "player_name": "Kazuma Okamoto",
                     "player_pa": 207,
                     "player_ops": 0.672,
-                    "player_wrc": 86.1,
+                    "player_wrc": 85.1,
                     "wrc_estimated": true
                 },
                 "5": {
                     "team_ops": 0.662,
-                    "team_wrc": 83.2,
+                    "team_wrc": 82.2,
                     "team_pa": 670,
                     "player_name": "Kazuma Okamoto",
                     "player_pa": 147,
                     "player_ops": 0.65,
-                    "player_wrc": 80.4,
+                    "player_wrc": 79.4,
                     "wrc_estimated": true
                 },
                 "6": {
                     "team_ops": 0.746,
-                    "team_wrc": 102.7,
+                    "team_wrc": 101.8,
                     "team_pa": 651,
                     "player_name": "Daulton Varsho",
                     "player_pa": 120,
                     "player_ops": 0.676,
-                    "player_wrc": 81.0,
+                    "player_wrc": 80.0,
                     "wrc_estimated": true
                 },
                 "7": {
                     "team_ops": 0.647,
-                    "team_wrc": 78.1,
+                    "team_wrc": 77.1,
                     "team_pa": 636,
                     "player_name": "Ernie Clement",
                     "player_pa": 147,
                     "player_ops": 0.631,
-                    "player_wrc": 70.8,
+                    "player_wrc": 69.7,
                     "wrc_estimated": true
                 },
                 "8": {
                     "team_ops": 0.631,
-                    "team_wrc": 74.1,
+                    "team_wrc": 73.1,
                     "team_pa": 616,
                     "player_name": "Andres Gimenez",
                     "player_pa": 227,
                     "player_ops": 0.655,
-                    "player_wrc": 79.8,
+                    "player_wrc": 78.8,
                     "wrc_estimated": true
                 },
                 "9": {
                     "team_ops": 0.657,
-                    "team_wrc": 82.7,
+                    "team_wrc": 81.7,
                     "team_pa": 602,
                     "player_name": "Andres Gimenez",
                     "player_pa": 123,
                     "player_ops": 0.764,
-                    "player_wrc": 109.6,
+                    "player_wrc": 108.7,
                     "wrc_estimated": true
                 }
             }
@@ -13183,12 +13183,12 @@
                 },
                 "5": {
                     "team_ops": 0.683,
-                    "team_wrc": 80.6,
+                    "team_wrc": 79.5,
                     "team_pa": 252,
                     "player_name": "Christian Walker",
                     "player_pa": 95,
                     "player_ops": 0.927,
-                    "player_wrc": 145.7,
+                    "player_wrc": 144.9,
                     "wrc_estimated": true
                 }
             },
@@ -13610,92 +13610,92 @@
             "2026": {
                 "1": {
                     "team_ops": 0.749,
-                    "team_wrc": 105.0,
+                    "team_wrc": 104.3,
                     "team_pa": 751,
                     "player_name": "Ketel Marte",
                     "player_pa": 396,
                     "player_ops": 0.785,
-                    "player_wrc": 113.0,
+                    "player_wrc": 112.3,
                     "wrc_estimated": true
                 },
                 "2": {
                     "team_ops": 0.82,
-                    "team_wrc": 125.3,
+                    "team_wrc": 124.7,
                     "team_pa": 727,
                     "player_name": "Corbin Carroll",
                     "player_pa": 359,
                     "player_ops": 0.922,
-                    "player_wrc": 149.3,
+                    "player_wrc": 148.8,
                     "wrc_estimated": true
                 },
                 "3": {
                     "team_ops": 0.751,
-                    "team_wrc": 107.0,
+                    "team_wrc": 106.3,
                     "team_pa": 714,
                     "player_name": "Gabriel Moreno",
                     "player_pa": 280,
                     "player_ops": 0.933,
-                    "player_wrc": 154.7,
+                    "player_wrc": 154.2,
                     "wrc_estimated": true
                 },
                 "4": {
                     "team_ops": 0.72,
-                    "team_wrc": 101.2,
+                    "team_wrc": 100.5,
                     "team_pa": 700,
                     "player_name": "Gabriel Moreno",
                     "player_pa": 184,
                     "player_ops": 0.843,
-                    "player_wrc": 138.5,
+                    "player_wrc": 137.9,
                     "wrc_estimated": true
                 },
                 "5": {
                     "team_ops": 0.6,
-                    "team_wrc": 63.9,
+                    "team_wrc": 63.0,
                     "team_pa": 688,
                     "player_name": "Nolan Arenado",
                     "player_pa": 144,
                     "player_ops": 0.703,
-                    "player_wrc": 91.0,
+                    "player_wrc": 90.2,
                     "wrc_estimated": true
                 },
                 "6": {
                     "team_ops": 0.765,
-                    "team_wrc": 110.1,
+                    "team_wrc": 109.4,
                     "team_pa": 668,
                     "player_name": "Nolan Arenado",
                     "player_pa": 219,
                     "player_ops": 0.821,
-                    "player_wrc": 125.7,
+                    "player_wrc": 125.0,
                     "wrc_estimated": true
                 },
                 "7": {
                     "team_ops": 0.677,
-                    "team_wrc": 86.4,
+                    "team_wrc": 85.7,
                     "team_pa": 656,
                     "player_name": "Tim Tawa",
                     "player_pa": 127,
                     "player_ops": 0.621,
-                    "player_wrc": 72.0,
+                    "player_wrc": 71.2,
                     "wrc_estimated": true
                 },
                 "8": {
                     "team_ops": 0.682,
-                    "team_wrc": 87.2,
+                    "team_wrc": 86.4,
                     "team_pa": 637,
                     "player_name": "Ildemaro Vargas",
                     "player_pa": 103,
                     "player_ops": 0.59,
-                    "player_wrc": 59.4,
+                    "player_wrc": 58.5,
                     "wrc_estimated": true
                 },
                 "9": {
                     "team_ops": 0.703,
-                    "team_wrc": 94.6,
+                    "team_wrc": 93.8,
                     "team_pa": 607,
                     "player_name": "Ryan Waldschmidt",
                     "player_pa": 210,
                     "player_ops": 0.713,
-                    "player_wrc": 100.9,
+                    "player_wrc": 100.1,
                     "wrc_estimated": true
                 }
             }
@@ -14108,12 +14108,12 @@
                 },
                 "5": {
                     "team_ops": 0.764,
-                    "team_wrc": 103.9,
+                    "team_wrc": 102.0,
                     "team_pa": 263,
                     "player_name": "Adam Duvall",
                     "player_pa": 58,
                     "player_ops": 0.838,
-                    "player_wrc": 121.7,
+                    "player_wrc": 119.9,
                     "wrc_estimated": true
                 }
             },
@@ -14535,92 +14535,92 @@
             "2026": {
                 "1": {
                     "team_ops": 0.824,
-                    "team_wrc": 128.2,
+                    "team_wrc": 128.8,
                     "team_pa": 742,
                     "player_name": "Ronald Acuna Jr.",
                     "player_pa": 295,
                     "player_ops": 0.77,
-                    "player_wrc": 115.6,
+                    "player_wrc": 116.1,
                     "wrc_estimated": true
                 },
                 "2": {
                     "team_ops": 0.746,
-                    "team_wrc": 103.8,
+                    "team_wrc": 104.2,
                     "team_pa": 725,
                     "player_name": "Drake Baldwin",
                     "player_pa": 259,
                     "player_ops": 0.785,
-                    "player_wrc": 116.9,
+                    "player_wrc": 117.3,
                     "wrc_estimated": true
                 },
                 "3": {
                     "team_ops": 0.805,
-                    "team_wrc": 117.6,
+                    "team_wrc": 118.1,
                     "team_pa": 705,
                     "player_name": "Matt Olson",
                     "player_pa": 593,
                     "player_ops": 0.805,
-                    "player_wrc": 117.1,
+                    "player_wrc": 117.6,
                     "wrc_estimated": true
                 },
                 "4": {
                     "team_ops": 0.737,
-                    "team_wrc": 101.2,
+                    "team_wrc": 101.6,
                     "team_pa": 692,
                     "player_name": "Michael Harris II",
                     "player_pa": 211,
                     "player_ops": 0.685,
-                    "player_wrc": 86.5,
+                    "player_wrc": 86.8,
                     "wrc_estimated": true
                 },
                 "5": {
                     "team_ops": 0.703,
-                    "team_wrc": 93.5,
+                    "team_wrc": 93.9,
                     "team_pa": 678,
                     "player_name": "Mauricio Dubon",
                     "player_pa": 216,
                     "player_ops": 0.714,
-                    "player_wrc": 96.9,
+                    "player_wrc": 97.3,
                     "wrc_estimated": true
                 },
                 "6": {
                     "team_ops": 0.649,
-                    "team_wrc": 78.7,
+                    "team_wrc": 79.0,
                     "team_pa": 656,
                     "player_name": "Mauricio Dubon",
                     "player_pa": 141,
                     "player_ops": 0.663,
-                    "player_wrc": 83.1,
+                    "player_wrc": 83.4,
                     "wrc_estimated": true
                 },
                 "7": {
                     "team_ops": 0.736,
-                    "team_wrc": 101.3,
+                    "team_wrc": 101.8,
                     "team_pa": 642,
                     "player_name": "Austin Riley",
                     "player_pa": 162,
                     "player_ops": 0.731,
-                    "player_wrc": 103.1,
+                    "player_wrc": 103.5,
                     "wrc_estimated": true
                 },
                 "8": {
                     "team_ops": 0.615,
-                    "team_wrc": 69.9,
+                    "team_wrc": 70.2,
                     "team_pa": 617,
                     "player_name": "Mike Yastrzemski",
                     "player_pa": 130,
                     "player_ops": 0.599,
-                    "player_wrc": 69.8,
+                    "player_wrc": 70.2,
                     "wrc_estimated": true
                 },
                 "9": {
                     "team_ops": 0.612,
-                    "team_wrc": 70.8,
+                    "team_wrc": 71.2,
                     "team_pa": 596,
                     "player_name": "Jim Jarvis",
                     "player_pa": 101,
                     "player_ops": 0.543,
-                    "player_wrc": 52.1,
+                    "player_wrc": 52.3,
                     "wrc_estimated": true
                 }
             }
@@ -15033,12 +15033,12 @@
                 },
                 "5": {
                     "team_ops": 0.693,
-                    "team_wrc": 85.5,
+                    "team_wrc": 87.0,
                     "team_pa": 247,
                     "player_name": "Willson Contreras",
                     "player_pa": 102,
                     "player_ops": 0.878,
-                    "player_wrc": 135.8,
+                    "player_wrc": 137.5,
                     "wrc_estimated": true
                 }
             },
@@ -15460,92 +15460,92 @@
             "2026": {
                 "1": {
                     "team_ops": 0.932,
-                    "team_wrc": 152.4,
+                    "team_wrc": 155.7,
                     "team_pa": 783,
                     "player_name": "Pete Crow-Armstrong",
                     "player_pa": 503,
                     "player_ops": 1.053,
-                    "player_wrc": 181.1,
+                    "player_wrc": 184.5,
                     "wrc_estimated": true
                 },
                 "2": {
                     "team_ops": 0.735,
-                    "team_wrc": 106.4,
+                    "team_wrc": 109.5,
                     "team_pa": 769,
                     "player_name": "Seiya Suzuki",
                     "player_pa": 296,
                     "player_ops": 0.856,
-                    "player_wrc": 138.1,
+                    "player_wrc": 141.4,
                     "wrc_estimated": true
                 },
                 "3": {
                     "team_ops": 0.802,
-                    "team_wrc": 121.6,
+                    "team_wrc": 124.8,
                     "team_pa": 746,
                     "player_name": "Michael Busch",
                     "player_pa": 338,
                     "player_ops": 0.714,
-                    "player_wrc": 100.7,
+                    "player_wrc": 103.8,
                     "wrc_estimated": true
                 },
                 "4": {
                     "team_ops": 0.775,
-                    "team_wrc": 114.2,
+                    "team_wrc": 117.3,
                     "team_pa": 724,
                     "player_name": "Alex Bregman",
                     "player_pa": 220,
                     "player_ops": 0.814,
-                    "player_wrc": 123.3,
+                    "player_wrc": 126.5,
                     "wrc_estimated": true
                 },
                 "5": {
                     "team_ops": 0.759,
-                    "team_wrc": 109.4,
+                    "team_wrc": 112.5,
                     "team_pa": 706,
                     "player_name": "Ian Happ",
                     "player_pa": 288,
                     "player_ops": 0.813,
-                    "player_wrc": 123.4,
+                    "player_wrc": 126.6,
                     "wrc_estimated": true
                 },
                 "6": {
                     "team_ops": 0.734,
-                    "team_wrc": 103.5,
+                    "team_wrc": 106.6,
                     "team_pa": 689,
                     "player_name": "Nico Hoerner",
                     "player_pa": 291,
                     "player_ops": 0.676,
-                    "player_wrc": 86.6,
+                    "player_wrc": 89.7,
                     "wrc_estimated": true
                 },
                 "7": {
                     "team_ops": 0.667,
-                    "team_wrc": 83.8,
+                    "team_wrc": 86.8,
                     "team_pa": 668,
                     "player_name": "Pedro Ramirez",
                     "player_pa": 134,
                     "player_ops": 0.641,
-                    "player_wrc": 72.7,
+                    "player_wrc": 75.7,
                     "wrc_estimated": true
                 },
                 "8": {
                     "team_ops": 0.732,
-                    "team_wrc": 104.7,
+                    "team_wrc": 107.8,
                     "team_pa": 658,
                     "player_name": "Pete Crow-Armstrong",
                     "player_pa": 121,
                     "player_ops": 0.766,
-                    "player_wrc": 111.9,
+                    "player_wrc": 115.0,
                     "wrc_estimated": true
                 },
                 "9": {
                     "team_ops": 0.746,
-                    "team_wrc": 105.9,
+                    "team_wrc": 109.1,
                     "team_pa": 639,
                     "player_name": "Dansby Swanson",
                     "player_pa": 264,
                     "player_ops": 0.693,
-                    "player_wrc": 89.7,
+                    "player_wrc": 92.7,
                     "wrc_estimated": true
                 }
             }
@@ -15958,12 +15958,12 @@
                 },
                 "5": {
                     "team_ops": 0.869,
-                    "team_wrc": 130.3,
+                    "team_wrc": 126.8,
                     "team_pa": 236,
                     "player_name": "Mike Moustakas",
                     "player_pa": 138,
                     "player_ops": 0.819,
-                    "player_wrc": 117.1,
+                    "player_wrc": 113.6,
                     "wrc_estimated": true
                 }
             },
@@ -16385,92 +16385,92 @@
             "2026": {
                 "1": {
                     "team_ops": 0.685,
-                    "team_wrc": 91.3,
+                    "team_wrc": 91.0,
                     "team_pa": 752,
                     "player_name": "Elly De La Cruz",
                     "player_pa": 240,
                     "player_ops": 0.791,
-                    "player_wrc": 118.7,
+                    "player_wrc": 118.4,
                     "wrc_estimated": true
                 },
                 "2": {
                     "team_ops": 0.818,
-                    "team_wrc": 123.5,
+                    "team_wrc": 123.2,
                     "team_pa": 726,
                     "player_name": "Sal Stewart",
                     "player_pa": 228,
                     "player_ops": 0.839,
-                    "player_wrc": 124.8,
+                    "player_wrc": 124.6,
                     "wrc_estimated": true
                 },
                 "3": {
                     "team_ops": 0.721,
-                    "team_wrc": 100.3,
+                    "team_wrc": 99.9,
                     "team_pa": 709,
                     "player_name": "Sal Stewart",
                     "player_pa": 229,
                     "player_ops": 0.622,
-                    "player_wrc": 71.0,
+                    "player_wrc": 70.6,
                     "wrc_estimated": true
                 },
                 "4": {
                     "team_ops": 0.786,
-                    "team_wrc": 116.8,
+                    "team_wrc": 116.5,
                     "team_pa": 692,
                     "player_name": "Sal Stewart",
                     "player_pa": 234,
                     "player_ops": 0.866,
-                    "player_wrc": 136.0,
+                    "player_wrc": 135.8,
                     "wrc_estimated": true
                 },
                 "5": {
                     "team_ops": 0.783,
-                    "team_wrc": 112.7,
+                    "team_wrc": 112.4,
                     "team_pa": 672,
                     "player_name": "Eugenio Suarez",
                     "player_pa": 285,
                     "player_ops": 0.747,
-                    "player_wrc": 105.4,
+                    "player_wrc": 105.0,
                     "wrc_estimated": true
                 },
                 "6": {
                     "team_ops": 0.637,
-                    "team_wrc": 76.7,
+                    "team_wrc": 76.3,
                     "team_pa": 653,
                     "player_name": "Spencer Steer",
                     "player_pa": 132,
                     "player_ops": 0.636,
-                    "player_wrc": 80.2,
+                    "player_wrc": 79.8,
                     "wrc_estimated": true
                 },
                 "7": {
                     "team_ops": 0.675,
-                    "team_wrc": 85.8,
+                    "team_wrc": 85.4,
                     "team_pa": 627,
                     "player_name": "Tyler Stephenson",
                     "player_pa": 116,
                     "player_ops": 0.696,
-                    "player_wrc": 93.8,
+                    "player_wrc": 93.4,
                     "wrc_estimated": true
                 },
                 "8": {
                     "team_ops": 0.575,
-                    "team_wrc": 57.6,
+                    "team_wrc": 57.1,
                     "team_pa": 616,
                     "player_name": "Tyler Stephenson",
                     "player_pa": 113,
                     "player_ops": 0.802,
-                    "player_wrc": 123.4,
+                    "player_wrc": 123.1,
                     "wrc_estimated": true
                 },
                 "9": {
                     "team_ops": 0.579,
-                    "team_wrc": 59.8,
+                    "team_wrc": 59.3,
                     "team_pa": 601,
                     "player_name": "Ke'Bryan Hayes",
                     "player_pa": 216,
                     "player_ops": 0.416,
-                    "player_wrc": 13.4,
+                    "player_wrc": 12.8,
                     "wrc_estimated": true
                 }
             }
@@ -16883,12 +16883,12 @@
                 },
                 "5": {
                     "team_ops": 0.667,
-                    "team_wrc": 79.0,
+                    "team_wrc": 67.4,
                     "team_pa": 250,
                     "player_name": "Daniel Murphy",
                     "player_pa": 103,
                     "player_ops": 0.586,
-                    "player_wrc": 56.1,
+                    "player_wrc": 44.4,
                     "wrc_estimated": true
                 }
             },
@@ -17310,92 +17310,92 @@
             "2026": {
                 "1": {
                     "team_ops": 0.788,
-                    "team_wrc": 116.2,
+                    "team_wrc": 108.2,
                     "team_pa": 756,
                     "player_name": "Jake McCarthy",
                     "player_pa": 462,
                     "player_ops": 0.808,
-                    "player_wrc": 119.6,
+                    "player_wrc": 111.6,
                     "wrc_estimated": true
                 },
                 "2": {
                     "team_ops": 0.753,
-                    "team_wrc": 107.3,
+                    "team_wrc": 99.3,
                     "team_pa": 739,
                     "player_name": "Mickey Moniak",
                     "player_pa": 213,
                     "player_ops": 0.826,
-                    "player_wrc": 121.1,
+                    "player_wrc": 113.2,
                     "wrc_estimated": true
                 },
                 "3": {
                     "team_ops": 0.77,
-                    "team_wrc": 107.6,
+                    "team_wrc": 99.7,
                     "team_pa": 723,
                     "player_name": "Hunter Goodman",
                     "player_pa": 287,
                     "player_ops": 0.803,
-                    "player_wrc": 112.7,
+                    "player_wrc": 104.7,
                     "wrc_estimated": true
                 },
                 "4": {
                     "team_ops": 0.876,
-                    "team_wrc": 142.0,
+                    "team_wrc": 134.1,
                     "team_pa": 705,
                     "player_name": "TJ Rumfield",
                     "player_pa": 290,
                     "player_ops": 0.936,
-                    "player_wrc": 162.0,
+                    "player_wrc": 154.3,
                     "wrc_estimated": true
                 },
                 "5": {
                     "team_ops": 0.723,
-                    "team_wrc": 102.5,
+                    "team_wrc": 94.5,
                     "team_pa": 689,
                     "player_name": "Troy Johnston",
                     "player_pa": 141,
                     "player_ops": 0.71,
-                    "player_wrc": 103.6,
+                    "player_wrc": 95.6,
                     "wrc_estimated": true
                 },
                 "6": {
                     "team_ops": 0.69,
-                    "team_wrc": 90.8,
+                    "team_wrc": 82.8,
                     "team_pa": 674,
                     "player_name": "Willi Castro",
                     "player_pa": 114,
                     "player_ops": 0.934,
-                    "player_wrc": 156.7,
+                    "player_wrc": 148.9,
                     "wrc_estimated": true
                 },
                 "7": {
                     "team_ops": 0.656,
-                    "team_wrc": 81.0,
+                    "team_wrc": 72.9,
                     "team_pa": 648,
                     "player_name": "Troy Johnston",
                     "player_pa": 90,
                     "player_ops": 0.763,
-                    "player_wrc": 112.3,
+                    "player_wrc": 104.4,
                     "wrc_estimated": true
                 },
                 "8": {
                     "team_ops": 0.669,
-                    "team_wrc": 84.7,
+                    "team_wrc": 76.6,
                     "team_pa": 628,
                     "player_name": "Ezequiel Tovar",
                     "player_pa": 109,
                     "player_ops": 0.413,
-                    "player_wrc": 14.2,
+                    "player_wrc": 5.9,
                     "wrc_estimated": true
                 },
                 "9": {
                     "team_ops": 0.696,
-                    "team_wrc": 92.2,
+                    "team_wrc": 84.2,
                     "team_pa": 611,
                     "player_name": "Ezequiel Tovar",
                     "player_pa": 179,
                     "player_ops": 0.723,
-                    "player_wrc": 95.1,
+                    "player_wrc": 87.0,
                     "wrc_estimated": true
                 }
             }
@@ -17808,12 +17808,12 @@
                 },
                 "5": {
                     "team_ops": 0.782,
-                    "team_wrc": 110.9,
+                    "team_wrc": 114.7,
                     "team_pa": 239,
                     "player_name": "Brian Anderson",
                     "player_pa": 145,
                     "player_ops": 0.859,
-                    "player_wrc": 131.2,
+                    "player_wrc": 135.1,
                     "wrc_estimated": true
                 }
             },
@@ -18245,17 +18245,17 @@
                 },
                 "2": {
                     "team_ops": 0.803,
-                    "team_wrc": 121.0,
+                    "team_wrc": 121.1,
                     "team_pa": 732,
                     "player_name": "Otto Lopez",
                     "player_pa": 194,
                     "player_ops": 0.887,
-                    "player_wrc": 144.0,
+                    "player_wrc": 144.2,
                     "wrc_estimated": true
                 },
                 "3": {
                     "team_ops": 0.762,
-                    "team_wrc": 111.1,
+                    "team_wrc": 111.2,
                     "team_pa": 711,
                     "player_name": "Otto Lopez",
                     "player_pa": 214,
@@ -18265,7 +18265,7 @@
                 },
                 "4": {
                     "team_ops": 0.742,
-                    "team_wrc": 104.9,
+                    "team_wrc": 105.0,
                     "team_pa": 693,
                     "player_name": "Xavier Edwards",
                     "player_pa": 222,
@@ -18290,7 +18290,7 @@
                     "player_name": "Owen Caissie",
                     "player_pa": 128,
                     "player_ops": 0.605,
-                    "player_wrc": 66.2,
+                    "player_wrc": 66.1,
                     "wrc_estimated": true
                 },
                 "7": {
@@ -18300,7 +18300,7 @@
                     "player_name": "Jakob Marsee",
                     "player_pa": 118,
                     "player_ops": 0.724,
-                    "player_wrc": 104.8,
+                    "player_wrc": 104.9,
                     "wrc_estimated": true
                 },
                 "8": {
@@ -18320,7 +18320,7 @@
                     "player_name": "Javier Sanoja",
                     "player_pa": 167,
                     "player_ops": 0.817,
-                    "player_wrc": 126.0,
+                    "player_wrc": 126.1,
                     "wrc_estimated": true
                 }
             }
@@ -18733,12 +18733,12 @@
                 },
                 "5": {
                     "team_ops": 0.779,
-                    "team_wrc": 104.1,
+                    "team_wrc": 104.5,
                     "team_pa": 250,
                     "player_name": "Yuli Gurriel",
                     "player_pa": 102,
                     "player_ops": 0.722,
-                    "player_wrc": 91.6,
+                    "player_wrc": 92.0,
                     "wrc_estimated": true
                 }
             },
@@ -19160,92 +19160,92 @@
             "2026": {
                 "1": {
                     "team_ops": 0.799,
-                    "team_wrc": 118.7,
+                    "team_wrc": 119.5,
                     "team_pa": 750,
                     "player_name": "Jeremy Pena",
                     "player_pa": 467,
                     "player_ops": 0.807,
-                    "player_wrc": 120.4,
+                    "player_wrc": 121.2,
                     "wrc_estimated": true
                 },
                 "2": {
                     "team_ops": 0.979,
-                    "team_wrc": 160.3,
+                    "team_wrc": 161.3,
                     "team_pa": 735,
                     "player_name": "Yordan Alvarez",
                     "player_pa": 645,
                     "player_ops": 1.028,
-                    "player_wrc": 172.7,
+                    "player_wrc": 173.8,
                     "wrc_estimated": true
                 },
                 "3": {
                     "team_ops": 0.772,
-                    "team_wrc": 115.1,
+                    "team_wrc": 115.9,
                     "team_pa": 716,
                     "player_name": "Isaac Paredes",
                     "player_pa": 465,
                     "player_ops": 0.806,
-                    "player_wrc": 125.1,
+                    "player_wrc": 126.0,
                     "wrc_estimated": true
                 },
                 "4": {
                     "team_ops": 0.707,
-                    "team_wrc": 94.6,
+                    "team_wrc": 95.3,
                     "team_pa": 703,
                     "player_name": "Christian Walker",
                     "player_pa": 247,
                     "player_ops": 0.78,
-                    "player_wrc": 111.6,
+                    "player_wrc": 112.4,
                     "wrc_estimated": true
                 },
                 "5": {
                     "team_ops": 0.722,
-                    "team_wrc": 97.8,
+                    "team_wrc": 98.6,
                     "team_pa": 677,
                     "player_name": "Jose Altuve",
                     "player_pa": 124,
                     "player_ops": 0.708,
-                    "player_wrc": 92.5,
+                    "player_wrc": 93.3,
                     "wrc_estimated": true
                 },
                 "6": {
                     "team_ops": 0.582,
-                    "team_wrc": 59.1,
+                    "team_wrc": 59.7,
                     "team_pa": 664,
                     "player_name": "Cam Smith",
                     "player_pa": 159,
                     "player_ops": 0.651,
-                    "player_wrc": 77.1,
+                    "player_wrc": 77.8,
                     "wrc_estimated": true
                 },
                 "7": {
                     "team_ops": 0.7,
-                    "team_wrc": 90.9,
+                    "team_wrc": 91.7,
                     "team_pa": 645,
                     "player_name": "Cam Smith",
                     "player_pa": 154,
                     "player_ops": 0.614,
-                    "player_wrc": 68.1,
+                    "player_wrc": 68.8,
                     "wrc_estimated": true
                 },
                 "8": {
                     "team_ops": 0.66,
-                    "team_wrc": 81.4,
+                    "team_wrc": 82.1,
                     "team_pa": 626,
                     "player_name": "Cam Smith",
                     "player_pa": 121,
                     "player_ops": 0.682,
-                    "player_wrc": 86.8,
+                    "player_wrc": 87.5,
                     "wrc_estimated": true
                 },
                 "9": {
                     "team_ops": 0.636,
-                    "team_wrc": 76.2,
+                    "team_wrc": 76.9,
                     "team_pa": 606,
                     "player_name": "Christian Vazquez",
                     "player_pa": 219,
                     "player_ops": 0.593,
-                    "player_wrc": 61.7,
+                    "player_wrc": 62.4,
                     "wrc_estimated": true
                 }
             }
@@ -19658,12 +19658,12 @@
                 },
                 "5": {
                     "team_ops": 0.851,
-                    "team_wrc": 124.0,
+                    "team_wrc": 127.6,
                     "team_pa": 259,
                     "player_name": "Chris Taylor",
                     "player_pa": 49,
                     "player_ops": 0.727,
-                    "player_wrc": 95.7,
+                    "player_wrc": 99.2,
                     "wrc_estimated": true
                 }
             },
@@ -20085,92 +20085,92 @@
             "2026": {
                 "1": {
                     "team_ops": 0.867,
-                    "team_wrc": 133.8,
+                    "team_wrc": 133.6,
                     "team_pa": 759,
                     "player_name": "Shohei Ohtani",
                     "player_pa": 607,
                     "player_ops": 0.897,
-                    "player_wrc": 140.9,
+                    "player_wrc": 140.7,
                     "wrc_estimated": true
                 },
                 "2": {
                     "team_ops": 0.674,
-                    "team_wrc": 87.8,
+                    "team_wrc": 87.4,
                     "team_pa": 745,
                     "player_name": "Andy Pages",
                     "player_pa": 302,
                     "player_ops": 0.769,
-                    "player_wrc": 112.1,
+                    "player_wrc": 111.8,
                     "wrc_estimated": true
                 },
                 "3": {
                     "team_ops": 0.822,
-                    "team_wrc": 128.2,
+                    "team_wrc": 127.9,
                     "team_pa": 728,
                     "player_name": "Freddie Freeman",
                     "player_pa": 318,
                     "player_ops": 0.931,
-                    "player_wrc": 156.9,
+                    "player_wrc": 156.8,
                     "wrc_estimated": true
                 },
                 "4": {
                     "team_ops": 0.766,
-                    "team_wrc": 110.5,
+                    "team_wrc": 110.2,
                     "team_pa": 706,
                     "player_name": "Mookie Betts",
                     "player_pa": 185,
                     "player_ops": 0.756,
-                    "player_wrc": 106.4,
+                    "player_wrc": 106.0,
                     "wrc_estimated": true
                 },
                 "5": {
                     "team_ops": 0.743,
-                    "team_wrc": 105.8,
+                    "team_wrc": 105.5,
                     "team_pa": 689,
                     "player_name": "Max Muncy",
                     "player_pa": 164,
                     "player_ops": 0.946,
-                    "player_wrc": 160.1,
+                    "player_wrc": 159.9,
                     "wrc_estimated": true
                 },
                 "6": {
                     "team_ops": 0.802,
-                    "team_wrc": 120.2,
+                    "team_wrc": 119.9,
                     "team_pa": 675,
                     "player_name": "Kyle Tucker",
                     "player_pa": 205,
                     "player_ops": 0.691,
-                    "player_wrc": 92.1,
+                    "player_wrc": 91.7,
                     "wrc_estimated": true
                 },
                 "7": {
                     "team_ops": 0.718,
-                    "team_wrc": 99.8,
+                    "team_wrc": 99.5,
                     "team_pa": 661,
                     "player_name": "Teoscar Hernandez",
                     "player_pa": 127,
                     "player_ops": 0.691,
-                    "player_wrc": 89.8,
+                    "player_wrc": 89.4,
                     "wrc_estimated": true
                 },
                 "8": {
                     "team_ops": 0.748,
-                    "team_wrc": 107.4,
+                    "team_wrc": 107.1,
                     "team_pa": 637,
                     "player_name": "Dalton Rushing",
                     "player_pa": 109,
                     "player_ops": 0.809,
-                    "player_wrc": 121.7,
+                    "player_wrc": 121.4,
                     "wrc_estimated": true
                 },
                 "9": {
                     "team_ops": 0.712,
-                    "team_wrc": 97.3,
+                    "team_wrc": 96.9,
                     "team_pa": 614,
                     "player_name": "Alex Freeland",
                     "player_pa": 178,
                     "player_ops": 0.756,
-                    "player_wrc": 111.7,
+                    "player_wrc": 111.4,
                     "wrc_estimated": true
                 }
             }
@@ -20588,7 +20588,7 @@
                     "player_name": "Keston Hiura",
                     "player_pa": 48,
                     "player_ops": 0.506,
-                    "player_wrc": 30.9,
+                    "player_wrc": 30.7,
                     "wrc_estimated": true
                 }
             },
@@ -21010,92 +21010,92 @@
             "2026": {
                 "1": {
                     "team_ops": 0.73,
-                    "team_wrc": 101.9,
+                    "team_wrc": 103.5,
                     "team_pa": 770,
                     "player_name": "Jackson Chourio",
                     "player_pa": 221,
                     "player_ops": 0.875,
-                    "player_wrc": 136.9,
+                    "player_wrc": 138.6,
                     "wrc_estimated": true
                 },
                 "2": {
                     "team_ops": 0.712,
-                    "team_wrc": 97.7,
+                    "team_wrc": 99.2,
                     "team_pa": 746,
                     "player_name": "Jackson Chourio",
                     "player_pa": 313,
                     "player_ops": 0.781,
-                    "player_wrc": 114.1,
+                    "player_wrc": 115.7,
                     "wrc_estimated": true
                 },
                 "3": {
                     "team_ops": 0.831,
-                    "team_wrc": 129.2,
+                    "team_wrc": 130.8,
                     "team_pa": 734,
                     "player_name": "Brice Turang",
                     "player_pa": 246,
                     "player_ops": 0.901,
-                    "player_wrc": 146.9,
+                    "player_wrc": 148.7,
                     "wrc_estimated": true
                 },
                 "4": {
                     "team_ops": 0.713,
-                    "team_wrc": 97.1,
+                    "team_wrc": 98.6,
                     "team_pa": 725,
                     "player_name": "William Contreras",
                     "player_pa": 276,
                     "player_ops": 0.67,
-                    "player_wrc": 81.0,
+                    "player_wrc": 82.4,
                     "wrc_estimated": true
                 },
                 "5": {
                     "team_ops": 0.86,
-                    "team_wrc": 137.3,
+                    "team_wrc": 139.0,
                     "team_pa": 704,
                     "player_name": "Jake Bauers",
                     "player_pa": 281,
                     "player_ops": 1.007,
-                    "player_wrc": 174.0,
+                    "player_wrc": 175.9,
                     "wrc_estimated": true
                 },
                 "6": {
                     "team_ops": 0.817,
-                    "team_wrc": 126.7,
+                    "team_wrc": 128.3,
                     "team_pa": 686,
                     "player_name": "Garrett Mitchell",
                     "player_pa": 133,
                     "player_ops": 1.048,
-                    "player_wrc": 187.6,
+                    "player_wrc": 189.5,
                     "wrc_estimated": true
                 },
                 "7": {
                     "team_ops": 0.666,
-                    "team_wrc": 85.7,
+                    "team_wrc": 87.2,
                     "team_pa": 660,
                     "player_name": "Sal Frelick",
                     "player_pa": 193,
                     "player_ops": 0.61,
-                    "player_wrc": 71.4,
+                    "player_wrc": 72.8,
                     "wrc_estimated": true
                 },
                 "8": {
                     "team_ops": 0.656,
-                    "team_wrc": 84.4,
+                    "team_wrc": 85.8,
                     "team_pa": 645,
                     "player_name": "Cooper Pratt",
                     "player_pa": 155,
                     "player_ops": 0.696,
-                    "player_wrc": 94.4,
+                    "player_wrc": 95.9,
                     "wrc_estimated": true
                 },
                 "9": {
                     "team_ops": 0.688,
-                    "team_wrc": 91.7,
+                    "team_wrc": 93.3,
                     "team_pa": 629,
                     "player_name": "David Hamilton",
                     "player_pa": 259,
                     "player_ops": 0.69,
-                    "player_wrc": 92.4,
+                    "player_wrc": 93.9,
                     "wrc_estimated": true
                 }
             }
@@ -21508,12 +21508,12 @@
                 },
                 "5": {
                     "team_ops": 0.692,
-                    "team_wrc": 89.2,
+                    "team_wrc": 87.0,
                     "team_pa": 248,
                     "player_name": "Kurt Suzuki",
                     "player_pa": 53,
                     "player_ops": 0.587,
-                    "player_wrc": 68.5,
+                    "player_wrc": 66.2,
                     "wrc_estimated": true
                 }
             },
@@ -21935,92 +21935,92 @@
             "2026": {
                 "1": {
                     "team_ops": 0.844,
-                    "team_wrc": 130.7,
+                    "team_wrc": 129.5,
                     "team_pa": 755,
                     "player_name": "James Wood",
                     "player_pa": 622,
                     "player_ops": 0.893,
-                    "player_wrc": 143.8,
+                    "player_wrc": 142.6,
                     "wrc_estimated": true
                 },
                 "2": {
                     "team_ops": 0.832,
-                    "team_wrc": 126.0,
+                    "team_wrc": 124.7,
                     "team_pa": 744,
                     "player_name": "Luis Garcia Jr.",
                     "player_pa": 287,
                     "player_ops": 0.934,
-                    "player_wrc": 151.9,
+                    "player_wrc": 150.7,
                     "wrc_estimated": true
                 },
                 "3": {
                     "team_ops": 0.731,
-                    "team_wrc": 100.2,
+                    "team_wrc": 98.8,
                     "team_pa": 722,
                     "player_name": "Brady House",
                     "player_pa": 196,
                     "player_ops": 0.762,
-                    "player_wrc": 110.1,
+                    "player_wrc": 108.8,
                     "wrc_estimated": true
                 },
                 "4": {
                     "team_ops": 0.817,
-                    "team_wrc": 122.9,
+                    "team_wrc": 121.6,
                     "team_pa": 712,
                     "player_name": "CJ Abrams",
                     "player_pa": 489,
                     "player_ops": 0.829,
-                    "player_wrc": 124.1,
+                    "player_wrc": 122.8,
                     "wrc_estimated": true
                 },
                 "5": {
                     "team_ops": 0.789,
-                    "team_wrc": 115.5,
+                    "team_wrc": 114.2,
                     "team_pa": 692,
                     "player_name": "Dylan Crews",
                     "player_pa": 180,
                     "player_ops": 0.638,
-                    "player_wrc": 75.4,
+                    "player_wrc": 74.0,
                     "wrc_estimated": true
                 },
                 "6": {
                     "team_ops": 0.696,
-                    "team_wrc": 92.0,
+                    "team_wrc": 90.6,
                     "team_pa": 674,
                     "player_name": "Daylen Lile",
                     "player_pa": 223,
                     "player_ops": 0.622,
-                    "player_wrc": 65.8,
+                    "player_wrc": 64.3,
                     "wrc_estimated": true
                 },
                 "7": {
                     "team_ops": 0.618,
-                    "team_wrc": 73.6,
+                    "team_wrc": 72.2,
                     "team_pa": 653,
                     "player_name": "Nasim Nunez",
                     "player_pa": 119,
                     "player_ops": 0.395,
-                    "player_wrc": 16.8,
+                    "player_wrc": 15.2,
                     "wrc_estimated": true
                 },
                 "8": {
                     "team_ops": 0.685,
-                    "team_wrc": 91.0,
+                    "team_wrc": 89.6,
                     "team_pa": 631,
                     "player_name": "Jorbit Vivas",
                     "player_pa": 144,
                     "player_ops": 0.706,
-                    "player_wrc": 97.9,
+                    "player_wrc": 96.6,
                     "wrc_estimated": true
                 },
                 "9": {
                     "team_ops": 0.634,
-                    "team_wrc": 76.8,
+                    "team_wrc": 75.3,
                     "team_pa": 612,
                     "player_name": "Nasim Nunez",
                     "player_pa": 206,
                     "player_ops": 0.59,
-                    "player_wrc": 67.7,
+                    "player_wrc": 66.3,
                     "wrc_estimated": true
                 }
             }
@@ -22433,12 +22433,12 @@
                 },
                 "5": {
                     "team_ops": 0.868,
-                    "team_wrc": 128.8,
+                    "team_wrc": 134.3,
                     "team_pa": 251,
                     "player_name": "Robinson Cano",
                     "player_pa": 128,
                     "player_ops": 0.889,
-                    "player_wrc": 132.7,
+                    "player_wrc": 138.3,
                     "wrc_estimated": true
                 }
             },
@@ -22860,92 +22860,92 @@
             "2026": {
                 "1": {
                     "team_ops": 0.673,
-                    "team_wrc": 85.7,
+                    "team_wrc": 86.6,
                     "team_pa": 748,
                     "player_name": "Francisco Lindor",
                     "player_pa": 256,
                     "player_ops": 0.682,
-                    "player_wrc": 88.6,
+                    "player_wrc": 89.5,
                     "wrc_estimated": true
                 },
                 "2": {
                     "team_ops": 0.736,
-                    "team_wrc": 101.7,
+                    "team_wrc": 102.6,
                     "team_pa": 726,
                     "player_name": "Juan Soto",
                     "player_pa": 299,
                     "player_ops": 0.86,
-                    "player_wrc": 133.2,
+                    "player_wrc": 134.2,
                     "wrc_estimated": true
                 },
                 "3": {
                     "team_ops": 0.74,
-                    "team_wrc": 102.4,
+                    "team_wrc": 103.3,
                     "team_pa": 713,
                     "player_name": "Bo Bichette",
                     "player_pa": 358,
                     "player_ops": 0.71,
-                    "player_wrc": 95.9,
+                    "player_wrc": 96.8,
                     "wrc_estimated": true
                 },
                 "4": {
                     "team_ops": 0.769,
-                    "team_wrc": 112.7,
+                    "team_wrc": 113.7,
                     "team_pa": 699,
                     "player_name": "Carson Benge",
                     "player_pa": 200,
                     "player_ops": 0.86,
-                    "player_wrc": 140.2,
+                    "player_wrc": 141.3,
                     "wrc_estimated": true
                 },
                 "5": {
                     "team_ops": 0.683,
-                    "team_wrc": 89.5,
+                    "team_wrc": 90.4,
                     "team_pa": 687,
                     "player_name": "Jared Young",
                     "player_pa": 137,
                     "player_ops": 0.824,
-                    "player_wrc": 127.4,
+                    "player_wrc": 128.4,
                     "wrc_estimated": true
                 },
                 "6": {
                     "team_ops": 0.583,
-                    "team_wrc": 60.7,
+                    "team_wrc": 61.5,
                     "team_pa": 663,
                     "player_name": "Marcus Semien",
                     "player_pa": 217,
                     "player_ops": 0.583,
-                    "player_wrc": 59.4,
+                    "player_wrc": 60.2,
                     "wrc_estimated": true
                 },
                 "7": {
                     "team_ops": 0.732,
-                    "team_wrc": 102.4,
+                    "team_wrc": 103.4,
                     "team_pa": 642,
                     "player_name": "Marcus Semien",
                     "player_pa": 176,
                     "player_ops": 0.593,
-                    "player_wrc": 65.4,
+                    "player_wrc": 66.2,
                     "wrc_estimated": true
                 },
                 "8": {
                     "team_ops": 0.741,
-                    "team_wrc": 104.0,
+                    "team_wrc": 104.9,
                     "team_pa": 627,
                     "player_name": "Brett Baty",
                     "player_pa": 150,
                     "player_ops": 0.672,
-                    "player_wrc": 82.8,
+                    "player_wrc": 83.7,
                     "wrc_estimated": true
                 },
                 "9": {
                     "team_ops": 0.687,
-                    "team_wrc": 90.1,
+                    "team_wrc": 91.0,
                     "team_pa": 606,
                     "player_name": "Luis Torrens",
                     "player_pa": 227,
                     "player_ops": 0.673,
-                    "player_wrc": 86.5,
+                    "player_wrc": 87.4,
                     "wrc_estimated": true
                 }
             }
@@ -23358,12 +23358,12 @@
                 },
                 "5": {
                     "team_ops": 0.871,
-                    "team_wrc": 132.8,
+                    "team_wrc": 131.9,
                     "team_pa": 246,
                     "player_name": "Jean Segura",
                     "player_pa": 101,
                     "player_ops": 0.89,
-                    "player_wrc": 140.9,
+                    "player_wrc": 140.1,
                     "wrc_estimated": true
                 }
             },
@@ -23785,92 +23785,92 @@
             "2026": {
                 "1": {
                     "team_ops": 0.738,
-                    "team_wrc": 102.1,
+                    "team_wrc": 98.6,
                     "team_pa": 744,
                     "player_name": "Trea Turner",
                     "player_pa": 413,
                     "player_ops": 0.727,
-                    "player_wrc": 99.4,
+                    "player_wrc": 95.9,
                     "wrc_estimated": true
                 },
                 "2": {
                     "team_ops": 0.779,
-                    "team_wrc": 114.5,
+                    "team_wrc": 111.1,
                     "team_pa": 728,
                     "player_name": "Kyle Schwarber",
                     "player_pa": 388,
                     "player_ops": 0.937,
-                    "player_wrc": 154.1,
+                    "player_wrc": 150.8,
                     "wrc_estimated": true
                 },
                 "3": {
                     "team_ops": 0.872,
-                    "team_wrc": 140.0,
+                    "team_wrc": 136.7,
                     "team_pa": 705,
                     "player_name": "Bryce Harper",
                     "player_pa": 671,
                     "player_ops": 0.882,
-                    "player_wrc": 142.4,
+                    "player_wrc": 139.1,
                     "wrc_estimated": true
                 },
                 "4": {
                     "team_ops": 0.645,
-                    "team_wrc": 77.5,
+                    "team_wrc": 73.9,
                     "team_pa": 694,
                     "player_name": "Alec Bohm",
                     "player_pa": 216,
                     "player_ops": 0.6,
-                    "player_wrc": 65.5,
+                    "player_wrc": 61.9,
                     "wrc_estimated": true
                 },
                 "5": {
                     "team_ops": 0.691,
-                    "team_wrc": 91.3,
+                    "team_wrc": 87.8,
                     "team_pa": 678,
                     "player_name": "Alec Bohm",
                     "player_pa": 287,
                     "player_ops": 0.789,
-                    "player_wrc": 120.1,
+                    "player_wrc": 116.7,
                     "wrc_estimated": true
                 },
                 "6": {
                     "team_ops": 0.639,
-                    "team_wrc": 76.6,
+                    "team_wrc": 73.1,
                     "team_pa": 660,
                     "player_name": "Bryson Stott",
                     "player_pa": 273,
                     "player_ops": 0.776,
-                    "player_wrc": 116.0,
+                    "player_wrc": 112.6,
                     "wrc_estimated": true
                 },
                 "7": {
                     "team_ops": 0.659,
-                    "team_wrc": 79.3,
+                    "team_wrc": 75.7,
                     "team_pa": 642,
                     "player_name": "J.T. Realmuto",
                     "player_pa": 149,
                     "player_ops": 0.629,
-                    "player_wrc": 76.9,
+                    "player_wrc": 73.3,
                     "wrc_estimated": true
                 },
                 "8": {
                     "team_ops": 0.711,
-                    "team_wrc": 96.4,
+                    "team_wrc": 92.9,
                     "team_pa": 623,
                     "player_name": "J.T. Realmuto",
                     "player_pa": 184,
                     "player_ops": 0.699,
-                    "player_wrc": 94.4,
+                    "player_wrc": 90.9,
                     "wrc_estimated": true
                 },
                 "9": {
                     "team_ops": 0.61,
-                    "team_wrc": 67.1,
+                    "team_wrc": 63.5,
                     "team_pa": 605,
                     "player_name": "Justin Crawford",
                     "player_pa": 283,
                     "player_ops": 0.675,
-                    "player_wrc": 86.9,
+                    "player_wrc": 83.4,
                     "wrc_estimated": true
                 }
             }
@@ -24283,12 +24283,12 @@
                 },
                 "5": {
                     "team_ops": 0.692,
-                    "team_wrc": 83.0,
+                    "team_wrc": 84.3,
                     "team_pa": 237,
                     "player_name": "Bryan Reynolds",
                     "player_pa": 98,
                     "player_ops": 0.759,
-                    "player_wrc": 101.6,
+                    "player_wrc": 103.0,
                     "wrc_estimated": true
                 }
             },
@@ -24710,92 +24710,92 @@
             "2026": {
                 "1": {
                     "team_ops": 0.692,
-                    "team_wrc": 92.3,
+                    "team_wrc": 89.7,
                     "team_pa": 762,
                     "player_name": "Oneil Cruz",
                     "player_pa": 199,
                     "player_ops": 0.694,
-                    "player_wrc": 89.4,
+                    "player_wrc": 86.8,
                     "wrc_estimated": true
                 },
                 "2": {
                     "team_ops": 0.831,
-                    "team_wrc": 127.8,
+                    "team_wrc": 125.4,
                     "team_pa": 746,
                     "player_name": "Brandon Lowe",
                     "player_pa": 557,
                     "player_ops": 0.851,
-                    "player_wrc": 130.9,
+                    "player_wrc": 128.5,
                     "wrc_estimated": true
                 },
                 "3": {
                     "team_ops": 0.777,
-                    "team_wrc": 117.2,
+                    "team_wrc": 114.7,
                     "team_pa": 729,
                     "player_name": "Bryan Reynolds",
                     "player_pa": 693,
                     "player_ops": 0.791,
-                    "player_wrc": 121.1,
+                    "player_wrc": 118.6,
                     "wrc_estimated": true
                 },
                 "4": {
                     "team_ops": 0.714,
-                    "team_wrc": 98.5,
+                    "team_wrc": 96.0,
                     "team_pa": 712,
                     "player_name": "Ryan O'Hearn",
                     "player_pa": 206,
                     "player_ops": 0.767,
-                    "player_wrc": 110.4,
+                    "player_wrc": 107.9,
                     "wrc_estimated": true
                 },
                 "5": {
                     "team_ops": 0.791,
-                    "team_wrc": 119.2,
+                    "team_wrc": 116.7,
                     "team_pa": 695,
                     "player_name": "Ryan O'Hearn",
                     "player_pa": 172,
                     "player_ops": 0.85,
-                    "player_wrc": 131.9,
+                    "player_wrc": 129.4,
                     "wrc_estimated": true
                 },
                 "6": {
                     "team_ops": 0.772,
-                    "team_wrc": 116.7,
+                    "team_wrc": 114.3,
                     "team_pa": 679,
                     "player_name": "Nick Gonzales",
                     "player_pa": 187,
                     "player_ops": 0.872,
-                    "player_wrc": 144.8,
+                    "player_wrc": 142.5,
                     "wrc_estimated": true
                 },
                 "7": {
                     "team_ops": 0.731,
-                    "team_wrc": 103.2,
+                    "team_wrc": 100.7,
                     "team_pa": 663,
                     "player_name": "Jake Mangum",
                     "player_pa": 118,
                     "player_ops": 0.682,
-                    "player_wrc": 91.9,
+                    "player_wrc": 89.4,
                     "wrc_estimated": true
                 },
                 "8": {
                     "team_ops": 0.678,
-                    "team_wrc": 88.4,
+                    "team_wrc": 85.8,
                     "team_pa": 641,
                     "player_name": "Jared Triolo",
                     "player_pa": 149,
                     "player_ops": 0.653,
-                    "player_wrc": 83.7,
+                    "player_wrc": 81.2,
                     "wrc_estimated": true
                 },
                 "9": {
                     "team_ops": 0.599,
-                    "team_wrc": 66.0,
+                    "team_wrc": 63.3,
                     "team_pa": 626,
                     "player_name": "Henry Davis",
                     "player_pa": 276,
                     "player_ops": 0.594,
-                    "player_wrc": 67.2,
+                    "player_wrc": 64.6,
                     "wrc_estimated": true
                 }
             }
@@ -25208,12 +25208,12 @@
                 },
                 "5": {
                     "team_ops": 0.654,
-                    "team_wrc": 79.4,
+                    "team_wrc": 81.9,
                     "team_pa": 224,
                     "player_name": "Paul DeJong",
                     "player_pa": 78,
                     "player_ops": 0.882,
-                    "player_wrc": 135.5,
+                    "player_wrc": 138.2,
                     "wrc_estimated": true
                 }
             },
@@ -25635,92 +25635,92 @@
             "2026": {
                 "1": {
                     "team_ops": 0.688,
-                    "team_wrc": 94.3,
+                    "team_wrc": 97.2,
                     "team_pa": 749,
                     "player_name": "JJ Wetherholt",
                     "player_pa": 614,
                     "player_ops": 0.707,
-                    "player_wrc": 100.0,
+                    "player_wrc": 103.0,
                     "wrc_estimated": true
                 },
                 "2": {
                     "team_ops": 0.715,
-                    "team_wrc": 102.3,
+                    "team_wrc": 105.3,
                     "team_pa": 736,
                     "player_name": "Ivan Herrera",
                     "player_pa": 660,
                     "player_ops": 0.727,
-                    "player_wrc": 106.1,
+                    "player_wrc": 109.1,
                     "wrc_estimated": true
                 },
                 "3": {
                     "team_ops": 0.875,
-                    "team_wrc": 139.4,
+                    "team_wrc": 142.5,
                     "team_pa": 716,
                     "player_name": "Alec Burleson",
                     "player_pa": 525,
                     "player_ops": 0.842,
-                    "player_wrc": 129.9,
+                    "player_wrc": 133.0,
                     "wrc_estimated": true
                 },
                 "4": {
                     "team_ops": 0.715,
-                    "team_wrc": 95.5,
+                    "team_wrc": 98.5,
                     "team_pa": 698,
                     "player_name": "Jordan Walker",
                     "player_pa": 416,
                     "player_ops": 0.776,
-                    "player_wrc": 111.5,
+                    "player_wrc": 114.5,
                     "wrc_estimated": true
                 },
                 "5": {
                     "team_ops": 0.653,
-                    "team_wrc": 80.3,
+                    "team_wrc": 83.2,
                     "team_pa": 684,
                     "player_name": "Nolan Gorman",
                     "player_pa": 187,
                     "player_ops": 0.603,
-                    "player_wrc": 64.7,
+                    "player_wrc": 67.5,
                     "wrc_estimated": true
                 },
                 "6": {
                     "team_ops": 0.64,
-                    "team_wrc": 78.3,
+                    "team_wrc": 81.1,
                     "team_pa": 668,
                     "player_name": "Masyn Winn",
                     "player_pa": 378,
                     "player_ops": 0.656,
-                    "player_wrc": 84.9,
+                    "player_wrc": 87.8,
                     "wrc_estimated": true
                 },
                 "7": {
                     "team_ops": 0.665,
-                    "team_wrc": 81.9,
+                    "team_wrc": 84.8,
                     "team_pa": 651,
                     "player_name": "Nathan Church",
                     "player_pa": 207,
                     "player_ops": 0.653,
-                    "player_wrc": 77.7,
+                    "player_wrc": 80.6,
                     "wrc_estimated": true
                 },
                 "8": {
                     "team_ops": 0.624,
-                    "team_wrc": 71.5,
+                    "team_wrc": 74.3,
                     "team_pa": 631,
                     "player_name": "Pedro Pages",
                     "player_pa": 138,
                     "player_ops": 0.644,
-                    "player_wrc": 76.3,
+                    "player_wrc": 79.2,
                     "wrc_estimated": true
                 },
                 "9": {
                     "team_ops": 0.612,
-                    "team_wrc": 71.6,
+                    "team_wrc": 74.4,
                     "team_pa": 608,
                     "player_name": "Victor Scott II",
                     "player_pa": 187,
                     "player_ops": 0.536,
-                    "player_wrc": 52.9,
+                    "player_wrc": 55.7,
                     "wrc_estimated": true
                 }
             }
@@ -26133,12 +26133,12 @@
                 },
                 "5": {
                     "team_ops": 0.837,
-                    "team_wrc": 123.8,
+                    "team_wrc": 126.2,
                     "team_pa": 250,
                     "player_name": "Wil Myers",
                     "player_pa": 66,
                     "player_ops": 0.84,
-                    "player_wrc": 124.2,
+                    "player_wrc": 126.6,
                     "wrc_estimated": true
                 }
             },
@@ -26560,92 +26560,92 @@
             "2026": {
                 "1": {
                     "team_ops": 0.794,
-                    "team_wrc": 117.5,
+                    "team_wrc": 120.1,
                     "team_pa": 744,
                     "player_name": "Fernando Tatis Jr.",
                     "player_pa": 535,
                     "player_ops": 0.886,
-                    "player_wrc": 141.8,
+                    "player_wrc": 144.5,
                     "wrc_estimated": true
                 },
                 "2": {
                     "team_ops": 0.667,
-                    "team_wrc": 86.2,
+                    "team_wrc": 88.7,
                     "team_pa": 727,
                     "player_name": "Jake Cronenworth",
                     "player_pa": 159,
                     "player_ops": 0.617,
-                    "player_wrc": 73.4,
+                    "player_wrc": 75.9,
                     "wrc_estimated": true
                 },
                 "3": {
                     "team_ops": 0.687,
-                    "team_wrc": 88.7,
+                    "team_wrc": 91.2,
                     "team_pa": 712,
                     "player_name": "Manny Machado",
                     "player_pa": 438,
                     "player_ops": 0.72,
-                    "player_wrc": 97.9,
+                    "player_wrc": 100.4,
                     "wrc_estimated": true
                 },
                 "4": {
                     "team_ops": 0.792,
-                    "team_wrc": 117.3,
+                    "team_wrc": 119.9,
                     "team_pa": 691,
                     "player_name": "Ty France",
                     "player_pa": 264,
                     "player_ops": 0.886,
-                    "player_wrc": 144.4,
+                    "player_wrc": 147.1,
                     "wrc_estimated": true
                 },
                 "5": {
                     "team_ops": 0.751,
-                    "team_wrc": 106.3,
+                    "team_wrc": 108.9,
                     "team_pa": 677,
                     "player_name": "Jackson Merrill",
                     "player_pa": 284,
                     "player_ops": 0.9,
-                    "player_wrc": 142.7,
+                    "player_wrc": 145.4,
                     "wrc_estimated": true
                 },
                 "6": {
                     "team_ops": 0.719,
-                    "team_wrc": 100.8,
+                    "team_wrc": 103.4,
                     "team_pa": 658,
                     "player_name": "Xander Bogaerts",
                     "player_pa": 151,
                     "player_ops": 0.766,
-                    "player_wrc": 118.8,
+                    "player_wrc": 121.4,
                     "wrc_estimated": true
                 },
                 "7": {
                     "team_ops": 0.764,
-                    "team_wrc": 110.2,
+                    "team_wrc": 112.8,
                     "team_pa": 641,
                     "player_name": "Ty France",
                     "player_pa": 93,
                     "player_ops": 0.924,
-                    "player_wrc": 146.4,
+                    "player_wrc": 149.1,
                     "wrc_estimated": true
                 },
                 "8": {
                     "team_ops": 0.65,
-                    "team_wrc": 80.1,
+                    "team_wrc": 82.6,
                     "team_pa": 620,
                     "player_name": "Freddy Fermin",
                     "player_pa": 116,
                     "player_ops": 0.524,
-                    "player_wrc": 47.3,
+                    "player_wrc": 49.6,
                     "wrc_estimated": true
                 },
                 "9": {
                     "team_ops": 0.614,
-                    "team_wrc": 71.4,
+                    "team_wrc": 73.8,
                     "team_pa": 600,
                     "player_name": "Freddy Fermin",
                     "player_pa": 126,
                     "player_ops": 0.613,
-                    "player_wrc": 69.0,
+                    "player_wrc": 71.4,
                     "wrc_estimated": true
                 }
             }
@@ -27058,12 +27058,12 @@
                 },
                 "5": {
                     "team_ops": 0.726,
-                    "team_wrc": 90.4,
+                    "team_wrc": 93.1,
                     "team_pa": 254,
                     "player_name": "Evan Longoria",
                     "player_pa": 76,
                     "player_ops": 0.618,
-                    "player_wrc": 61.0,
+                    "player_wrc": 63.7,
                     "wrc_estimated": true
                 }
             },
@@ -27485,92 +27485,92 @@
             "2026": {
                 "1": {
                     "team_ops": 0.707,
-                    "team_wrc": 93.3,
+                    "team_wrc": 95.3,
                     "team_pa": 744,
                     "player_name": "Willy Adames",
                     "player_pa": 139,
                     "player_ops": 0.709,
-                    "player_wrc": 89.2,
+                    "player_wrc": 91.2,
                     "wrc_estimated": true
                 },
                 "2": {
                     "team_ops": 0.818,
-                    "team_wrc": 123.8,
+                    "team_wrc": 126.0,
                     "team_pa": 726,
                     "player_name": "Luis Arraez",
                     "player_pa": 215,
                     "player_ops": 0.898,
-                    "player_wrc": 148.0,
+                    "player_wrc": 150.3,
                     "wrc_estimated": true
                 },
                 "3": {
                     "team_ops": 0.702,
-                    "team_wrc": 92.2,
+                    "team_wrc": 94.2,
                     "team_pa": 708,
                     "player_name": "Casey Schmitt",
                     "player_pa": 183,
                     "player_ops": 0.642,
-                    "player_wrc": 71.1,
+                    "player_wrc": 73.1,
                     "wrc_estimated": true
                 },
                 "4": {
                     "team_ops": 0.781,
-                    "team_wrc": 112.4,
+                    "team_wrc": 114.5,
                     "team_pa": 688,
                     "player_name": "Rafael Devers",
                     "player_pa": 381,
                     "player_ops": 0.848,
-                    "player_wrc": 129.3,
+                    "player_wrc": 131.5,
                     "wrc_estimated": true
                 },
                 "5": {
                     "team_ops": 0.656,
-                    "team_wrc": 79.2,
+                    "team_wrc": 81.2,
                     "team_pa": 676,
                     "player_name": "Jung Hoo Lee",
                     "player_pa": 213,
                     "player_ops": 0.667,
-                    "player_wrc": 83.1,
+                    "player_wrc": 85.0,
                     "wrc_estimated": true
                 },
                 "6": {
                     "team_ops": 0.665,
-                    "team_wrc": 84.1,
+                    "team_wrc": 86.1,
                     "team_pa": 661,
                     "player_name": "Willy Adames",
                     "player_pa": 153,
                     "player_ops": 0.596,
-                    "player_wrc": 65.6,
+                    "player_wrc": 67.5,
                     "wrc_estimated": true
                 },
                 "7": {
                     "team_ops": 0.741,
-                    "team_wrc": 102.1,
+                    "team_wrc": 104.1,
                     "team_pa": 642,
                     "player_name": "Matt Chapman",
                     "player_pa": 78,
                     "player_ops": 0.858,
-                    "player_wrc": 136.4,
+                    "player_wrc": 138.6,
                     "wrc_estimated": true
                 },
                 "8": {
                     "team_ops": 0.638,
-                    "team_wrc": 78.0,
+                    "team_wrc": 80.0,
                     "team_pa": 619,
                     "player_name": "Drew Gilbert",
                     "player_pa": 168,
                     "player_ops": 0.592,
-                    "player_wrc": 69.7,
+                    "player_wrc": 71.7,
                     "wrc_estimated": true
                 },
                 "9": {
                     "team_ops": 0.626,
-                    "team_wrc": 71.8,
+                    "team_wrc": 73.7,
                     "team_pa": 597,
                     "player_name": "Christian Koss",
                     "player_pa": 186,
                     "player_ops": 0.592,
-                    "player_wrc": 62.8,
+                    "player_wrc": 64.8,
                     "wrc_estimated": true
                 }
             }
@@ -27662,92 +27662,92 @@
             "2026": {
                 "1": {
                     "team_ops": 0.801,
-                    "team_wrc": 122.7,
+                    "team_wrc": 114.4,
                     "team_pa": 749,
                     "player_name": "Henry Bolte",
                     "player_pa": 238,
                     "player_ops": 0.828,
-                    "player_wrc": 131.4,
+                    "player_wrc": 123.1,
                     "wrc_estimated": true
                 },
                 "2": {
                     "team_ops": 0.762,
-                    "team_wrc": 108.8,
+                    "team_wrc": 100.4,
                     "team_pa": 729,
                     "player_name": "Shea Langeliers",
                     "player_pa": 217,
                     "player_ops": 0.851,
-                    "player_wrc": 132.2,
+                    "player_wrc": 123.9,
                     "wrc_estimated": true
                 },
                 "3": {
                     "team_ops": 0.741,
-                    "team_wrc": 104.1,
+                    "team_wrc": 95.7,
                     "team_pa": 712,
                     "player_name": "Shea Langeliers",
                     "player_pa": 201,
                     "player_ops": 0.727,
-                    "player_wrc": 98.9,
+                    "player_wrc": 90.5,
                     "wrc_estimated": true
                 },
                 "4": {
                     "team_ops": 0.725,
-                    "team_wrc": 99.6,
+                    "team_wrc": 91.1,
                     "team_pa": 696,
                     "player_name": "Tyler Soderstrom",
                     "player_pa": 176,
                     "player_ops": 0.763,
-                    "player_wrc": 108.1,
+                    "player_wrc": 99.7,
                     "wrc_estimated": true
                 },
                 "5": {
                     "team_ops": 0.74,
-                    "team_wrc": 103.4,
+                    "team_wrc": 95.0,
                     "team_pa": 682,
                     "player_name": "Jacob Wilson",
                     "player_pa": 137,
                     "player_ops": 0.704,
-                    "player_wrc": 92.6,
+                    "player_wrc": 84.1,
                     "wrc_estimated": true
                 },
                 "6": {
                     "team_ops": 0.722,
-                    "team_wrc": 99.8,
+                    "team_wrc": 91.4,
                     "team_pa": 665,
                     "player_name": "Lawrence Butler",
                     "player_pa": 117,
                     "player_ops": 0.703,
-                    "player_wrc": 97.7,
+                    "player_wrc": 89.3,
                     "wrc_estimated": true
                 },
                 "7": {
                     "team_ops": 0.683,
-                    "team_wrc": 89.9,
+                    "team_wrc": 81.5,
                     "team_pa": 651,
                     "player_name": "Max Muncy",
                     "player_pa": 141,
                     "player_ops": 0.713,
-                    "player_wrc": 97.6,
+                    "player_wrc": 89.1,
                     "wrc_estimated": true
                 },
                 "8": {
                     "team_ops": 0.609,
-                    "team_wrc": 69.8,
+                    "team_wrc": 61.2,
                     "team_pa": 631,
                     "player_name": "Jeff McNeil",
                     "player_pa": 128,
                     "player_ops": 0.517,
-                    "player_wrc": 49.6,
+                    "player_wrc": 41.0,
                     "wrc_estimated": true
                 },
                 "9": {
                     "team_ops": 0.659,
-                    "team_wrc": 81.8,
+                    "team_wrc": 73.3,
                     "team_pa": 611,
                     "player_name": "Alika Williams",
                     "player_pa": 126,
                     "player_ops": 0.787,
-                    "player_wrc": 114.3,
+                    "player_wrc": 105.9,
                     "wrc_estimated": true
                 }
             }
@@ -27941,7 +27941,7 @@
             },
             "5": {
                 "ops": 0.766,
-                "wrc_plus": 104.7,
+                "wrc_plus": 104.8,
                 "wrc_estimated": true
             }
         },
@@ -28143,7 +28143,7 @@
             },
             "2": {
                 "ops": 0.765,
-                "wrc_plus": 110.7,
+                "wrc_plus": 110.6,
                 "wrc_estimated": true
             },
             "3": {
@@ -28153,32 +28153,32 @@
             },
             "4": {
                 "ops": 0.742,
-                "wrc_plus": 104.3,
+                "wrc_plus": 104.2,
                 "wrc_estimated": true
             },
             "5": {
                 "ops": 0.715,
-                "wrc_plus": 97.2,
+                "wrc_plus": 97.1,
                 "wrc_estimated": true
             },
             "6": {
                 "ops": 0.7,
-                "wrc_plus": 93.7,
+                "wrc_plus": 93.6,
                 "wrc_estimated": true
             },
             "7": {
                 "ops": 0.69,
-                "wrc_plus": 91.0,
+                "wrc_plus": 90.9,
                 "wrc_estimated": true
             },
             "8": {
                 "ops": 0.665,
-                "wrc_plus": 84.4,
+                "wrc_plus": 84.2,
                 "wrc_estimated": true
             },
             "9": {
                 "ops": 0.639,
-                "wrc_plus": 77.2,
+                "wrc_plus": 77.0,
                 "wrc_estimated": true
             }
         }

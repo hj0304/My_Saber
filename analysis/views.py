@@ -97,11 +97,13 @@ def pitcher_meta_view(request):
     
     real_data = []
     seasons, games = [], 0
+    effects = None  # 팀 전력을 통제한 회귀 추정 (data_science/build_pitcher_matrix.py)
     if os.path.exists(json_path):
         try:
             payload = read_cached(json_path, load_json)
             real_data = payload['matrix']
             seasons, games = payload['seasons'], payload['games']
+            effects = payload.get('effects')
         except Exception as e:
             print(f"Error loading JSON: {e}")
             real_data = []
@@ -165,6 +167,7 @@ def pitcher_meta_view(request):
         'games': games,
         'tradeoff': inning_run_tradeoff(data_map),
         'min_cell_games': MIN_CELL_GAMES,
+        'effects': effects,
     }
     
     return render(request, 'analysis/pitcher_meta.html', context)

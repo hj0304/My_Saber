@@ -5,6 +5,14 @@
     ],
     "league_mean_season": 2026,
     "min_half_sample": 50,
+    "projection": {
+        "targets": [
+            2019,
+            2026
+        ],
+        "min_target_sample": 200,
+        "min_last_sample": 100
+    },
     "stats": {
         "Offense": {
             "Swing%": {
@@ -14,7 +22,23 @@
                 "players": 5059,
                 "rmse_raw": 0.0447,
                 "rmse_regressed": 0.0414,
-                "rmse_league": 0.0587
+                "rmse_league": 0.0587,
+                "projection": {
+                    "latest": {
+                        "players": 434,
+                        "rmse_last": 0.0348,
+                        "rmse_weighted": 0.0321,
+                        "rmse_league": 0.0499,
+                        "rmse_projection": 0.0306
+                    },
+                    "all": {
+                        "players": 3387,
+                        "rmse_last": 0.0363,
+                        "rmse_weighted": 0.0333,
+                        "rmse_league": 0.0515,
+                        "rmse_projection": 0.032
+                    }
+                }
             },
             "Contact%": {
                 "unit": "스윙",
@@ -23,7 +47,23 @@
                 "players": 4493,
                 "rmse_raw": 0.0466,
                 "rmse_regressed": 0.0431,
-                "rmse_league": 0.0674
+                "rmse_league": 0.0674,
+                "projection": {
+                    "latest": {
+                        "players": 375,
+                        "rmse_last": 0.0343,
+                        "rmse_weighted": 0.0319,
+                        "rmse_league": 0.0607,
+                        "rmse_projection": 0.0311
+                    },
+                    "all": {
+                        "players": 2837,
+                        "rmse_last": 0.0373,
+                        "rmse_weighted": 0.0353,
+                        "rmse_league": 0.0612,
+                        "rmse_projection": 0.0346
+                    }
+                }
             },
             "Strikeout Rate": {
                 "unit": "PA",
@@ -32,7 +72,23 @@
                 "players": 3886,
                 "rmse_raw": 0.0509,
                 "rmse_regressed": 0.0472,
-                "rmse_league": 0.0681
+                "rmse_league": 0.0681,
+                "projection": {
+                    "latest": {
+                        "players": 298,
+                        "rmse_last": 0.038,
+                        "rmse_weighted": 0.0334,
+                        "rmse_league": 0.0598,
+                        "rmse_projection": 0.0326
+                    },
+                    "all": {
+                        "players": 2165,
+                        "rmse_last": 0.04,
+                        "rmse_weighted": 0.0364,
+                        "rmse_league": 0.0598,
+                        "rmse_projection": 0.0353
+                    }
+                }
             },
             "Walk Rate": {
                 "unit": "PA",
@@ -41,7 +97,23 @@
                 "players": 3886,
                 "rmse_raw": 0.0341,
                 "rmse_regressed": 0.0296,
-                "rmse_league": 0.0345
+                "rmse_league": 0.0345,
+                "projection": {
+                    "latest": {
+                        "players": 298,
+                        "rmse_last": 0.0268,
+                        "rmse_weighted": 0.0232,
+                        "rmse_league": 0.0286,
+                        "rmse_projection": 0.0219
+                    },
+                    "all": {
+                        "players": 2165,
+                        "rmse_last": 0.0244,
+                        "rmse_weighted": 0.0213,
+                        "rmse_league": 0.0292,
+                        "rmse_projection": 0.0203
+                    }
+                }
             },
             "Home Run Rate": {
                 "unit": "PA",
@@ -50,7 +122,23 @@
                 "players": 3886,
                 "rmse_raw": 0.0193,
                 "rmse_regressed": 0.0166,
-                "rmse_league": 0.0189
+                "rmse_league": 0.0189,
+                "projection": {
+                    "latest": {
+                        "players": 298,
+                        "rmse_last": 0.0137,
+                        "rmse_weighted": 0.0117,
+                        "rmse_league": 0.0138,
+                        "rmse_projection": 0.0108
+                    },
+                    "all": {
+                        "players": 2165,
+                        "rmse_last": 0.0153,
+                        "rmse_weighted": 0.0134,
+                        "rmse_league": 0.0158,
+                        "rmse_projection": 0.0125
+                    }
+                }
             },
             "AVG": {
                 "unit": "AB",
@@ -59,7 +147,23 @@
                 "players": 3758,
                 "rmse_raw": 0.0514,
                 "rmse_regressed": 0.0411,
-                "rmse_league": 0.0428
+                "rmse_league": 0.0428,
+                "projection": {
+                    "latest": {
+                        "players": 278,
+                        "rmse_last": 0.0337,
+                        "rmse_weighted": 0.0308,
+                        "rmse_league": 0.0287,
+                        "rmse_projection": 0.0266
+                    },
+                    "all": {
+                        "players": 1994,
+                        "rmse_last": 0.0353,
+                        "rmse_weighted": 0.0313,
+                        "rmse_league": 0.0307,
+                        "rmse_projection": 0.0273
+                    }
+                }
             },
             "OBP": {
                 "unit": "PA",
@@ -68,7 +172,23 @@
                 "players": 3879,
                 "rmse_raw": 0.0544,
                 "rmse_regressed": 0.0444,
-                "rmse_league": 0.0472
+                "rmse_league": 0.0472,
+                "projection": {
+                    "latest": {
+                        "players": 296,
+                        "rmse_last": 0.0384,
+                        "rmse_weighted": 0.034,
+                        "rmse_league": 0.0334,
+                        "rmse_projection": 0.0298
+                    },
+                    "all": {
+                        "players": 2161,
+                        "rmse_last": 0.0386,
+                        "rmse_weighted": 0.0339,
+                        "rmse_league": 0.0353,
+                        "rmse_projection": 0.0301
+                    }
+                }
             },
             "SLG": {
                 "unit": "AB",
@@ -77,7 +197,23 @@
                 "players": 3758,
                 "rmse_raw": 0.1044,
                 "rmse_regressed": 0.0861,
-                "rmse_league": 0.0919
+                "rmse_league": 0.0919,
+                "projection": {
+                    "latest": {
+                        "players": 278,
+                        "rmse_last": 0.0706,
+                        "rmse_weighted": 0.0648,
+                        "rmse_league": 0.0617,
+                        "rmse_projection": 0.0569
+                    },
+                    "all": {
+                        "players": 1994,
+                        "rmse_last": 0.0768,
+                        "rmse_weighted": 0.0688,
+                        "rmse_league": 0.071,
+                        "rmse_projection": 0.0622
+                    }
+                }
             },
             "ISO": {
                 "unit": "AB",
@@ -86,7 +222,23 @@
                 "players": 3758,
                 "rmse_raw": 0.0697,
                 "rmse_regressed": 0.0596,
-                "rmse_league": 0.0673
+                "rmse_league": 0.0673,
+                "projection": {
+                    "latest": {
+                        "players": 278,
+                        "rmse_last": 0.049,
+                        "rmse_weighted": 0.0437,
+                        "rmse_league": 0.049,
+                        "rmse_projection": 0.0402
+                    },
+                    "all": {
+                        "players": 1994,
+                        "rmse_last": 0.0539,
+                        "rmse_weighted": 0.0483,
+                        "rmse_league": 0.0562,
+                        "rmse_projection": 0.0451
+                    }
+                }
             },
             "Line Drive%": {
                 "unit": "타구",
@@ -95,7 +247,23 @@
                 "players": 3381,
                 "rmse_raw": 0.0534,
                 "rmse_regressed": 0.0418,
-                "rmse_league": 0.0426
+                "rmse_league": 0.0426,
+                "projection": {
+                    "latest": {
+                        "players": 230,
+                        "rmse_last": 0.034,
+                        "rmse_weighted": 0.0291,
+                        "rmse_league": 0.0269,
+                        "rmse_projection": 0.0251
+                    },
+                    "all": {
+                        "players": 1566,
+                        "rmse_last": 0.0365,
+                        "rmse_weighted": 0.0309,
+                        "rmse_league": 0.0287,
+                        "rmse_projection": 0.0267
+                    }
+                }
             },
             "Ground Ball%": {
                 "unit": "타구",
@@ -104,7 +272,23 @@
                 "players": 3381,
                 "rmse_raw": 0.0642,
                 "rmse_regressed": 0.0582,
-                "rmse_league": 0.0752
+                "rmse_league": 0.0752,
+                "projection": {
+                    "latest": {
+                        "players": 230,
+                        "rmse_last": 0.0453,
+                        "rmse_weighted": 0.0439,
+                        "rmse_league": 0.0612,
+                        "rmse_projection": 0.0421
+                    },
+                    "all": {
+                        "players": 1566,
+                        "rmse_last": 0.0487,
+                        "rmse_weighted": 0.0449,
+                        "rmse_league": 0.0644,
+                        "rmse_projection": 0.043
+                    }
+                }
             },
             "Fly Ball%": {
                 "unit": "타구",
@@ -113,7 +297,23 @@
                 "players": 3381,
                 "rmse_raw": 0.0566,
                 "rmse_regressed": 0.051,
-                "rmse_league": 0.0618
+                "rmse_league": 0.0618,
+                "projection": {
+                    "latest": {
+                        "players": 230,
+                        "rmse_last": 0.0382,
+                        "rmse_weighted": 0.0344,
+                        "rmse_league": 0.0503,
+                        "rmse_projection": 0.0334
+                    },
+                    "all": {
+                        "players": 1566,
+                        "rmse_last": 0.0409,
+                        "rmse_weighted": 0.0371,
+                        "rmse_league": 0.0528,
+                        "rmse_projection": 0.0357
+                    }
+                }
             },
             "Popup%": {
                 "unit": "타구",
@@ -122,7 +322,23 @@
                 "players": 3381,
                 "rmse_raw": 0.034,
                 "rmse_regressed": 0.0297,
-                "rmse_league": 0.0342
+                "rmse_league": 0.0342,
+                "projection": {
+                    "latest": {
+                        "players": 230,
+                        "rmse_last": 0.0262,
+                        "rmse_weighted": 0.0217,
+                        "rmse_league": 0.0273,
+                        "rmse_projection": 0.0206
+                    },
+                    "all": {
+                        "players": 1566,
+                        "rmse_last": 0.0244,
+                        "rmse_weighted": 0.0216,
+                        "rmse_league": 0.0278,
+                        "rmse_projection": 0.0204
+                    }
+                }
             }
         },
         "Pitching": {
@@ -133,7 +349,23 @@
                 "players": 3999,
                 "rmse_raw": 0.0563,
                 "rmse_regressed": 0.0504,
-                "rmse_league": 0.0641
+                "rmse_league": 0.0641,
+                "projection": {
+                    "latest": {
+                        "players": 271,
+                        "rmse_last": 0.0439,
+                        "rmse_weighted": 0.0405,
+                        "rmse_league": 0.055,
+                        "rmse_projection": 0.0391
+                    },
+                    "all": {
+                        "players": 1942,
+                        "rmse_last": 0.0456,
+                        "rmse_weighted": 0.042,
+                        "rmse_league": 0.0566,
+                        "rmse_projection": 0.0402
+                    }
+                }
             },
             "BB/PA": {
                 "unit": "PA",
@@ -142,7 +374,23 @@
                 "players": 3999,
                 "rmse_raw": 0.0339,
                 "rmse_regressed": 0.0287,
-                "rmse_league": 0.0316
+                "rmse_league": 0.0316,
+                "projection": {
+                    "latest": {
+                        "players": 271,
+                        "rmse_last": 0.0225,
+                        "rmse_weighted": 0.0209,
+                        "rmse_league": 0.0235,
+                        "rmse_projection": 0.0192
+                    },
+                    "all": {
+                        "players": 1942,
+                        "rmse_last": 0.0249,
+                        "rmse_weighted": 0.0222,
+                        "rmse_league": 0.0243,
+                        "rmse_projection": 0.0202
+                    }
+                }
             },
             "HR/PA": {
                 "unit": "PA",
@@ -151,7 +399,23 @@
                 "players": 3999,
                 "rmse_raw": 0.0209,
                 "rmse_regressed": 0.0166,
-                "rmse_league": 0.0168
+                "rmse_league": 0.0168,
+                "projection": {
+                    "latest": {
+                        "players": 271,
+                        "rmse_last": 0.0139,
+                        "rmse_weighted": 0.012,
+                        "rmse_league": 0.0117,
+                        "rmse_projection": 0.0107
+                    },
+                    "all": {
+                        "players": 1942,
+                        "rmse_last": 0.0151,
+                        "rmse_weighted": 0.0131,
+                        "rmse_league": 0.012,
+                        "rmse_projection": 0.0114
+                    }
+                }
             },
             "GB%": {
                 "unit": "타구",
@@ -160,7 +424,23 @@
                 "players": 3381,
                 "rmse_raw": 0.0706,
                 "rmse_regressed": 0.065,
-                "rmse_league": 0.0866
+                "rmse_league": 0.0866,
+                "projection": {
+                    "latest": {
+                        "players": 161,
+                        "rmse_last": 0.0508,
+                        "rmse_weighted": 0.048,
+                        "rmse_league": 0.0649,
+                        "rmse_projection": 0.044
+                    },
+                    "all": {
+                        "players": 1006,
+                        "rmse_last": 0.0485,
+                        "rmse_weighted": 0.045,
+                        "rmse_league": 0.067,
+                        "rmse_projection": 0.0427
+                    }
+                }
             },
             "FB%": {
                 "unit": "타구",
@@ -169,7 +449,23 @@
                 "players": 3381,
                 "rmse_raw": 0.0604,
                 "rmse_regressed": 0.0526,
-                "rmse_league": 0.0613
+                "rmse_league": 0.0613,
+                "projection": {
+                    "latest": {
+                        "players": 161,
+                        "rmse_last": 0.0413,
+                        "rmse_weighted": 0.0357,
+                        "rmse_league": 0.0446,
+                        "rmse_projection": 0.033
+                    },
+                    "all": {
+                        "players": 1006,
+                        "rmse_last": 0.0402,
+                        "rmse_weighted": 0.0367,
+                        "rmse_league": 0.046,
+                        "rmse_projection": 0.0345
+                    }
+                }
             }
         }
     }
