@@ -61,8 +61,13 @@ TEMPLATES = [
 WSGI_APPLICATION = 'config.wsgi.application'
 
 # Database
-# 기본값은 빈 딕셔너리거나 더미 설정 (로컬 설정이 덮어씀)
-DATABASES = {}
+# 기본값은 프로젝트 루트의 SQLite (로컬 설정이 있으면 덮어씀)
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
+    }
+}
 
 # Password validation
 AUTH_PASSWORD_VALIDATORS = [

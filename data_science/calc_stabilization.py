@@ -8,143 +8,153 @@ current_dir = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(current_dir)
 from data_loader import StatcastLoader
 
-def get_slg_value(event):
-    """장타율 계산을 위한 루타 수 매핑"""
-    if event == 'single': return 1
-    elif event == 'double': return 2
-    elif event == 'triple': return 3
-    elif event == 'home_run': return 4
-    return 0
+# 분석에 필요한 컬럼만 로드 (전체 로드 대비 메모리 절약)
+LOAD_COLUMNS = ['game_date', 'game_pk', 'at_bat_number', 'pitch_number', 'game_year',
+                'batter', 'pitcher', 'events', 'description', 'bb_type']
 
-def calculate_correlations():
-    loader = StatcastLoader()
-    df = loader.load_all_years()
-    
-    if df is None: return
+THRESHOLDS = range(50, 601, 50)  # 구간 설정 (50 ~ 600)
+MIN_PLAYERS = 50                 # 선수-시즌이 이보다 적은 구간은 건너뜀
 
-    print("🚀 고급 스탯 신뢰도 분석 시작 (MLB Statcast)...")
+SWINGS = ['foul', 'foul_bunt', 'foul_tip', 'hit_into_play', 'swinging_strike', 'swinging_strike_blocked', 'missed_bunt']
+CONTACTS = ['foul', 'foul_bunt', 'foul_tip', 'hit_into_play']
+HITS = ['single', 'double', 'triple', 'home_run']
+TOTAL_BASES = {'single': 1, 'double': 2, 'triple': 3, 'home_run': 4}
 
-    # 1. 기본 전처리
-    df['year'] = pd.to_datetime(df['game_date']).dt.year
-    df['player_season_id'] = df['player_name'] + "_" + df['year'].astype(str)
-    
-    # 반분 신뢰도용 그룹 (홀수/짝수)
-    df['group'] = np.where(df.index % 2 == 0, 'A', 'B')
+# events 값이 있어도 타석(PA)으로 치지 않는 경우 (주자 아웃으로 이닝이 끝난 타석 등)
+NON_PA = ['truncated_pa', 'ejection', 'game_advisory']
+# 타석이지만 타수(AB)에서는 빠지는 경우
+NON_AB = ['walk', 'intent_walk', 'hit_by_pitch', 'sac_fly', 'sac_fly_double_play',
+          'sac_bunt', 'sac_bunt_double_play', 'catcher_interf']
+# 타석이지만 출루율 분모(AB + BB + HBP + SF)에서는 빠지는 경우
+NON_OBP = ['sac_bunt', 'sac_bunt_double_play', 'catcher_interf']
 
-    # ---------------------------------------------------------
-    # 2. 파생 변수 생성 (Statcast -> 야구 지표 매핑)
-    # ---------------------------------------------------------
-    
-    # (1) 스윙/컨택 관련 (description 컬럼 활용)
-    swings = ['foul', 'foul_bunt', 'foul_tip', 'hit_into_play', 'swinging_strike', 'swinging_strike_blocked', 'missed_bunt']
-    contacts = ['foul', 'foul_bunt', 'foul_tip', 'hit_into_play']
-    
-    df['is_swing'] = df['description'].isin(swings).astype(int)
-    df['is_contact'] = df['description'].isin(contacts).astype(int) # 분모는 Swing일 때만 써야 함
-    
-    # (2) 타구질 관련 (bb_type 활용)
+
+def split_half_reliability(df, id_col, value_col, n):
+    """
+    표본 n개 시점의 반분 신뢰도(Spearman-Brown 보정)를 계산한다.
+
+    df는 분모가 되는 이벤트 1건이 1행이고, 선수별로 시간순 정렬되어 있어야 한다.
+    이벤트가 n개 이상인 선수만 골라 각자의 '첫 n개'만 사용하고,
+    홀수 번째 / 짝수 번째로 n/2개씩 나눠 두 절반 사이의 상관을 구한다.
+
+    반환: (신뢰도, 분석에 쓰인 선수 수)
+    """
+    seq = df.groupby(id_col).cumcount()
+    size = df.groupby(id_col)[value_col].transform('size')
+    use = (size >= n) & (seq < n)
+
+    sample = df.loc[use, [id_col, value_col]].assign(half=seq[use] % 2)
+    halves = sample.groupby([id_col, 'half'])[value_col].mean().unstack()
+
+    if len(halves) < 3:  # 2명 이하면 상관이 항상 ±1이라 의미가 없음
+        return np.nan, len(halves)
+
+    r = halves[0].corr(halves[1])
+    r_corrected = (2 * r) / (1 + r)  # 스피어만-브라운 보정 (절반 길이 -> 전체 길이)
+    return r_corrected, len(halves)
+
+
+def prepare(df):
+    """Statcast 투구 데이터를 시간순으로 정렬하고 스탯 계산용 컬럼을 붙인다."""
+    df = df.sort_values(by=['game_date', 'game_pk', 'at_bat_number', 'pitch_number']).reset_index(drop=True)
+
+    # 선수-시즌 ID. Statcast의 player_name은 '투수' 이름이므로 타자는 batter ID로 묶어야 한다.
+    year = df['game_year'].astype('int64')
+    df['batter_season'] = year * 1_000_000 + df['batter'].astype('int64')
+    df['pitcher_season'] = year * 1_000_000 + df['pitcher'].astype('int64')
+
+    # (1) 스윙/컨택 (description 컬럼)
+    df['is_swing'] = df['description'].isin(SWINGS)
+    df['is_contact'] = df['description'].isin(CONTACTS).astype(int)
+    df['swing_val'] = df['is_swing'].astype(int)
+
+    # (2) 타구질 (bb_type 컬럼)
+    df['is_batted'] = df['bb_type'].notnull()
     df['is_gb'] = (df['bb_type'] == 'ground_ball').astype(int)
     df['is_ld'] = (df['bb_type'] == 'line_drive').astype(int)
     df['is_fb'] = (df['bb_type'] == 'fly_ball').astype(int)
     df['is_popup'] = (df['bb_type'] == 'popup').astype(int)
-    
-    # (3) 결과 관련 (events 활용)
+
+    # (3) 타석 결과 (events 컬럼)
+    df['is_pa'] = df['events'].notnull() & ~df['events'].isin(NON_PA)
+    df['is_ab'] = df['is_pa'] & ~df['events'].isin(NON_AB)
+    df['is_obp_pa'] = df['is_pa'] & ~df['events'].isin(NON_OBP)
+
     df['is_k'] = df['events'].isin(['strikeout', 'strikeout_double_play']).astype(int)
-    df['is_bb'] = df['events'].isin(['walk']).astype(int)
-    df['is_1b'] = (df['events'] == 'single').astype(int)
+    df['is_bb'] = (df['events'] == 'walk').astype(int)
     df['is_hr'] = (df['events'] == 'home_run').astype(int)
-    
-    # (4) AVG, OBP, SLG용
-    df['is_hit'] = df['events'].isin(['single', 'double', 'triple', 'home_run']).astype(int)
-    df['is_onbase'] = df['events'].isin(['single', 'double', 'triple', 'home_run', 'walk', 'hit_by_pitch']).astype(int)
-    df['slg_val'] = df['events'].apply(get_slg_value) # 0, 1, 2, 3, 4
+    df['is_hit'] = df['events'].isin(HITS).astype(int)
+    df['is_onbase'] = df['events'].isin(HITS + ['walk', 'intent_walk', 'hit_by_pitch']).astype(int)
+    df['slg_val'] = df['events'].map(TOTAL_BASES).fillna(0).astype(int)  # 루타 수
+    df['iso_val'] = df['slg_val'] - df['is_hit']                         # 루타 - 안타 (장타로 더 간 루 수)
 
-    # ---------------------------------------------------------
-    # 3. 분석할 스탯 정의 (카테고리 분류)
-    # ---------------------------------------------------------
-    # 형식: {'표시이름': ('컬럼명', '조건필터_컬럼', '분모_설명')}
-    # 조건필터가 None이면 전체 데이터 대상
-    
-    stats_map = {
-        'Offense': {
-            'Swing%': ('is_swing', None), # 전체 투구 중 스윙 비율
-            'Contact%': ('is_contact', 'is_swing'), # 스윙 중 컨택 비율
-            'Strikeout Rate': ('is_k', 'events_exist'), # 타석당 삼진
-            'Walk Rate': ('is_bb', 'events_exist'),     # 타석당 볼넷
-            'Home Run Rate': ('is_hr', 'events_exist'), # 타석당 홈런
-            'AVG': ('is_hit', 'ab_flag'), # 타수당 안타 (약식: events 있으면 타수로 가정)
-            'OBP': ('is_onbase', 'events_exist'),
-            'SLG': ('slg_val', 'ab_flag'),
-            'ISO': ('slg_val', 'ab_flag'), # ISO는 SLG - AVG 이지만 여기선 SLG랑 비슷하게 추이 봄
-            'Line Drive%': ('is_ld', 'is_batted'), # 타구 중 라인드라이브
-            'Ground Ball%': ('is_gb', 'is_batted'),
-            'Fly Ball%': ('is_fb', 'is_batted'),
-            'Popup%': ('is_popup', 'is_batted'),
-        },
-        'Pitching': {
-            # 투수 입장은 타자와 동일한 로직이지만 'Player'가 투수여야 함 (나중에 그룹핑할 때 처리)
-            'K/PA': ('is_k', 'events_exist'),
-            'BB/PA': ('is_bb', 'events_exist'),
-            'HR/PA': ('is_hr', 'events_exist'),
-            'GB%': ('is_gb', 'is_batted'),
-            'FB%': ('is_fb', 'is_batted'),
-        }
+    return df
+
+
+# 형식: {'표시이름': ('값 컬럼', '분모 필터 컬럼', '분모 단위')}
+# 필터가 None이면 전체 투구가 분모
+STATS_MAP = {
+    'Offense': {
+        'Swing%': ('swing_val', None, '투구'),
+        'Contact%': ('is_contact', 'is_swing', '스윙'),
+        'Strikeout Rate': ('is_k', 'is_pa', 'PA'),
+        'Walk Rate': ('is_bb', 'is_pa', 'PA'),
+        'Home Run Rate': ('is_hr', 'is_pa', 'PA'),
+        'AVG': ('is_hit', 'is_ab', 'AB'),
+        'OBP': ('is_onbase', 'is_obp_pa', 'PA'),
+        'SLG': ('slg_val', 'is_ab', 'AB'),
+        'ISO': ('iso_val', 'is_ab', 'AB'),
+        'Line Drive%': ('is_ld', 'is_batted', '타구'),
+        'Ground Ball%': ('is_gb', 'is_batted', '타구'),
+        'Fly Ball%': ('is_fb', 'is_batted', '타구'),
+        'Popup%': ('is_popup', 'is_batted', '타구'),
+    },
+    'Pitching': {
+        'K/PA': ('is_k', 'is_pa', 'PA'),
+        'BB/PA': ('is_bb', 'is_pa', 'PA'),
+        'HR/PA': ('is_hr', 'is_pa', 'PA'),
+        'GB%': ('is_gb', 'is_batted', '타구'),
+        'FB%': ('is_fb', 'is_batted', '타구'),
     }
+}
 
-    # 필터용 플래그 생성
-    df['events_exist'] = df['events'].notnull() # 타석 결과가 있는 경우 (PA)
-    df['is_batted'] = df['bb_type'].notnull()   # 타구가 발생한 경우
-    df['ab_flag'] = df['events'].isin(['single','double','triple','home_run','strikeout','strikeout_double_play','field_out']) # 대략적 AB
+# 카테고리별로 선수를 묶는 기준
+ID_COLS = {'Offense': 'batter_season', 'Pitching': 'pitcher_season'}
+
+
+def calculate_correlations():
+    loader = StatcastLoader()
+    df = loader.load_all_years(columns=LOAD_COLUMNS)
+
+    if df is None: return
+
+    print("🚀 고급 스탯 신뢰도 분석 시작 (MLB Statcast)...")
+    df = prepare(df)
 
     results = []
-    
-    # 구간 설정 (50 ~ 600)
-    thresholds = range(50, 601, 50)
 
-    # --- 분석 루프 ---
-    for category, metrics in stats_map.items():
-        # 투수/타자 기준 설정
-        if category == 'Pitching':
-            id_col = 'pitcher_season_id' # 투수 기준 (추가 필요)
-            # 투수 ID 생성
-            df['pitcher_season_id'] = df['player_name'] + "(P)_" + df['year'].astype(str)
-        else:
-            id_col = 'player_season_id' # 타자 기준
+    for category, metrics in STATS_MAP.items():
+        id_col = ID_COLS[category]
 
-        for stat_name, (val_col, filter_col) in metrics.items():
+        for stat_name, (val_col, filter_col, unit) in metrics.items():
             print(f"   📊 [{category}] {stat_name} 분석 중...")
-            
-            # 필터링 (분모가 되는 상황만 추출)
-            if filter_col:
-                target_df = df[df[filter_col] == True]
-            else:
-                target_df = df # 전체 투구 대상
 
-            for threshold in thresholds:
-                # 1. 샘플 사이즈 충족하는 선수 찾기
-                counts = target_df.groupby(id_col).size()
-                valid_players = counts[counts >= threshold].index
-                
-                if len(valid_players) < 50: continue # 선수 너무 적으면 패스
+            # 분모가 되는 이벤트만 추출 (정렬 순서는 유지됨)
+            target_df = df[df[filter_col]] if filter_col else df
 
-                sample = target_df[target_df[id_col].isin(valid_players)]
+            for threshold in THRESHOLDS:
+                r_corrected, n_players = split_half_reliability(target_df, id_col, val_col, threshold)
 
-                # 2. 반분 신뢰도 계산
-                grouped = sample.groupby([id_col, 'group'])[val_col].mean().unstack()
-                grouped = grouped.dropna()
+                if n_players < MIN_PLAYERS or pd.isna(r_corrected): continue
 
-                if len(grouped) > 30:
-                    r = grouped['A'].corr(grouped['B'])
-                    if pd.isna(r): continue
-                    
-                    r_corrected = (2 * r) / (1 + r) # 스피어만-브라운 보정
-                    
-                    results.append({
-                        'category': category,
-                        'stat': stat_name,
-                        'pa': threshold,
-                        'correlation': round(r_corrected, 3)
-                    })
+                results.append({
+                    'category': category,
+                    'stat': stat_name,
+                    'pa': threshold,
+                    'correlation': round(r_corrected, 3),
+                    'unit': unit,
+                    'n_players': n_players
+                })
 
     # 저장
     output_path = os.path.join(current_dir, 'stabilization_results_v2.csv')

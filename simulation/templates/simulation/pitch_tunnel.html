@@ -117,6 +117,7 @@
 <script>
     // [중요] 초기 데이터 처리 (랜덤 리스트 유지)
     let currentPitch = null;
+    let trajectory = null; // currentPitch의 궤적 (computeTrajectory 결과)
     let activePitcherFilter = "";
 
     const container = document.getElementById('canvas-container');
@@ -162,8 +163,11 @@
     }
 
     // View에서 넘어온 데이터
-    let pitchList = JSON.parse('{{ pitch_data|safe }}');
-    const targetPitcherName = "{{ target_pitcher|default:'' }}"; 
+    let pitchList = JSON.parse('{{ pitch_data|escapejs }}');
+    // 궤적 계산에 필요한 값이 빠진 투구는 제외 (공 위치가 NaN이 되어 투구가 끝나지 않음)
+    const TRAJECTORY_FIELDS = ['release_pos_x', 'release_pos_y', 'release_pos_z', 'vx0', 'vy0', 'vz0', 'ax', 'ay', 'az'];
+    pitchList = pitchList.filter(p => TRAJECTORY_FIELDS.every(k => p[k] !== null));
+    const targetPitcherName = "{{ target_pitcher|default:''|escapejs }}";
 
     // 초기 상태 설정 (검색 여부 확인)
     if (targetPitcherName && targetPitcherName !== "Not Found") {
@@ -291,7 +295,8 @@
 
     function setPitchData(data) {
         currentPitch = data;
-        
+        trajectory = computeTrajectory(data);
+
         const pName = currentPitch.player_name || "Unknown Pitcher";
         const pHand = currentPitch.p_throws === 'L' ? "LHP (Left)" : "RHP (Right)";
         pitcherNameEl.innerText = pName;
@@ -312,10 +317,46 @@
         fetchNewPitch();
     }
 
+    // -------------------------------------------------------------------------
+    // 궤적 계산
+    // Statcast의 vx0/vy0/vz0, ax/ay/az는 릴리스 순간이 아니라 y=50ft 지점의 값이다.
+    // 릴리스 지점(release_pos_*)에서 공을 출발시키려면 그 지점의 속도로 되돌려야 한다.
+    // 좌표 변환: Statcast (x: 포수 기준 오른쪽, y: 투수 방향, z: 높이, ft, y=0은 홈플레이트 뒤 꼭짓점)
+    //         -> Three.js (x, y=높이, z=-y, m, z=0은 홈플레이트 중심)
+    // -------------------------------------------------------------------------
+    const FT = 0.3048;
+    const PLATE_FRONT_FT = 17 / 12;          // 홈플레이트 앞면 (plate_x, plate_z가 측정되는 평면)
+    const PLATE_CENTER_M = (8.5 / 12) * FT;  // 홈플레이트 중심
+    const END_Z = 0.5;                       // 공이 사라지는 지점 (플레이트 뒤, 타격 판정 창의 끝)
+
+    // y(t) = y0 + vy*t + 0.5*ay*t^2 가 yTarget이 되는 시각 (포수 쪽으로 진행하는 해)
+    function timeToY(y0, vy, ay, yTarget) {
+        return (-vy - Math.sqrt(vy * vy - 2 * ay * (y0 - yTarget))) / ay;
+    }
+
+    function computeTrajectory(p) {
+        // y=50ft 지점에서 릴리스 지점까지 거슬러 올라간 시간 (음수)
+        const tRel = timeToY(50, p.vy0, p.ay, p.release_pos_y);
+        const vx = p.vx0 + p.ax * tRel;
+        const vy = p.vy0 + p.ay * tRel;
+        const vz = p.vz0 + p.az * tRel;
+
+        // 릴리스 후 t초의 위치 (ft, Statcast 좌표)
+        const at = (t) => ({
+            x: p.release_pos_x + vx * t + 0.5 * p.ax * t * t,
+            y: p.release_pos_y + vy * t + 0.5 * p.ay * t * t,
+            z: p.release_pos_z + vz * t + 0.5 * p.az * t * t,
+        });
+
+        // 스트라이크/볼 판정용: 홈플레이트 앞면 통과 지점 (프레임과 무관하게 식으로 계산)
+        const plate = at(timeToY(p.release_pos_y, vy, p.ay, PLATE_FRONT_FT));
+        return { at, plateX: plate.x, plateZ: plate.z };
+    }
+
     function throwBall() {
         if (!currentPitch) return;
-        const FT = 0.3048;
-        ball.position.set(currentPitch.release_pos_x * FT, currentPitch.release_pos_z * FT, -(currentPitch.release_pos_y * FT) + 1.4);
+        const start = trajectory.at(0);
+        ball.position.set(start.x * FT, start.z * FT, PLATE_CENTER_M - start.y * FT);
         ball.visible = true; trailLine.visible = true;
         pitchStartTime = performance.now();
         currentState = STATE.PITCHING;
@@ -377,11 +418,11 @@
 
     function updatePhysics(now) {
         if (!currentPitch) return;
-        const FT = 0.3048;
         const t = ((now - pitchStartTime) / 1000) * SIM_SPEED;
-        const nx = (currentPitch.release_pos_x * FT) + (currentPitch.vx0 * FT)*t + 0.5*(currentPitch.ax * FT)*t*t;
-        const ny = (currentPitch.release_pos_z * FT) + (currentPitch.vz0 * FT)*t + 0.5*(currentPitch.az * FT)*t*t;
-        const nz = (-(currentPitch.release_pos_y * FT) + 1.4) + (-(currentPitch.vy0 * FT))*t + 0.5*(-(currentPitch.ay * FT))*t*t;
+        const pos = trajectory.at(t);
+        const nx = pos.x * FT;
+        const ny = pos.z * FT;
+        const nz = PLATE_CENTER_M - pos.y * FT;
 
         ball.position.set(nx, ny, nz);
 
@@ -392,7 +433,7 @@
             trailLine.geometry.attributes.position.needsUpdate = true;
         }
         
-        if (nz > -0.4) finishPitch(nx, ny);
+        if (nz > END_Z) finishPitch(trajectory.plateX * FT, trajectory.plateZ * FT);
     }
 
     let isSwinging = false; 

@@ -1,0 +1,207 @@
+category,stat,pa,correlation,unit,n_players
+Offense,Swing%,50,0.264,투구,6461
+Offense,Swing%,100,0.471,투구,6002
+Offense,Swing%,150,0.58,투구,5623
+Offense,Swing%,200,0.645,투구,5237
+Offense,Swing%,250,0.695,투구,4945
+Offense,Swing%,300,0.732,투구,4704
+Offense,Swing%,350,0.767,투구,4532
+Offense,Swing%,400,0.792,투구,4367
+Offense,Swing%,450,0.807,투구,4204
+Offense,Swing%,500,0.827,투구,4072
+Offense,Swing%,550,0.837,투구,3930
+Offense,Swing%,600,0.844,투구,3780
+Offense,Contact%,50,0.581,스윙,5979
+Offense,Contact%,100,0.702,스윙,5213
+Offense,Contact%,150,0.766,스윙,4645
+Offense,Contact%,200,0.813,스윙,4298
+Offense,Contact%,250,0.842,스윙,3982
+Offense,Contact%,300,0.865,스윙,3709
+Offense,Contact%,350,0.879,스윙,3434
+Offense,Contact%,400,0.891,스윙,3161
+Offense,Contact%,450,0.901,스윙,2910
+Offense,Contact%,500,0.911,스윙,2694
+Offense,Contact%,550,0.918,스윙,2502
+Offense,Contact%,600,0.923,스윙,2346
+Offense,Strikeout Rate,50,0.584,PA,5327
+Offense,Strikeout Rate,100,0.673,PA,4391
+Offense,Strikeout Rate,150,0.752,PA,3826
+Offense,Strikeout Rate,200,0.795,PA,3336
+Offense,Strikeout Rate,250,0.828,PA,2863
+Offense,Strikeout Rate,300,0.852,PA,2501
+Offense,Strikeout Rate,350,0.868,PA,2165
+Offense,Strikeout Rate,400,0.878,PA,1867
+Offense,Strikeout Rate,450,0.891,PA,1550
+Offense,Strikeout Rate,500,0.891,PA,1251
+Offense,Strikeout Rate,550,0.904,PA,935
+Offense,Strikeout Rate,600,0.916,PA,645
+Offense,Walk Rate,50,0.35,PA,5327
+Offense,Walk Rate,100,0.492,PA,4391
+Offense,Walk Rate,150,0.58,PA,3826
+Offense,Walk Rate,200,0.64,PA,3336
+Offense,Walk Rate,250,0.689,PA,2863
+Offense,Walk Rate,300,0.722,PA,2501
+Offense,Walk Rate,350,0.755,PA,2165
+Offense,Walk Rate,400,0.779,PA,1867
+Offense,Walk Rate,450,0.806,PA,1550
+Offense,Walk Rate,500,0.818,PA,1251
+Offense,Walk Rate,550,0.832,PA,935
+Offense,Walk Rate,600,0.843,PA,645
+Offense,Home Run Rate,50,0.253,PA,5327
+Offense,Home Run Rate,100,0.392,PA,4391
+Offense,Home Run Rate,150,0.464,PA,3826
+Offense,Home Run Rate,200,0.536,PA,3336
+Offense,Home Run Rate,250,0.576,PA,2863
+Offense,Home Run Rate,300,0.608,PA,2501
+Offense,Home Run Rate,350,0.651,PA,2165
+Offense,Home Run Rate,400,0.684,PA,1867
+Offense,Home Run Rate,450,0.707,PA,1550
+Offense,Home Run Rate,500,0.719,PA,1251
+Offense,Home Run Rate,550,0.742,PA,935
+Offense,Home Run Rate,600,0.741,PA,645
+Offense,AVG,50,0.179,AB,5184
+Offense,AVG,100,0.18,AB,4254
+Offense,AVG,150,0.259,AB,3654
+Offense,AVG,200,0.295,AB,3118
+Offense,AVG,250,0.33,AB,2651
+Offense,AVG,300,0.355,AB,2282
+Offense,AVG,350,0.374,AB,1912
+Offense,AVG,400,0.398,AB,1576
+Offense,AVG,450,0.447,AB,1236
+Offense,AVG,500,0.487,AB,883
+Offense,AVG,550,0.489,AB,548
+Offense,AVG,600,0.528,AB,178
+Offense,OBP,50,0.243,PA,5281
+Offense,OBP,100,0.263,PA,4389
+Offense,OBP,150,0.319,PA,3818
+Offense,OBP,200,0.376,PA,3331
+Offense,OBP,250,0.421,PA,2857
+Offense,OBP,300,0.454,PA,2497
+Offense,OBP,350,0.494,PA,2162
+Offense,OBP,400,0.518,PA,1862
+Offense,OBP,450,0.547,PA,1543
+Offense,OBP,500,0.575,PA,1249
+Offense,OBP,550,0.592,PA,925
+Offense,OBP,600,0.641,PA,638
+Offense,SLG,50,0.246,AB,5184
+Offense,SLG,100,0.257,AB,4254
+Offense,SLG,150,0.347,AB,3654
+Offense,SLG,200,0.388,AB,3118
+Offense,SLG,250,0.424,AB,2651
+Offense,SLG,300,0.465,AB,2282
+Offense,SLG,350,0.505,AB,1912
+Offense,SLG,400,0.533,AB,1576
+Offense,SLG,450,0.584,AB,1236
+Offense,SLG,500,0.601,AB,883
+Offense,SLG,550,0.638,AB,548
+Offense,SLG,600,0.661,AB,178
+Offense,ISO,50,0.302,AB,5184
+Offense,ISO,100,0.383,AB,4254
+Offense,ISO,150,0.491,AB,3654
+Offense,ISO,200,0.542,AB,3118
+Offense,ISO,250,0.587,AB,2651
+Offense,ISO,300,0.63,AB,2282
+Offense,ISO,350,0.665,AB,1912
+Offense,ISO,400,0.693,AB,1576
+Offense,ISO,450,0.72,AB,1236
+Offense,ISO,500,0.739,AB,883
+Offense,ISO,550,0.767,AB,548
+Offense,ISO,600,0.777,AB,178
+Offense,Line Drive%,50,0.101,타구,4698
+Offense,Line Drive%,100,0.2,타구,3780
+Offense,Line Drive%,150,0.246,타구,3084
+Offense,Line Drive%,200,0.3,타구,2508
+Offense,Line Drive%,250,0.332,타구,2047
+Offense,Line Drive%,300,0.389,타구,1589
+Offense,Line Drive%,350,0.433,타구,1202
+Offense,Line Drive%,400,0.469,타구,792
+Offense,Line Drive%,450,0.49,타구,396
+Offense,Line Drive%,500,0.493,타구,132
+Offense,Ground Ball%,50,0.44,타구,4698
+Offense,Ground Ball%,100,0.625,타구,3780
+Offense,Ground Ball%,150,0.705,타구,3084
+Offense,Ground Ball%,200,0.753,타구,2508
+Offense,Ground Ball%,250,0.791,타구,2047
+Offense,Ground Ball%,300,0.827,타구,1589
+Offense,Ground Ball%,350,0.846,타구,1202
+Offense,Ground Ball%,400,0.865,타구,792
+Offense,Ground Ball%,450,0.879,타구,396
+Offense,Ground Ball%,500,0.905,타구,132
+Offense,Fly Ball%,50,0.393,타구,4698
+Offense,Fly Ball%,100,0.555,타구,3780
+Offense,Fly Ball%,150,0.647,타구,3084
+Offense,Fly Ball%,200,0.712,타구,2508
+Offense,Fly Ball%,250,0.765,타구,2047
+Offense,Fly Ball%,300,0.79,타구,1589
+Offense,Fly Ball%,350,0.819,타구,1202
+Offense,Fly Ball%,400,0.834,타구,792
+Offense,Fly Ball%,450,0.849,타구,396
+Offense,Fly Ball%,500,0.858,타구,132
+Offense,Popup%,50,0.309,타구,4698
+Offense,Popup%,100,0.495,타구,3780
+Offense,Popup%,150,0.604,타구,3084
+Offense,Popup%,200,0.661,타구,2508
+Offense,Popup%,250,0.701,타구,2047
+Offense,Popup%,300,0.735,타구,1589
+Offense,Popup%,350,0.752,타구,1202
+Offense,Popup%,400,0.781,타구,792
+Offense,Popup%,450,0.791,타구,396
+Offense,Popup%,500,0.838,타구,132
+Pitching,K/PA,50,0.445,PA,6113
+Pitching,K/PA,100,0.633,PA,4926
+Pitching,K/PA,150,0.714,PA,4080
+Pitching,K/PA,200,0.773,PA,3354
+Pitching,K/PA,250,0.796,PA,2562
+Pitching,K/PA,300,0.802,PA,1748
+Pitching,K/PA,350,0.81,PA,1431
+Pitching,K/PA,400,0.834,PA,1275
+Pitching,K/PA,450,0.85,PA,1139
+Pitching,K/PA,500,0.864,PA,994
+Pitching,K/PA,550,0.874,PA,850
+Pitching,K/PA,600,0.875,PA,718
+Pitching,BB/PA,50,0.205,PA,6113
+Pitching,BB/PA,100,0.352,PA,4926
+Pitching,BB/PA,150,0.441,PA,4080
+Pitching,BB/PA,200,0.509,PA,3354
+Pitching,BB/PA,250,0.534,PA,2562
+Pitching,BB/PA,300,0.592,PA,1748
+Pitching,BB/PA,350,0.589,PA,1431
+Pitching,BB/PA,400,0.618,PA,1275
+Pitching,BB/PA,450,0.645,PA,1139
+Pitching,BB/PA,500,0.656,PA,994
+Pitching,BB/PA,550,0.678,PA,850
+Pitching,BB/PA,600,0.676,PA,718
+Pitching,HR/PA,50,0.112,PA,6113
+Pitching,HR/PA,100,0.176,PA,4926
+Pitching,HR/PA,150,0.216,PA,4080
+Pitching,HR/PA,200,0.259,PA,3354
+Pitching,HR/PA,250,0.276,PA,2562
+Pitching,HR/PA,300,0.263,PA,1748
+Pitching,HR/PA,350,0.251,PA,1431
+Pitching,HR/PA,400,0.256,PA,1275
+Pitching,HR/PA,450,0.31,PA,1139
+Pitching,HR/PA,500,0.332,PA,994
+Pitching,HR/PA,550,0.332,PA,850
+Pitching,HR/PA,600,0.317,PA,718
+Pitching,GB%,50,0.54,타구,5515
+Pitching,GB%,100,0.692,타구,4083
+Pitching,GB%,150,0.76,타구,2888
+Pitching,GB%,200,0.785,타구,1801
+Pitching,GB%,250,0.794,타구,1411
+Pitching,GB%,300,0.822,타구,1196
+Pitching,GB%,350,0.837,타구,971
+Pitching,GB%,400,0.86,타구,791
+Pitching,GB%,450,0.875,타구,571
+Pitching,GB%,500,0.882,타구,356
+Pitching,GB%,550,0.899,타구,150
+Pitching,FB%,50,0.379,타구,5515
+Pitching,FB%,100,0.547,타구,4083
+Pitching,FB%,150,0.65,타구,2888
+Pitching,FB%,200,0.686,타구,1801
+Pitching,FB%,250,0.709,타구,1411
+Pitching,FB%,300,0.752,타구,1196
+Pitching,FB%,350,0.77,타구,971
+Pitching,FB%,400,0.799,타구,791
+Pitching,FB%,450,0.807,타구,571
+Pitching,FB%,500,0.815,타구,356
+Pitching,FB%,550,0.84,타구,150

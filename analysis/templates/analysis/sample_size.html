@@ -9,6 +9,7 @@
         </h1>
         <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
             MLB Statcast(2016-2025) 실제 데이터 기반 반분 신뢰도 계산.<br>
+            <span class="text-sm text-gray-500">* 선수-시즌별 첫 N개 표본을 홀·짝으로 나눠 상관을 구하고 Spearman-Brown으로 보정했습니다.</span><br>
             <span class="text-sm text-gray-500">* 상관계수(Correlation) <strong class="text-primary">0.7 이상</strong>이면 신뢰할 수 있는 구간으로 간주합니다.</span>
         </p>
     </div>
@@ -56,9 +57,9 @@
                 🚀 빠르게 안정화되는 스탯 (Quick Stabilizers)
             </h3>
             <ul class="list-disc list-inside text-sm text-gray-700 dark:text-gray-300 space-y-1">
-                <li><strong>Swing%, Contact%:</strong> 50~100 타석이면 선수의 성향 파악 가능</li>
-                <li><strong>K% (삼진율):</strong> 약 60 타석 (매우 빠르게 본색을 드러냄)</li>
-                <li><strong>K/BB (볼삼비):</strong> 투수의 경우 가장 신뢰할 수 있는 초기 지표</li>
+                <li><strong>Contact%:</strong> 스윙 약 100개면 선수의 성향 파악 가능</li>
+                <li><strong>K% (삼진율):</strong> 타자 약 120 타석, 투수 약 140 타석</li>
+                <li><strong>GB% (땅볼 비율):</strong> 타자 타구 약 150개, 투수 타구 약 110개</li>
             </ul>
         </div>
         <div class="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-100 dark:border-yellow-800 rounded-xl p-5">
@@ -66,12 +67,15 @@
                 🐢 느리게 안정화되는 스탯 (Slow Stabilizers)
             </h3>
             <ul class="list-disc list-inside text-sm text-gray-700 dark:text-gray-300 space-y-1">
-                <li><strong>AVG (타율):</strong> 약 900 타석 필요 (한 시즌 데이터로도 부족함)</li>
-                <li><strong>BABIP:</strong> 운의 요소가 가장 큼, 매우 긴 시간 필요</li>
-                <li><strong>OBP (출루율):</strong> 타율보다는 빠르지만 여전히 많은 타석 필요</li>
+                <li><strong>AVG (타율):</strong> 600 타수에서도 신뢰도 0.53 (한 시즌 데이터로도 부족함)</li>
+                <li><strong>OBP, SLG:</strong> 타율보다는 빠르지만 600에서도 0.64~0.66</li>
+                <li><strong>투수 HR/PA (피홈런율):</strong> 600 타석에서도 0.32, 한 시즌 기록으로는 판단하기 어려움</li>
             </ul>
         </div>
     </div>
+    <p class="text-xs text-gray-500 dark:text-gray-400">
+        * 널리 인용되는 Carleton(2012)의 값(K% 60 타석, BB% 120 타석)보다 약 2배 늦게 도달합니다. 여기서는 단일 시즌 안에서 선수별 첫 N개 표본만 사용했고, 추정 방법과 대상 시즌이 달라 직접 비교는 어렵습니다.
+    </p>
 </div>
 
 <script>
@@ -181,9 +185,11 @@
             });
 
             const color = statColors[statName] || colorPalette.gray;
+            // 스탯마다 분모 단위(PA/AB/타구/스윙/투구)가 달라 범례에 함께 표시
+            const unit = filteredData.find(d => d.stat === statName)?.unit;
 
             return {
-                label: statName,
+                label: unit ? `${statName} (${unit})` : statName,
                 data: dataPoints,
                 borderColor: color,
                 backgroundColor: color,
@@ -226,7 +232,7 @@
                 },
                 scales: {
                     x: {
-                        title: { display: true, text: category === 'Offense' ? '타석 수 (PA)' : '타자 상대 수 (BF)', color: textColor },
+                        title: { display: true, text: '표본 수 (단위는 범례의 괄호 안)', color: textColor },
                         ticks: { color: textColor },
                         grid: { color: gridColor }
                     },

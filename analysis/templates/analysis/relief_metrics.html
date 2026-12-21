@@ -82,9 +82,9 @@
 
 <script>
     // 1. Django 데이터 파싱
-    const allData = JSON.parse('{{ all_data|safe }}');
-    const kboYears = JSON.parse('{{ kbo_years|safe }}');
-    const mlbYears = JSON.parse('{{ mlb_years|safe }}');
+    const allData = JSON.parse('{{ all_data|escapejs }}');
+    const kboYears = JSON.parse('{{ kbo_years|escapejs }}');
+    const mlbYears = JSON.parse('{{ mlb_years|escapejs }}');
     
     // 상태 변수
     let currentLeague = 'kbo';
