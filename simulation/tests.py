@@ -6,7 +6,7 @@ from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 
 from .models import PitchData
-from .views import find_pitcher
+from .views import add_league_rank, find_pitcher
 from .tunneling import DECISION_Y_FT, PLATE_MIDDLE_Y_FT, PLATE_Y_FT, position_at, time_to_y, tunneling_pairs
 
 
@@ -159,3 +159,84 @@ class FindPitcherTests(SimpleTestCase):
     def test_returns_none_when_nothing_matches(self):
         self.assertIsNone(find_pitcher('Kershaw', self.NAMES))
         self.assertIsNone(find_pitcher('   ', self.NAMES))
+
+
+class LeagueRankTests(SimpleTestCase):
+    def test_top_percent_is_share_of_league_at_or_above_the_ratio(self):
+        league = {'FF-SL': [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0]}
+        pairs = [
+            {'pitch_a': 'FF', 'pitch_b': 'SL', 'ratio': 10.0},  # 리그 최고 -> 10명 중 1명
+            {'pitch_a': 'FF', 'pitch_b': 'SL', 'ratio': 3.5},   # 4.0 이상이 7명
+            {'pitch_a': 'FF', 'pitch_b': 'SL', 'ratio': 0.2},   # 전원이 이 값 이상
+            {'pitch_a': 'FF', 'pitch_b': 'SL', 'ratio': None},  # 비율이 없는 조합
+            {'pitch_a': 'CU', 'pitch_b': 'KN', 'ratio': 2.0},   # 비교 대상이 없는 조합
+        ]
+
+        ranked = add_league_rank(pairs, league)
+
+        self.assertEqual([pair['top_percent'] for pair in ranked], [10, 70, 100, None, None])
+
+
+class TunnelingValidationTests(SimpleTestCase):
+    """data_science/build_tunneling.py: 터널링과 헛스윙률의 관계 검증에 쓰는 계산"""
+
+    def test_vectorized_positions_match_the_page_function(self):
+        from data_science.build_tunneling import add_positions
+
+        pitches = [
+            {'game_year': 2025, 'game_date': date(2025, 6, 1), 'vx0': 4.0, 'vy0': -130.0, 'vz0': -5.0,
+             'ax': -12.0, 'ay': 25.0, 'az': -20.0, 'plate_x': 0.3, 'plate_z': 2.4},
+            {'game_year': 2026, 'game_date': date(2026, 6, 1), 'vx0': -6.0, 'vy0': -118.0, 'vz0': -2.0,
+             'ax': 8.0, 'ay': 22.0, 'az': -35.0, 'plate_x': -0.7, 'plate_z': 1.6},  # 중앙에서 측정된 시즌
+        ]
+
+        table = add_positions(pd.DataFrame(pitches))
+
+        for row, pitch in zip(table.to_dict('records'), pitches):
+            for name, y in [('decision', DECISION_Y_FT), ('plate', PLATE_Y_FT)]:
+                x, z = position_at(pitch, y)
+                self.assertAlmostEqual(row[f'{name}_x'], x, places=9)
+                self.assertAlmostEqual(row[f'{name}_z'], z, places=9)
+
+    def test_season_pairs_measures_whiffs_against_the_league_rate_of_each_pitch_type(self):
+        from unittest import mock
+        from data_science import build_tunneling
+
+        def pitches(pitcher, pitch_type, plate_x, whiffs):
+            # 4구 모두 스윙, 그중 whiffs개가 헛스윙. 좌우 위치만 다르고 나머지 궤적은 같다.
+            base = {'game_year': 2025, 'pitcher': pitcher, 'pitch_type': pitch_type, 'vx0': 0.0, 'vy0': -130.0,
+                    'vz0': -5.0, 'ax': 0.0, 'ay': 25.0, 'az': -20.0, 'plate_x': plate_x, 'plate_z': 2.5}
+            return [{**base, 'description': 'swinging_strike' if i < whiffs else 'foul'} for i in range(4)]
+
+        df = pd.DataFrame(pitches(1, 'FF', 0.0, 1) + pitches(1, 'SL', 1.0, 3)
+                          + pitches(2, 'FF', 0.0, 1) + pitches(2, 'SL', 0.5, 1))
+
+        with mock.patch.multiple(build_tunneling, MIN_SEASON_PITCHES=4, MIN_PAIR_SWINGS=8, MIN_PITCHERS=2):
+            pairs = build_tunneling.season_pairs(df).set_index('pitcher')
+
+        # 리그 헛스윙률: FF 2/8 = 0.25, SL 4/8 = 0.5 -> 두 구종을 반반 던지면 기대값 0.375
+        self.assertEqual(list(pairs['pair']), ['FF-SL', 'FF-SL'])
+        self.assertAlmostEqual(pairs.loc[1, 'whiff_above'], 4 / 8 - 0.375)
+        self.assertAlmostEqual(pairs.loc[2, 'whiff_above'], 2 / 8 - 0.375)
+        # 속도·가속도가 같으니 두 구종은 어디서나 같은 간격이다: 1ft = 12in, 0.5ft = 6in
+        self.assertAlmostEqual(pairs.loc[1, 'plate_in'], 12.0)
+        self.assertAlmostEqual(pairs.loc[1, 'decision_in'], 12.0)
+        self.assertAlmostEqual(pairs.loc[2, 'plate_in'], 6.0)
+        self.assertAlmostEqual(pairs.loc[2, 'ratio'], 1.0)
+
+    def test_whiff_effects_recovers_known_coefficients_within_pair_types(self):
+        from data_science.build_tunneling import whiff_effects
+
+        # 헛스윙률 = 조합별 기준값 - 0.002 x 판단 지점 거리 + 0.003 x 홈플레이트 거리
+        rows = []
+        for pair, level in [('FF-SL', 0.05), ('CH-FF', -0.10)]:
+            for decision, plate in [(2.0, 6.0), (3.0, 12.0), (5.0, 8.0), (6.0, 15.0), (4.0, 10.0)]:
+                rows.append({'pair': pair, 'decision_in': decision, 'plate_in': plate, 'ratio': plate / decision,
+                             'whiff_above': level - 0.002 * decision + 0.003 * plate})
+
+        effects = whiff_effects(pd.DataFrame(rows))
+
+        # 계수는 1인치당 %p 단위. 조합별 기준값 차이(0.15)는 결과에 영향을 주지 않아야 한다.
+        self.assertAlmostEqual(effects['effect_decision'], -0.2, places=6)
+        self.assertAlmostEqual(effects['effect_plate'], 0.3, places=6)
+        self.assertGreater(effects['corr_plate'], 0)

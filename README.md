@@ -69,8 +69,10 @@ flowchart LR
     B2 --> O2[pitcher_meta_matrix.json]
     B3 --> O3["stabilization_results_v2.csv<br/>regression_results.json"]
     B4 --> O4[("SQLite: pitches")]
+    P & O4 --> B5[build_tunneling.py]
+    B5 --> O6[tunneling_results.json]
     M["FanGraphs, salary data<br/>(compiled by hand)"] --> O5[("SQLite: player value<br/>reliever CSVs")]
-    O1 & O2 & O3 & O4 & O5 --> V[Django views]
+    O1 & O2 & O3 & O4 & O5 & O6 --> V[Django views]
     V --> W["Web pages<br/>(Chart.js, Three.js)"]
 ```
 
@@ -89,7 +91,12 @@ Statcast has no batting-order column, so it is derived. The order cycles through
 | OPS difference | 0.0009 on average |
 | Rebuilding the whole 2025 season from scratch | PA count matches in all 270 cells |
 
-wRC+ needs park factors and cannot be computed from Statcast alone. For seasons without FanGraphs values it is estimated from wOBA relative to the league (about 3 points off the FanGraphs value on average) and labelled as an estimate on the page.
+wRC+ cannot be computed exactly from Statcast alone. For seasons without FanGraphs values it is estimated from wOBA relative to the league and a park factor, and labelled as an estimate on the page. The park factor comes straight from Statcast game scores (runs per game in home games over runs per game in road games across the last three seasons; for a team that moved, only seasons in the new park).
+
+| Each season estimated with a fit that leaves it out (2,670 cells) | Mean error vs. FanGraphs | Largest team bias |
+|---|---|---|
+| wOBA only | 3.42 | 15.1 (Colorado) |
+| wOBA + park factor | **2.47** | 3.8 (Colorado) |
 
 ### Pitch simulator trajectory
 Statcast's `vx0/vy0/vz0` and `ax/ay/az` are measured at **y = 50 ft**, not at release. Using them as the release velocity shifts where the ball arrives, so the simulator first steps back in time to the release point to recover the release velocity, then computes the trajectory. Strikes and balls are called where the ball crosses that season's zone plane (the front of home plate through 2025, the middle of the plate from 2026).
@@ -103,10 +110,21 @@ Statcast's `vx0/vy0/vz0` and `ax/ay/az` are measured at **y = 50 ft**, not at re
 
 **The measurement plane changed in 2026:** when the 2026 season was added and the same check was run again, the vertical error grew to 1.0 in. The cause was that Statcast now records `plate_x` and `plate_z` at the middle of home plate (8.5 in from the back tip) instead of the front (17 in), following the introduction of the ABS zone. Compared at the middle, 2026 pitches are also within 0.04 in both ways (sample of 60,000 pitches). The simulator's calls and the tunneling numbers use the plane that matches each pitch's season.
 
+### Tunneling and whiff rate
+To check that the tunneling table relates to real outcomes, 23,568 pitcher-season pitch pairs (1,673 pitchers, 2016-2026; at least 100 pitches of each type and 100 combined swings) were compared within the same pair of pitch types. Whiff rate is measured against the league rate for each pitch type and season.
+
+| Holding the other distance fixed | Change in whiff rate | 95% interval |
+|---|---|---|
+| 1 in farther apart at the plate | +0.32 pp | +0.27 to +0.37 |
+| 1 in closer at the decision point | +0.17 pp | +0.11 to +0.24 |
+
+Pairs that look alike and then arrive apart do draw more whiffs, but the decision-point effect is about half the plate effect, and the ratio of the two distances alone correlates only 0.04 with whiff rate. Intervals come from 500 bootstrap rounds resampling pitchers; this is a correlation and does not control for velocity or stuff. On the simulator page each pair's ratio is also ranked against league pitchers throwing the same pair.
+
 ### Stat stabilization points
 * Batters are grouped by batter ID and pitchers by pitcher ID, per season. (Statcast's `player_name` is the pitcher's name.)
 * For each sample size N, only the **first N** events of each player-season with at least N events are used. They are split into odd and even halves, the two halves are correlated, and the result is adjusted with the Spearman-Brown formula.
 * A test checks that the estimator recovers the theoretical value N/(N+a+b) on synthetic data (Beta-distributed talent, Bernoulli outcomes). See `analysis/tests.py`.
+* Each curve is drawn with a 95% interval (500 bootstrap rounds resampling players). Batting average, for example, is 0.56 at 600 AB with an interval of 0.40 to 0.66.
 
 Sample size at which reliability reaches 0.7 (2016-2026 regular seasons, per player-season):
 
@@ -136,6 +154,31 @@ Error against the actual second-half record (RMSE, lower is better):
 For all 18 stats analysed, the regressed estimate beat both using the first half as is and using the league average alone. The functions are also tested on synthetic data with a known answer. See `analysis/tests.py`.
 
 **Limitations of the stabilization analysis:** As N grows, the player pool narrows toward everyday players, so each curve mixes the effect of sample size with a change in population. The values are also about twice as late as the widely cited ones from Russell Carleton (Baseball Prospectus, 2012: K% at 60 PA, BB% at 120 PA); the estimation method and the seasons differ, so the two are not directly comparable.
+
+### Next-season projection
+The same idea was applied to season-level projection: weight the previous three seasons 5:4:3 (most recent first), trust that weighted record in proportion to its weighted sample size, and fill the rest with the league average. Records from 2023-2025 were used to project 2026 and compared with what actually happened (players with at least 200 events in 2026 and 100 in 2025).
+
+| Stat | Players | Last season as is | 3-season weighted | League average only | Weighted + regressed | Error reduction |
+|---|---|---|---|---|---|---|
+| Batter strikeout rate | 298 | 0.0380 | 0.0334 | 0.0598 | **0.0326** | 14% |
+| Batter walk rate | 298 | 0.0268 | 0.0232 | 0.0286 | **0.0219** | 18% |
+| Batting average | 278 | 0.0337 | 0.0308 | 0.0287 | **0.0266** | 21% |
+| On-base percentage | 296 | 0.0384 | 0.0340 | 0.0334 | **0.0298** | 22% |
+| Slugging | 278 | 0.0706 | 0.0648 | 0.0617 | **0.0569** | 19% |
+| Pitcher strikeout rate | 271 | 0.0439 | 0.0405 | 0.0550 | **0.0391** | 11% |
+| Pitcher home run rate | 271 | 0.0139 | 0.0120 | 0.0117 | **0.0107** | 23% |
+
+For all 18 stats the weighted and regressed projection beat the other three methods, and the same holds when every season from 2019 to 2026 is projected this way and pooled. For AVG, OBP and SLG the league average is a better guess than last season's record. Estimating M without the 2026 season changes the error by less than 0.4%. Aging is not modelled.
+
+### Starter meta: controlling for team strength
+In the win-probability matrix, allowing one fewer run matters about twice as much as pitching one more inning. Starters on strong teams both go deeper and get more run support, so a logistic regression checks whether that gap comes from team strength (46,742 starts within the matrix range).
+
+| | One fewer run | One more inning |
+|---|---|---|
+| No controls | +9.8 pp | +5.4 pp |
+| Controlling for own and opponent season win% (excluding the game itself) and home field | +9.5 pp | +5.0 pp |
+
+The estimates barely move, so the result is not explained by team strength.
 
 ---
 

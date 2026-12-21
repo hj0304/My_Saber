@@ -11,8 +11,8 @@ JSON에 이미 있는 칸(FanGraphs Splits Leaderboard에서 만든 값)은 그�
 (새 시즌 전체, 또는 원본 파일이 빠져 있던 기존 시즌의 타순)
 
 wRC+는 구장 보정이 필요해 Statcast만으로는 계산할 수 없다. 새로 채우는 칸은
-기존 칸의 (wOBA / 리그 wOBA) -> wRC+ 관계를 직선으로 맞춰 추정하고
-'wrc_estimated' 표시를 남긴다.
+기존 칸의 (wOBA / 리그 wOBA, 구장 계수) -> wRC+ 관계를 직선으로 맞춰 추정하고
+'wrc_estimated' 표시를 남긴다. 구장 계수는 Statcast의 경기별 득점으로 직접 구한다.
 """
 import glob
 import json
@@ -34,7 +34,7 @@ STATCAST_DIR = os.path.join(BASE_DIR, 'simulation', 'data')
 OUTPUT_FILE = os.path.join(BASE_DIR, 'analysis', 'data', 'strong_second_data.json')
 
 LOAD_COLUMNS = ['game_pk', 'at_bat_number', 'pitch_number', 'inning_topbot', 'home_team', 'away_team',
-                'batter', 'events']
+                'batter', 'events', 'post_home_score', 'post_away_score']
 
 # Statcast 팀 코드 -> 기존 JSON(FanGraphs)의 팀 코드
 TEAM_CODES = {'AZ': 'ARI', 'CWS': 'CHW', 'KC': 'KCR', 'SD': 'SDP', 'SF': 'SFG', 'TB': 'TBR', 'WSH': 'WSN'}
@@ -47,6 +47,12 @@ NON_WOBA = ['intent_walk', 'sac_bunt', 'sac_bunt_double_play', 'catcher_interf']
 
 # 기존 연도와 비교했을 때 이보다 크게 어긋나면 저장하지 않고 멈춘다
 MAX_MEAN_OPS_DIFF = 0.002
+
+# 구장 계수를 낼 때 쓰는 시즌 수 (해당 시즌 포함)
+PARK_WINDOW = 3
+# 홈구장을 옮긴 팀과 새 구장에서 맞은 첫 시즌. 그 이전 시즌은 구장 계수 계산에 쓰지 않는다.
+# (애슬레틱스의 2025년 이전은 팀 코드가 OAK -> ATH로 바뀌어 저절로 제외된다)
+PARK_MOVES = {'ATL': [2017], 'TEX': [2020], 'TOR': [2020, 2021, 2022], 'TBR': [2025, 2026]}
 
 
 def assign_batting_order(df):
@@ -81,13 +87,72 @@ def batting_lines(pa, by):
     return lines
 
 
+def game_runs(df):
+    """경기별 홈 팀(home), 원정 팀(away), 양 팀 합계 득점(runs)."""
+    last = df.sort_values(['game_pk', 'at_bat_number', 'pitch_number']).groupby('game_pk').tail(1)
+    return pd.DataFrame({
+        'home': last['home_team'].replace(TEAM_CODES),
+        'away': last['away_team'].replace(TEAM_CODES),
+        'runs': last['post_home_score'] + last['post_away_score'],
+    })
+
+
+def park_factors(games, year):
+    """
+    year 시즌의 팀별 구장 계수: 최근 PARK_WINDOW 시즌의 (홈 경기 경기당 득점) / (원정 경기 경기당 득점).
+    양 팀 득점을 합쳐서 보므로 팀 전력은 상쇄되고 구장이 득점에 주는 영향이 남는다. 1보다 크면 타자에게 유리한 구장이다.
+    games: 경기별 year, home, away, runs
+    """
+    factors = {}
+    for team in games.loc[games['year'] == year, 'home'].unique():
+        first = max([year - PARK_WINDOW + 1] + [moved for moved in PARK_MOVES.get(team, []) if moved <= year])
+        recent = games[games['year'].between(first, year)]
+        home_runs = recent.loc[recent['home'] == team, 'runs'].mean()
+        away_runs = recent.loc[recent['away'] == team, 'runs'].mean()
+        factors[team] = home_runs / away_runs
+    return factors
+
+
+def fit_wrc(check):
+    """wRC+ = 절편 + a x (wOBA / 리그 wOBA) + b x (구장 계수 - 1) 을 최소제곱으로 맞춘 계수 [절편, a, b]."""
+    features = np.column_stack([np.ones(len(check)), check['relative_woba'], check['park']])
+    return np.linalg.lstsq(features, check['wrc'], rcond=None)[0]
+
+
+def predict_wrc(coefficients, relative_woba, park):
+    intercept, slope, park_slope = coefficients
+    return intercept + slope * relative_woba + park_slope * park
+
+
+def held_out_errors(check):
+    """
+    추정식의 오차를 시즌 단위 교차 검증으로 구한다: 한 시즌을 빼고 식을 맞춘 뒤 그 시즌의 FanGraphs 값과 비교한다.
+    반환: 칸별 (추정값 - 실제값), check와 같은 순서
+    """
+    errors = pd.Series(index=check.index, dtype=float)
+    for year in check['year'].unique():
+        held_out = check['year'] == year
+        coefficients = fit_wrc(check[~held_out])
+        test = check[held_out]
+        errors[held_out] = predict_wrc(coefficients, test['relative_woba'], test['park']) - test['wrc']
+    return errors
+
+
+def needs_fill(cell):
+    """JSON에 없는 칸이거나, 이 스크립트가 wRC+를 추정해 채운 칸이면 다시 계산한다. (FanGraphs 값이 있는 칸은 그대로 둔다)"""
+    return cell is None or cell.get('wrc_estimated', False)
+
+
 def compute_year(year):
-    """한 시즌의 팀·타순별 기록, 타순별 최다 출장 선수 기록, 리그 wOBA를 계산한다."""
+    """한 시즌의 팀·타순별 기록, 타순별 최다 출장 선수 기록, 리그 wOBA, 경기별 득점을 계산한다."""
     path = os.path.join(STATCAST_DIR, f'statcast_{year}.parquet')
-    pa = assign_batting_order(pd.read_parquet(path, columns=LOAD_COLUMNS))
+    df = pd.read_parquet(path, columns=LOAD_COLUMNS)
+    pa = assign_batting_order(df)
+    games = game_runs(df).assign(year=year)
     if year < 2025:
         # Statcast는 과거 시즌의 애슬레틱스도 ATH로 표기하지만 기존 JSON은 2024년까지 OAK
         pa['team'] = pa['team'].replace({'ATH': 'OAK'})
+        games[['home', 'away']] = games[['home', 'away']].replace({'ATH': 'OAK'})
 
     teams = batting_lines(pa, ['team', 'slot'])
 
@@ -96,7 +161,7 @@ def compute_year(year):
     players = players.set_index(['team', 'slot'])
 
     league_woba = pa['events'].map(WOBA_WEIGHTS).fillna(0).sum() / (~pa['events'].isin(NON_WOBA)).sum()
-    return teams, players, league_woba
+    return teams, players, league_woba, games
 
 
 def fetch_player_names(player_ids):
@@ -112,8 +177,8 @@ def fetch_player_names(player_ids):
     return names
 
 
-def compare_with_existing(existing, computed):
-    """기존 JSON에 있는 연도의 값과 Statcast 계산값을 팀·타순 단위로 비교한다."""
+def compare_with_existing(existing, computed, parks):
+    """기존 JSON에 있는 연도의 값과 Statcast 계산값을 팀·타순 단위로 비교한다. parks: {시즌: {팀: 구장 계수}}"""
     rows = []
     for team, by_year in existing['mlb_teams_data'].items():
         for year, by_slot in by_year.items():
@@ -126,9 +191,12 @@ def compare_with_existing(existing, computed):
                     continue
                 new = teams.loc[key]
                 rows.append({
+                    'team': team,
+                    'year': int(year),
                     'pa_diff': new['pa'] - old['team_pa'],
                     'ops_diff': new['ops'] - old['team_ops'],
                     'relative_woba': new['woba'] / league_woba,
+                    'park': parks[int(year)][team] - 1,
                     'wrc': old['team_wrc'],
                 })
     return pd.DataFrame(rows)
@@ -143,13 +211,16 @@ def build_strong_second_data():
     files = glob.glob(os.path.join(STATCAST_DIR, 'statcast_*.parquet'))
     years = sorted(int(re.search(r'statcast_(\d{4})', f).group(1)) for f in files)
 
-    computed = {}
+    computed, games = {}, []
     for year in years:
         print(f"   -> {year}년 계산 중...")
-        computed[year] = compute_year(year)
+        *computed[year], year_games = compute_year(year)
+        games.append(year_games)
+    games = pd.concat(games)
+    parks = {year: park_factors(games, year) for year in years}
 
     # 1) 검증: 기존 연도에서 Statcast 계산값이 FanGraphs 값을 재현하는지
-    check = compare_with_existing(output, computed)
+    check = compare_with_existing(output, computed, parks)
     if check.empty:
         sys.exit("❌ FanGraphs 값이 있는 시즌(2016~2025)의 Statcast 파일이 없어 검증과 wRC+ 추정을 할 수 없습니다.")
     print(f"🔎 기존 값과 비교 (팀·타순 {len(check):,}칸)")
@@ -158,50 +229,55 @@ def build_strong_second_data():
     if check['ops_diff'].abs().mean() > MAX_MEAN_OPS_DIFF:
         sys.exit("❌ 기존 값과 차이가 커서 저장하지 않습니다. Statcast 컬럼이나 이벤트 정의가 바뀌었는지 확인하세요.")
 
-    # 2) wRC+ 추정식: wRC+ = intercept + slope * (wOBA / 리그 wOBA)
-    slope, intercept = np.polyfit(check['relative_woba'], check['wrc'], 1)
-    estimate_error = (intercept + slope * check['relative_woba'] - check['wrc']).abs().mean()
-    print(f"   wRC+ 추정식: {intercept:.1f} + {slope:.1f} x (wOBA / 리그 wOBA), 평균 오차 {estimate_error:.1f}")
+    # 2) wRC+ 추정식: wRC+ = 절편 + a x (wOBA / 리그 wOBA) + b x (구장 계수 - 1)
+    coefficients = fit_wrc(check)
+    print(f"   wRC+ 추정식: {coefficients[0]:.1f} + {coefficients[1]:.1f} x (wOBA / 리그 wOBA) "
+          f"{coefficients[2]:+.1f} x (구장 계수 - 1)")
+    # 구장 보정이 실제로 오차를 줄이는지: 구장 항을 0으로 둔 식과 시즌 단위 교차 검증으로 비교
+    for label, errors in [('구장 보정 없음', held_out_errors(check.assign(park=0.0))), ('구장 보정', held_out_errors(check))]:
+        team_bias = errors.groupby(check['team']).mean()
+        print(f"   {label}: 평균 오차 {errors.abs().mean():.2f}, "
+              f"팀별 치우침 최대 {team_bias.abs().max():.1f} ({team_bias.abs().idxmax()})")
 
-    # 3) JSON에 없는 팀·타순 칸만 채운다
+    # 3) JSON에 없는 칸과 추정값으로 채웠던 칸을 계산한다
     added = {}
     for year in years:
         teams, players, league_woba = computed[year]
         year_key = str(year)
         missing = [(team, slot) for team, slot in teams.index
-                   if str(slot) not in output['mlb_teams_data'].get(team, {}).get(year_key, {})]
+                   if needs_fill(output['mlb_teams_data'].get(team, {}).get(year_key, {}).get(str(slot)))]
         if not missing:
             continue
 
         names = fetch_player_names(players.loc[missing, 'batter'].unique())
 
-        def estimate_wrc(woba):
-            return round(float(intercept + slope * woba / league_woba), 1)
+        def estimate_wrc(woba, team):
+            return round(float(predict_wrc(coefficients, woba / league_woba, parks[year][team] - 1)), 1)
 
         for team, slot in missing:
             line, player = teams.loc[(team, slot)], players.loc[(team, slot)]
             output['mlb_teams_data'].setdefault(team, {}).setdefault(year_key, {})[str(slot)] = {
                 'team_ops': round(float(line['ops']), 3),
-                'team_wrc': estimate_wrc(line['woba']),
+                'team_wrc': estimate_wrc(line['woba'], team),
                 'team_pa': int(line['pa']),
                 'player_name': names.get(int(player['batter']), 'Unknown'),
                 'player_pa': int(player['pa']),
                 'player_ops': round(float(player['ops']), 3),
-                'player_wrc': estimate_wrc(player['woba']),
+                'player_wrc': estimate_wrc(player['woba'], team),
                 'wrc_estimated': True,
             }
 
         year_avg = output['mlb_avg'].setdefault(year_key, {})
         for slot, group in teams.reset_index().groupby('slot'):
-            if str(slot) not in year_avg:
+            if needs_fill(year_avg.get(str(slot))):
                 year_avg[str(slot)] = {
                     'ops': round(float(group['ops'].mean()), 3),
-                    'wrc_plus': round(float(group['woba'].map(estimate_wrc).mean()), 1),
+                    'wrc_plus': round(float(np.mean([estimate_wrc(woba, team) for woba, team in zip(group['woba'], group['team'])])), 1),
                     'wrc_estimated': True,
                 }
 
         added[year] = len(missing)
-        print(f"   -> {year}년: 팀·타순 {len(missing)}칸 추가")
+        print(f"   -> {year}년: 팀·타순 {len(missing)}칸 계산")
 
     output['mlb_team_list'] = sorted(output['mlb_teams_data'].keys())
 

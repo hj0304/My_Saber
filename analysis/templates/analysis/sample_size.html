@@ -10,7 +10,8 @@
         <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
             MLB Statcast{% if seasons %}({{ seasons.0 }}-{{ seasons.1 }}){% endif %} 실제 데이터 기반 반분 신뢰도 계산.<br>
             <span class="text-sm text-gray-500">* 선수-시즌별 첫 N개 표본을 홀·짝으로 나눠 상관을 구하고 Spearman-Brown으로 보정했습니다.</span><br>
-            <span class="text-sm text-gray-500">* 상관계수(Correlation) <strong class="text-primary">0.7 이상</strong>이면 신뢰할 수 있는 구간으로 간주합니다.</span>
+            <span class="text-sm text-gray-500">* 상관계수(Correlation) <strong class="text-primary">0.7 이상</strong>이면 신뢰할 수 있는 구간으로 간주합니다.</span><br>
+            <span class="text-sm text-gray-500">* 선 주변의 옅은 띠는 선수를 다시 뽑아 계산한 95% 구간입니다(부트스트랩 500회). 표본 수가 클수록 거기까지 뛴 선수가 적어 띠가 넓어집니다.</span>
         </p>
     </div>
 
@@ -146,6 +147,31 @@
                 * 숫자는 후반기 실제 기록과의 오차(RMSE)이며 작을수록 좋습니다. '오차 감소'는 전반기 기록을 그대로 쓸 때 대비입니다.
             </p>
         </div>
+
+        <div id="projectionBlock" class="hidden">
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white">검증: 직전 3시즌 기록으로 다음 시즌 예측하기</h3>
+            <p id="projNote" class="text-sm text-gray-600 dark:text-gray-400 mt-1 mb-3"></p>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-right">
+                    <thead>
+                        <tr class="text-xs text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-gray-700">
+                            <th class="py-2 text-left">스탯</th>
+                            <th class="py-2">선수 수</th>
+                            <th class="py-2">작년 기록 그대로</th>
+                            <th class="py-2">3시즌 가중 평균</th>
+                            <th class="py-2">리그 평균만</th>
+                            <th class="py-2">가중 + 평균 회귀</th>
+                            <th class="py-2">오차 감소</th>
+                        </tr>
+                    </thead>
+                    <tbody id="projBody" class="text-gray-800 dark:text-gray-200"></tbody>
+                </table>
+            </div>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">
+                * 직전 시즌부터 5:4:3의 비중으로 가중 평균을 내고, 위 계산기와 같은 방식으로 리그 평균 쪽으로 당긴 값이 '가중 + 평균 회귀'입니다.
+                숫자는 실제 기록과의 오차(RMSE)이고, '오차 감소'는 작년 기록을 그대로 쓸 때 대비입니다. 나이에 따른 변화는 반영하지 않았습니다.
+            </p>
+        </div>
     </div>
 
     <p class="text-xs text-gray-500 dark:text-gray-400">
@@ -253,19 +279,23 @@
         const labels = [...new Set(filteredData.map(d => d.pa))].sort((a,b) => a-b);
 
         // 4. 데이터셋 구성
-        const datasets = checkedStats.map(statName => {
-            const dataPoints = labels.map(label => {
+        const datasets = checkedStats.flatMap(statName => {
+            // 표본 수별 값 (신뢰도, 95% 구간의 하한·상한)
+            const valuesOf = field => labels.map(label => {
                 const found = filteredData.find(d => d.stat === statName && d.pa === label);
-                return found ? found.correlation : null;
+                return found && found[field] !== undefined ? found[field] : null;
             });
+            const dataPoints = valuesOf('correlation');
+            const ciLow = valuesOf('ci_low'), ciHigh = valuesOf('ci_high');
 
             const color = statColors[statName] || colorPalette.gray;
             // 스탯마다 분모 단위(PA/AB/타구/스윙/투구)가 달라 범례에 함께 표시
             const unit = filteredData.find(d => d.stat === statName)?.unit;
 
-            return {
+            const line = {
                 label: unit ? `${statName} (${unit})` : statName,
                 data: dataPoints,
+                ciLow, ciHigh,  // 툴팁에서 구간을 함께 보여주기 위해 보관
                 borderColor: color,
                 backgroundColor: color,
                 borderWidth: 2,
@@ -274,6 +304,13 @@
                 tension: 0.3, // 부드러운 곡선
                 fill: false
             };
+            // 95% 구간을 옅은 띠로 그린다: 상한선에서 바로 다음 데이터셋(하한선)까지 채운다
+            const band = { isBand: true, borderWidth: 0, pointRadius: 0, pointHoverRadius: 0, tension: 0.3 };
+            return [
+                line,
+                { ...band, label: `${statName} 상한`, data: ciHigh, backgroundColor: color.replace('rgb(', 'rgba(').replace(')', ', 0.15)'), fill: '+1' },
+                { ...band, label: `${statName} 하한`, data: ciLow, fill: false },
+            ];
         });
 
         // 5. 기준선 (0.7) 추가
@@ -320,9 +357,17 @@
                 },
                 plugins: {
                     legend: {
-                        labels: { color: textColor, usePointStyle: true }
+                        labels: { color: textColor, usePointStyle: true, filter: item => !datasets[item.datasetIndex].isBand }
                     },
                     tooltip: {
+                        filter: item => !item.dataset.isBand,
+                        callbacks: {
+                            label: item => {
+                                const low = item.dataset.ciLow?.[item.dataIndex], high = item.dataset.ciHigh?.[item.dataIndex];
+                                const interval = low != null && high != null ? ` (95% 구간 ${low.toFixed(2)}~${high.toFixed(2)})` : '';
+                                return `${item.dataset.label}: ${item.formattedValue}${interval}`;
+                            }
+                        },
                         backgroundColor: isDark ? 'rgba(30, 41, 59, 0.9)' : 'rgba(255, 255, 255, 0.9)',
                         titleColor: isDark ? '#fff' : '#000',
                         bodyColor: isDark ? '#fff' : '#000',
@@ -408,6 +453,22 @@
                 </tr>`;
             }).join('');
 
+            if (regression.projection) {
+                document.getElementById('projBody').innerHTML = Object.entries(stats).map(([name, s]) => {
+                    const p = s.projection.latest;
+                    const gain = (1 - p.rmse_projection / p.rmse_last) * 100;
+                    return `<tr class="border-b border-gray-100 dark:border-gray-800">
+                        <td class="py-2 text-left font-medium">${name}</td>
+                        <td class="py-2">${p.players.toLocaleString()}</td>
+                        <td class="py-2">${p.rmse_last.toFixed(4)}</td>
+                        <td class="py-2">${p.rmse_weighted.toFixed(4)}</td>
+                        <td class="py-2">${p.rmse_league.toFixed(4)}</td>
+                        <td class="py-2 font-bold text-primary">${p.rmse_projection.toFixed(4)}</td>
+                        <td class="py-2">${gain.toFixed(0)}%</td>
+                    </tr>`;
+                }).join('');
+            }
+
             onStatChange();
         }
 
@@ -424,6 +485,20 @@
             + `전반기 기록으로 후반기 기록을 예측했습니다. ${all.length}개 스탯 중 ${better}개에서 평균 회귀 값이 `
             + `'전반기 기록 그대로'와 '리그 평균만' 두 방법보다 모두 정확했습니다.`;
         document.getElementById('regMeanSeason').innerText = regression.league_mean_season;
+
+        // 다음 시즌 예측 검증
+        if (regression.projection) {
+            const [firstTarget, target] = regression.projection.targets;
+            const isBest = p => p.rmse_projection < Math.min(p.rmse_last, p.rmse_weighted, p.rmse_league);
+            const bestLatest = all.filter(s => isBest(s.projection.latest)).length;
+            const bestAll = all.filter(s => isBest(s.projection.all)).length;
+            document.getElementById('projNote').innerText =
+                `${target - 3}-${target - 1} 시즌 기록으로 ${target} 시즌 기록을 예측했습니다 `
+                + `(${target} 시즌 표본 ${regression.projection.min_target_sample}개 이상, 직전 시즌 ${regression.projection.min_last_sample}개 이상인 선수). `
+                + `${all.length}개 스탯 중 ${bestLatest}개에서 '가중 + 평균 회귀'가 나머지 세 방법보다 정확했습니다. `
+                + `${firstTarget}-${target} 시즌을 각각 같은 방식으로 예측해 합쳐도 ${bestAll}개에서 가장 정확했습니다.`;
+            document.getElementById('projectionBlock').classList.remove('hidden');
+        }
 
         regCategory.addEventListener('change', renderRegression);
         regStat.addEventListener('change', onStatChange);

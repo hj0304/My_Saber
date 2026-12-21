@@ -1,4 +1,5 @@
 {% extends 'core/base.html' %}
+{% load humanize %}
 
 {% block content %}
 <div class="relative w-full h-[calc(100vh-120px)] mt-4 bg-black rounded-3xl overflow-hidden shadow-2xl select-none group">
@@ -122,7 +123,7 @@
     <h2 class="text-xl font-bold mb-1">구종 터널링 (Pitch Tunneling)</h2>
     <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">
         {{ target_pitcher }}의 두 구종이 타자의 판단 지점(홈플레이트 23.8ft 앞)과 홈플레이트에서 각각 얼마나 떨어져 있는지 비교합니다.
-        판단 지점에서는 가깝고 홈플레이트에서는 멀수록, 즉 비율이 클수록 타자가 구분하기 어려운 조합입니다.
+        판단 지점에서는 가깝고 홈플레이트에서는 멀수록, 즉 비율이 클수록 늦게 갈라지는 조합입니다.
     </p>
     <div class="overflow-x-auto">
         <table class="w-full text-sm text-right">
@@ -133,6 +134,7 @@
                     <th class="py-2">판단 지점 거리</th>
                     <th class="py-2">홈플레이트 거리</th>
                     <th class="py-2">비율</th>
+                    <th class="py-2" title="같은 구종 조합을 던지는 투수들 가운데 비율의 순위">같은 조합 중</th>
                 </tr>
             </thead>
             <tbody>
@@ -143,6 +145,7 @@
                     <td class="py-2">{{ pair.decision_in }} in</td>
                     <td class="py-2">{{ pair.plate_in }} in</td>
                     <td class="py-2 font-bold {% if forloop.first %}text-primary{% endif %}">{{ pair.ratio|default_if_none:"-" }}</td>
+                    <td class="py-2 text-gray-500">{% if pair.top_percent %}상위 {{ pair.top_percent }}%{% else %}-{% endif %}</td>
                 </tr>
                 {% endfor %}
             </tbody>
@@ -152,6 +155,17 @@
         * 최근 투구(최대 500구)의 구종별 평균 궤적으로 계산했고, 15구 미만인 구종은 제외했습니다.
         평균 궤적 기준이라 구종마다 노리는 코스가 다른 효과가 함께 들어 있습니다.
     </p>
+    {% if tunneling_validation %}
+    {% with v=tunneling_validation %}
+    <p class="mt-4 text-sm text-gray-700 dark:text-gray-300 bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-100 dark:border-indigo-800 rounded-xl p-4">
+        <strong>📌 검증: 터널링은 실제로 헛스윙을 늘릴까?</strong>
+        {{ v.seasons.0 }}~{{ v.seasons.1 }} 시즌의 투수-시즌-구종 조합 {{ v.pairs|intcomma }}개를 같은 조합끼리 비교했습니다.
+        홈플레이트 거리가 1인치 멀수록 헛스윙률이 {{ v.effect_plate|floatformat:2 }}%p 높았고,
+        판단 지점 거리가 1인치 가까울수록 {{ v.closer_gain|floatformat:2 }}%p 높았습니다 (다른 거리가 같을 때).
+        비율과 헛스윙률의 상관계수는 {{ v.corr_ratio|floatformat:2 }}로, 비율 하나만으로 헛스윙률을 설명하기는 어렵습니다.
+    </p>
+    {% endwith %}
+    {% endif %}
 </div>
 {% endif %}
 

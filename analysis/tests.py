@@ -8,10 +8,12 @@ from django.urls import reverse
 
 from analysis.models import MlbPlayerCost
 from analysis.views import inning_run_tradeoff, read_cached
-from data_science.build_strong_second import assign_batting_order, batting_lines
-from data_science.calc_regression import (estimate_regression_constant, regress_to_mean,
+from data_science.build_pitcher_matrix import add_team_strength, win_effects
+from data_science.build_strong_second import (assign_batting_order, batting_lines, fit_wrc, held_out_errors, needs_fill,
+                                              park_factors)
+from data_science.calc_regression import (estimate_regression_constant, project_season, projection_errors, regress_to_mean,
                                           validate_first_to_second_half)
-from data_science.calc_stabilization import split_half_reliability
+from data_science.calc_stabilization import bootstrap_interval, split_half_reliability, split_halves
 
 
 class AnalysisPageTests(TestCase):
@@ -51,6 +53,24 @@ class SplitHalfReliabilityTests(SimpleTestCase):
                 r, n_players = split_half_reliability(df, 'player', 'value', n)
                 self.assertEqual(n_players, players)
                 self.assertAlmostEqual(r, n / (n + a + b), delta=0.05)
+
+    def test_bootstrap_interval_contains_the_estimate_and_narrows_with_more_players(self):
+        def simulate(players, n=200):
+            rng = np.random.default_rng(3)
+            talent = rng.beta(20, 60, players)
+            return pd.DataFrame({'player': np.repeat(np.arange(players), n),
+                                 'value': rng.binomial(1, np.repeat(talent, n))})
+
+        widths = []
+        for players in (200, 3000):
+            df = simulate(players)
+            r, _ = split_half_reliability(df, 'player', 'value', 200)
+            low, high = bootstrap_interval(split_halves(df, 'player', 'value', 200), rounds=200)
+            self.assertLess(low, r)
+            self.assertGreater(high, r)
+            widths.append(high - low)
+
+        self.assertLess(widths[1], widths[0] / 2)  # 선수가 15배면 구간 폭은 대략 1/4
 
     def test_uses_only_first_n_events_of_players_with_enough_events(self):
         rng = np.random.default_rng(1)
@@ -105,6 +125,61 @@ class BattingOrderTests(SimpleTestCase):
         self.assertAlmostEqual(line['ops'], 3 / 4 + 5 / 3, places=6)  # 출루율 3/4 (희생번트는 분모 제외), 장타율 5/3
 
 
+class ParkFactorTests(SimpleTestCase):
+    """wRC+ 추정에 쓰는 구장 계수 (data_science/build_strong_second.py)"""
+
+    def games(self, rows):
+        return pd.DataFrame(rows, columns=['year', 'home', 'away', 'runs'])
+
+    def test_park_factor_is_home_scoring_over_road_scoring_across_recent_seasons(self):
+        games = self.games([
+            (2024, 'A', 'B', 14), (2025, 'A', 'B', 10),   # A의 홈 경기: 평균 12점
+            (2024, 'B', 'A', 9), (2025, 'B', 'A', 7),     # A의 원정 경기(= B의 홈 경기): 평균 8점
+            (2021, 'A', 'B', 100),                        # 최근 3시즌(2023~2025) 밖이라 쓰지 않는다
+        ])
+
+        factors = park_factors(games, 2025)
+
+        self.assertAlmostEqual(factors['A'], 12 / 8)
+        self.assertAlmostEqual(factors['B'], 8 / 12)
+
+    def test_seasons_before_a_move_are_not_used(self):
+        from unittest import mock
+        games = self.games([
+            (2024, 'A', 'B', 20), (2024, 'B', 'A', 10),   # 옛 구장
+            (2025, 'A', 'B', 9), (2025, 'B', 'A', 6),     # 새 구장
+        ])
+
+        with mock.patch.dict('data_science.build_strong_second.PARK_MOVES', {'A': [2025]}, clear=True):
+            factors = park_factors(games, 2025)
+
+        self.assertAlmostEqual(factors['A'], 9 / 6)     # 홈·원정 모두 옮긴 뒤(2025)의 경기만 쓴다
+        self.assertAlmostEqual(factors['B'], 8 / 14.5)  # 옮기지 않은 B는 두 시즌 모두 사용
+
+    def test_fit_recovers_the_park_term_and_predicts_held_out_seasons(self):
+        rng = np.random.default_rng(2)
+        check = pd.DataFrame({
+            'year': np.repeat([2021, 2022, 2023], 40),
+            'relative_woba': rng.normal(1.0, 0.1, 120),
+            'park': rng.normal(0.0, 0.08, 120),
+        })
+        check['wrc'] = -110 + 210 * check['relative_woba'] - 35 * check['park']
+
+        intercept, slope, park_slope = fit_wrc(check)
+
+        self.assertAlmostEqual(intercept, -110, places=6)
+        self.assertAlmostEqual(slope, 210, places=6)
+        self.assertAlmostEqual(park_slope, -35, places=6)
+        self.assertAlmostEqual(held_out_errors(check).abs().max(), 0, places=6)
+        # 구장 항을 빼면 같은 자료에서 오차가 생긴다
+        self.assertGreater(held_out_errors(check.assign(park=0.0)).abs().mean(), 1)
+
+    def test_only_missing_or_estimated_cells_are_refilled(self):
+        self.assertTrue(needs_fill(None))
+        self.assertTrue(needs_fill({'team_wrc': 101.0, 'wrc_estimated': True}))
+        self.assertFalse(needs_fill({'team_wrc': 101.0}))  # FanGraphs 값이 있는 칸
+
+
 class RegressionToMeanTests(SimpleTestCase):
     def test_regression_constant_is_recovered_from_reliability_curve(self):
         sizes = np.arange(50, 601, 50)
@@ -136,6 +211,50 @@ class RegressionToMeanTests(SimpleTestCase):
         self.assertLess(result['rmse_regressed'], result['rmse_league'])
 
 
+class ProjectionTests(SimpleTestCase):
+    """직전 3시즌 기록으로 다음 시즌을 예측하는 계산 (data_science/calc_regression.py)"""
+
+    def totals(self, records):
+        # records: {(선수, 시즌): (합계, 표본 수)}
+        index = pd.MultiIndex.from_tuples(records.keys(), names=['player', 'game_year'])
+        return pd.DataFrame(list(records.values()), index=index, columns=['sum', 'count'])
+
+    def test_weights_recent_seasons_more_and_regresses_to_the_league_mean(self):
+        totals = self.totals({
+            ('A', 2023): (10, 100), ('A', 2024): (20, 100), ('A', 2025): (30, 100), ('A', 2026): (25, 100),
+            ('B', 2023): (10, 100), ('B', 2024): (10, 100), ('B', 2025): (10, 100), ('B', 2026): (12, 100),
+            ('C', 2026): (40, 100),  # 2026에 처음 나온 선수
+        })
+
+        table = project_season(totals, 2026, m=240)
+
+        # A: (30 + 0.8 x 20 + 0.6 x 10) / (100 + 80 + 60) = 52 / 240,  B: 24 / 240,  리그: 76 / 480
+        self.assertAlmostEqual(table.loc['A', 'last'], 0.30)
+        self.assertAlmostEqual(table.loc['A', 'weighted'], 52 / 240)
+        self.assertAlmostEqual(table.loc['A', 'league'], 76 / 480)
+        # 가중 표본 240개, M = 240 이면 절반만 믿는다
+        self.assertAlmostEqual(table.loc['A', 'projection'], (52 / 240 + 76 / 480) / 2)
+        self.assertAlmostEqual(table.loc['A', 'actual'], 0.25)
+        # 지난 기록이 없는 선수의 예측값은 리그 평균
+        self.assertAlmostEqual(table.loc['C', 'projection'], 76 / 480)
+        self.assertTrue(np.isnan(table.loc['C', 'last']))
+
+    def test_errors_use_only_players_with_enough_sample_in_both_seasons(self):
+        table = pd.DataFrame({
+            'last': [0.30, 0.10, 0.50], 'weighted': [0.25, 0.10, 0.50], 'league': [0.20, 0.20, 0.20],
+            'projection': [0.22, 0.12, 0.40], 'actual': [0.20, 0.10, 0.90],
+            'n_actual': [300, 300, 10],   # 세 번째 선수는 예측 대상 시즌의 표본이 부족해 제외
+            'n_last': [300, 300, 300],
+        })
+
+        errors = projection_errors(table)
+
+        self.assertEqual(errors['players'], 2)
+        self.assertAlmostEqual(errors['rmse_last'], round(np.sqrt((0.10 ** 2 + 0.0 ** 2) / 2), 4))
+        self.assertAlmostEqual(errors['rmse_projection'], round(np.sqrt((0.02 ** 2 + 0.02 ** 2) / 2), 4))
+        self.assertAlmostEqual(errors['rmse_league'], round(np.sqrt((0.0 ** 2 + 0.10 ** 2) / 2), 4))
+
+
 class ReadCachedTests(SimpleTestCase):
     def test_rereads_only_when_the_file_changes(self):
         calls = []
@@ -160,6 +279,48 @@ class ReadCachedTests(SimpleTestCase):
 
             self.assertEqual(read_cached(path, loader), 'second')
             self.assertEqual(len(calls), 2)
+
+
+class TeamStrengthControlTests(SimpleTestCase):
+    """선발 메타: 팀 전력을 통제한 이닝·실점 효과 (data_science/build_pitcher_matrix.py)"""
+
+    def test_team_strength_leaves_out_the_game_itself(self):
+        # A는 4경기 3승, B는 4경기 1승 (서로 4번 맞붙음)
+        starts = pd.DataFrame({
+            'season': 2025,
+            'team': ['A', 'A', 'A', 'A', 'B', 'B', 'B', 'B'],
+            'opponent': ['B', 'B', 'B', 'B', 'A', 'A', 'A', 'A'],
+            'win': [1, 1, 1, 0, 0, 0, 0, 1],
+        })
+
+        result = add_team_strength(starts)
+
+        # A가 이긴 경기: 그 경기를 빼면 A는 3경기 2승, 상대 B는 3경기 1승
+        self.assertAlmostEqual(result.loc[0, 'team_wpct'], 2 / 3)
+        self.assertAlmostEqual(result.loc[0, 'opponent_wpct'], 1 / 3)
+        # A가 진 경기: 그 경기를 빼면 A는 3경기 3승, 상대 B는 3경기 0승
+        self.assertAlmostEqual(result.loc[3, 'team_wpct'], 1.0)
+        self.assertAlmostEqual(result.loc[3, 'opponent_wpct'], 0.0)
+
+    def test_control_removes_an_effect_that_only_comes_from_team_strength(self):
+        # 승패는 실점과 팀 전력으로만 정해지고 이닝은 영향이 없다. 다만 강팀 선발일수록 오래 던진다.
+        rng = np.random.default_rng(5)
+        n = 40000
+        strength = rng.normal(0, 1, n)
+        starts = pd.DataFrame({
+            'runs': rng.integers(0, 8, n),
+            'ip': np.clip(np.round(6 + strength + rng.normal(0, 1, n)), 3, 9),
+            'strength': strength,
+        })
+        log_odds = 1.5 - 0.5 * starts['runs'] + 1.0 * strength
+        starts['win'] = (rng.random(n) < 1 / (1 + np.exp(-log_odds))).astype(int)
+
+        unadjusted = win_effects(starts)
+        adjusted = win_effects(starts, controls=['strength'])
+
+        self.assertGreater(unadjusted['inning'], 3)             # 통제 전: 이닝이 승률을 올리는 것처럼 보인다
+        self.assertAlmostEqual(adjusted['inning'], 0, delta=1)  # 통제 후: 사라진다
+        self.assertGreater(adjusted['run'], 5)                  # 실점의 효과는 남는다
 
 
 class InningRunTradeoffTests(SimpleTestCase):

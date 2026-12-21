@@ -15,6 +15,7 @@ STEPS = [
     ('calc_regression.py', '평균 회귀 검증'),
     ('generate_summary.py', '대시보드 요약'),
     ('import_pitch_data.py', '시뮬레이터 DB'),
+    ('build_tunneling.py', '터널링 리그 기준과 검증'),
 ]
 
 
