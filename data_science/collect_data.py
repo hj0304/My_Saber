@@ -97,5 +97,6 @@ def collect_data_by_year(target_year):
         print(f"⚠️ {target_year}년 데이터 없음.")
 
 if __name__ == "__main__":
-    TARGET_YEAR = 2025
+    # 사용법: python collect_data.py 2026  (연도를 생략하면 올해)
+    TARGET_YEAR = int(sys.argv[1]) if len(sys.argv) > 1 else date.today().year
     collect_data_by_year(TARGET_YEAR)

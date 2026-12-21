@@ -9,7 +9,7 @@ data_dir = os.path.join(base_dir, '..', 'simulation', 'data')
 output_file = os.path.join(base_dir, 'dashboard_summary.json')
 
 def generate_dashboard_data():
-    print("🚀 데이터 요약 작업 시작 (10년 치 데이터 스캔 중...)")
+    print("🚀 데이터 요약 작업 시작 (전체 시즌 스캔 중...)")
     
     # 결과 담을 딕셔너리
     summary = {

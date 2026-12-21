@@ -1,0 +1,600 @@
+{
+    "seasons": [
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+    ],
+    "games": 25187,
+    "matrix": [
+        {
+            "ip": 1,
+            "runs": 0,
+            "win_rate": 52.9,
+            "sample_size": 533
+        },
+        {
+            "ip": 1,
+            "runs": 1,
+            "win_rate": 45.4,
+            "sample_size": 185
+        },
+        {
+            "ip": 1,
+            "runs": 2,
+            "win_rate": 30.1,
+            "sample_size": 113
+        },
+        {
+            "ip": 1,
+            "runs": 3,
+            "win_rate": 31.5,
+            "sample_size": 92
+        },
+        {
+            "ip": 1,
+            "runs": 4,
+            "win_rate": 9.8,
+            "sample_size": 82
+        },
+        {
+            "ip": 1,
+            "runs": 5,
+            "win_rate": 15.4,
+            "sample_size": 78
+        },
+        {
+            "ip": 1,
+            "runs": 6,
+            "win_rate": 14.3,
+            "sample_size": 70
+        },
+        {
+            "ip": 1,
+            "runs": 7,
+            "win_rate": 0.0,
+            "sample_size": 37
+        },
+        {
+            "ip": 1,
+            "runs": 8,
+            "win_rate": 5.6,
+            "sample_size": 18
+        },
+        {
+            "ip": 1,
+            "runs": 9,
+            "win_rate": 0.0,
+            "sample_size": 9
+        },
+        {
+            "ip": 1,
+            "runs": 10,
+            "win_rate": 0.0,
+            "sample_size": 2
+        },
+        {
+            "ip": 2,
+            "runs": 0,
+            "win_rate": 55.4,
+            "sample_size": 435
+        },
+        {
+            "ip": 2,
+            "runs": 1,
+            "win_rate": 44.8,
+            "sample_size": 201
+        },
+        {
+            "ip": 2,
+            "runs": 2,
+            "win_rate": 41.2,
+            "sample_size": 148
+        },
+        {
+            "ip": 2,
+            "runs": 3,
+            "win_rate": 29.4,
+            "sample_size": 163
+        },
+        {
+            "ip": 2,
+            "runs": 4,
+            "win_rate": 19.8,
+            "sample_size": 182
+        },
+        {
+            "ip": 2,
+            "runs": 5,
+            "win_rate": 12.4,
+            "sample_size": 194
+        },
+        {
+            "ip": 2,
+            "runs": 6,
+            "win_rate": 11.6,
+            "sample_size": 190
+        },
+        {
+            "ip": 2,
+            "runs": 7,
+            "win_rate": 4.7,
+            "sample_size": 128
+        },
+        {
+            "ip": 2,
+            "runs": 8,
+            "win_rate": 3.8,
+            "sample_size": 53
+        },
+        {
+            "ip": 2,
+            "runs": 9,
+            "win_rate": 0.0,
+            "sample_size": 21
+        },
+        {
+            "ip": 2,
+            "runs": 10,
+            "win_rate": 0.0,
+            "sample_size": 4
+        },
+        {
+            "ip": 2,
+            "runs": 11,
+            "win_rate": 0.0,
+            "sample_size": 1
+        },
+        {
+            "ip": 3,
+            "runs": 0,
+            "win_rate": 57.9,
+            "sample_size": 290
+        },
+        {
+            "ip": 3,
+            "runs": 1,
+            "win_rate": 51.6,
+            "sample_size": 287
+        },
+        {
+            "ip": 3,
+            "runs": 2,
+            "win_rate": 43.6,
+            "sample_size": 314
+        },
+        {
+            "ip": 3,
+            "runs": 3,
+            "win_rate": 30.7,
+            "sample_size": 411
+        },
+        {
+            "ip": 3,
+            "runs": 4,
+            "win_rate": 22.5,
+            "sample_size": 497
+        },
+        {
+            "ip": 3,
+            "runs": 5,
+            "win_rate": 18.7,
+            "sample_size": 450
+        },
+        {
+            "ip": 3,
+            "runs": 6,
+            "win_rate": 9.1,
+            "sample_size": 363
+        },
+        {
+            "ip": 3,
+            "runs": 7,
+            "win_rate": 9.0,
+            "sample_size": 212
+        },
+        {
+            "ip": 3,
+            "runs": 8,
+            "win_rate": 4.7,
+            "sample_size": 107
+        },
+        {
+            "ip": 3,
+            "runs": 9,
+            "win_rate": 2.5,
+            "sample_size": 40
+        },
+        {
+            "ip": 3,
+            "runs": 10,
+            "win_rate": 6.2,
+            "sample_size": 16
+        },
+        {
+            "ip": 3,
+            "runs": 11,
+            "win_rate": 0.0,
+            "sample_size": 8
+        },
+        {
+            "ip": 4,
+            "runs": 0,
+            "win_rate": 69.4,
+            "sample_size": 376
+        },
+        {
+            "ip": 4,
+            "runs": 1,
+            "win_rate": 56.0,
+            "sample_size": 709
+        },
+        {
+            "ip": 4,
+            "runs": 2,
+            "win_rate": 47.0,
+            "sample_size": 1036
+        },
+        {
+            "ip": 4,
+            "runs": 3,
+            "win_rate": 37.3,
+            "sample_size": 1196
+        },
+        {
+            "ip": 4,
+            "runs": 4,
+            "win_rate": 26.2,
+            "sample_size": 1203
+        },
+        {
+            "ip": 4,
+            "runs": 5,
+            "win_rate": 17.6,
+            "sample_size": 1027
+        },
+        {
+            "ip": 4,
+            "runs": 6,
+            "win_rate": 13.2,
+            "sample_size": 669
+        },
+        {
+            "ip": 4,
+            "runs": 7,
+            "win_rate": 9.0,
+            "sample_size": 368
+        },
+        {
+            "ip": 4,
+            "runs": 8,
+            "win_rate": 3.5,
+            "sample_size": 141
+        },
+        {
+            "ip": 4,
+            "runs": 9,
+            "win_rate": 5.5,
+            "sample_size": 55
+        },
+        {
+            "ip": 4,
+            "runs": 10,
+            "win_rate": 0.0,
+            "sample_size": 19
+        },
+        {
+            "ip": 4,
+            "runs": 11,
+            "win_rate": 0.0,
+            "sample_size": 6
+        },
+        {
+            "ip": 4,
+            "runs": 12,
+            "win_rate": 0.0,
+            "sample_size": 1
+        },
+        {
+            "ip": 4,
+            "runs": 13,
+            "win_rate": 0.0,
+            "sample_size": 1
+        },
+        {
+            "ip": 5,
+            "runs": 0,
+            "win_rate": 73.3,
+            "sample_size": 1510
+        },
+        {
+            "ip": 5,
+            "runs": 1,
+            "win_rate": 64.2,
+            "sample_size": 2509
+        },
+        {
+            "ip": 5,
+            "runs": 2,
+            "win_rate": 50.6,
+            "sample_size": 2910
+        },
+        {
+            "ip": 5,
+            "runs": 3,
+            "win_rate": 41.9,
+            "sample_size": 2633
+        },
+        {
+            "ip": 5,
+            "runs": 4,
+            "win_rate": 30.7,
+            "sample_size": 2117
+        },
+        {
+            "ip": 5,
+            "runs": 5,
+            "win_rate": 21.8,
+            "sample_size": 1357
+        },
+        {
+            "ip": 5,
+            "runs": 6,
+            "win_rate": 13.8,
+            "sample_size": 683
+        },
+        {
+            "ip": 5,
+            "runs": 7,
+            "win_rate": 12.9,
+            "sample_size": 318
+        },
+        {
+            "ip": 5,
+            "runs": 8,
+            "win_rate": 5.3,
+            "sample_size": 94
+        },
+        {
+            "ip": 5,
+            "runs": 9,
+            "win_rate": 0.0,
+            "sample_size": 22
+        },
+        {
+            "ip": 5,
+            "runs": 10,
+            "win_rate": 0.0,
+            "sample_size": 4
+        },
+        {
+            "ip": 5,
+            "runs": 11,
+            "win_rate": 0.0,
+            "sample_size": 1
+        },
+        {
+            "ip": 6,
+            "runs": 0,
+            "win_rate": 82.3,
+            "sample_size": 2458
+        },
+        {
+            "ip": 6,
+            "runs": 1,
+            "win_rate": 71.1,
+            "sample_size": 3580
+        },
+        {
+            "ip": 6,
+            "runs": 2,
+            "win_rate": 58.2,
+            "sample_size": 3398
+        },
+        {
+            "ip": 6,
+            "runs": 3,
+            "win_rate": 46.6,
+            "sample_size": 2616
+        },
+        {
+            "ip": 6,
+            "runs": 4,
+            "win_rate": 34.2,
+            "sample_size": 1569
+        },
+        {
+            "ip": 6,
+            "runs": 5,
+            "win_rate": 26.5,
+            "sample_size": 733
+        },
+        {
+            "ip": 6,
+            "runs": 6,
+            "win_rate": 17.9,
+            "sample_size": 296
+        },
+        {
+            "ip": 6,
+            "runs": 7,
+            "win_rate": 11.1,
+            "sample_size": 99
+        },
+        {
+            "ip": 6,
+            "runs": 8,
+            "win_rate": 0.0,
+            "sample_size": 25
+        },
+        {
+            "ip": 6,
+            "runs": 9,
+            "win_rate": 0.0,
+            "sample_size": 6
+        },
+        {
+            "ip": 6,
+            "runs": 10,
+            "win_rate": 33.3,
+            "sample_size": 3
+        },
+        {
+            "ip": 7,
+            "runs": 0,
+            "win_rate": 86.7,
+            "sample_size": 1840
+        },
+        {
+            "ip": 7,
+            "runs": 1,
+            "win_rate": 77.5,
+            "sample_size": 2052
+        },
+        {
+            "ip": 7,
+            "runs": 2,
+            "win_rate": 64.1,
+            "sample_size": 1581
+        },
+        {
+            "ip": 7,
+            "runs": 3,
+            "win_rate": 50.1,
+            "sample_size": 862
+        },
+        {
+            "ip": 7,
+            "runs": 4,
+            "win_rate": 39.4,
+            "sample_size": 360
+        },
+        {
+            "ip": 7,
+            "runs": 5,
+            "win_rate": 21.2,
+            "sample_size": 137
+        },
+        {
+            "ip": 7,
+            "runs": 6,
+            "win_rate": 15.4,
+            "sample_size": 39
+        },
+        {
+            "ip": 7,
+            "runs": 7,
+            "win_rate": 18.2,
+            "sample_size": 11
+        },
+        {
+            "ip": 7,
+            "runs": 8,
+            "win_rate": 100.0,
+            "sample_size": 1
+        },
+        {
+            "ip": 7,
+            "runs": 9,
+            "win_rate": 0.0,
+            "sample_size": 2
+        },
+        {
+            "ip": 7,
+            "runs": 11,
+            "win_rate": 0.0,
+            "sample_size": 1
+        },
+        {
+            "ip": 8,
+            "runs": 0,
+            "win_rate": 89.2,
+            "sample_size": 463
+        },
+        {
+            "ip": 8,
+            "runs": 1,
+            "win_rate": 80.2,
+            "sample_size": 429
+        },
+        {
+            "ip": 8,
+            "runs": 2,
+            "win_rate": 70.7,
+            "sample_size": 242
+        },
+        {
+            "ip": 8,
+            "runs": 3,
+            "win_rate": 48.5,
+            "sample_size": 101
+        },
+        {
+            "ip": 8,
+            "runs": 4,
+            "win_rate": 44.8,
+            "sample_size": 29
+        },
+        {
+            "ip": 8,
+            "runs": 5,
+            "win_rate": 30.0,
+            "sample_size": 10
+        },
+        {
+            "ip": 8,
+            "runs": 6,
+            "win_rate": 0.0,
+            "sample_size": 1
+        },
+        {
+            "ip": 8,
+            "runs": 7,
+            "win_rate": 0.0,
+            "sample_size": 1
+        },
+        {
+            "ip": 9,
+            "runs": 0,
+            "win_rate": 98.2,
+            "sample_size": 225
+        },
+        {
+            "ip": 9,
+            "runs": 1,
+            "win_rate": 95.0,
+            "sample_size": 101
+        },
+        {
+            "ip": 9,
+            "runs": 2,
+            "win_rate": 83.3,
+            "sample_size": 42
+        },
+        {
+            "ip": 9,
+            "runs": 3,
+            "win_rate": 82.4,
+            "sample_size": 17
+        },
+        {
+            "ip": 9,
+            "runs": 4,
+            "win_rate": 75.0,
+            "sample_size": 4
+        },
+        {
+            "ip": 9,
+            "runs": 6,
+            "win_rate": 0.0,
+            "sample_size": 1
+        }
+    ]
+}

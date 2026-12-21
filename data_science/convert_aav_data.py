@@ -1,5 +1,6 @@
 import pandas as pd
 import os
+import sys
 
 def convert_excel_to_clean_csv(filename):
     # 1. 경로 설정
@@ -101,5 +102,5 @@ def convert_excel_to_clean_csv(filename):
     print(f"📂 저장 위치: {output_path}")
 
 if __name__ == "__main__":
-    target_file = 'MLB_AAV_25_pitcher.xlsx' #연도(20~25)와 투타(batter or pitcher) 잘 살피고 실행하기. # MLB_AAV_25_pitcher.xlsx
-    convert_excel_to_clean_csv(target_file)
+    # 사용법: python convert_aav_data.py MLB_AAV_26_pitcher.xlsx  (연도 두 자리와 batter/pitcher를 확인)
+    convert_excel_to_clean_csv(sys.argv[1])

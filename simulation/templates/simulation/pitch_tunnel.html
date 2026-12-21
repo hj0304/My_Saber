@@ -30,7 +30,10 @@
         <div class="absolute top-6 right-6 pointer-events-auto flex flex-col items-end space-y-3">
             
             <div class="bg-black/80 backdrop-blur-md p-2 rounded-xl border border-gray-700 shadow-xl flex items-center space-x-2">
-                <input type="text" id="pitcher-search" placeholder="Search Pitcher (ex. Ohtani)" 
+                <datalist id="pitcher-list">
+                    {% for name in pitcher_names %}<option value="{{ name }}">{% endfor %}
+                </datalist>
+                <input type="text" id="pitcher-search" list="pitcher-list" placeholder="Search Pitcher (ex. Ohtani)" 
                        class="bg-gray-800 text-white text-xs px-2 py-1 rounded border border-gray-600 focus:outline-none focus:border-blue-500 w-40 placeholder-gray-500">
                 <button onclick="applySearch()" class="bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold px-3 py-1 rounded transition">
                     Find
@@ -113,6 +116,44 @@
         </div>
     </div>
 </div>
+
+{% if tunneling %}
+<div class="mt-6 bg-white dark:bg-cardDark p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700">
+    <h2 class="text-xl font-bold mb-1">구종 터널링 (Pitch Tunneling)</h2>
+    <p class="text-sm text-gray-600 dark:text-gray-400 mb-4">
+        {{ target_pitcher }}의 두 구종이 타자의 판단 지점(홈플레이트 23.8ft 앞)과 홈플레이트에서 각각 얼마나 떨어져 있는지 비교합니다.
+        판단 지점에서는 가깝고 홈플레이트에서는 멀수록, 즉 비율이 클수록 타자가 구분하기 어려운 조합입니다.
+    </p>
+    <div class="overflow-x-auto">
+        <table class="w-full text-sm text-right">
+            <thead>
+                <tr class="text-xs text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-gray-700">
+                    <th class="py-2 text-left">구종 조합</th>
+                    <th class="py-2">투구 수</th>
+                    <th class="py-2">판단 지점 거리</th>
+                    <th class="py-2">홈플레이트 거리</th>
+                    <th class="py-2">비율</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pair in tunneling %}
+                <tr class="border-b border-gray-100 dark:border-gray-800">
+                    <td class="py-2 text-left font-bold">{{ pair.pitch_a }} · {{ pair.pitch_b }}</td>
+                    <td class="py-2 text-gray-500">{{ pair.count_a }} / {{ pair.count_b }}</td>
+                    <td class="py-2">{{ pair.decision_in }} in</td>
+                    <td class="py-2">{{ pair.plate_in }} in</td>
+                    <td class="py-2 font-bold {% if forloop.first %}text-primary{% endif %}">{{ pair.ratio|default_if_none:"-" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <p class="text-xs text-gray-500 mt-3">
+        * 최근 투구(최대 500구)의 구종별 평균 궤적으로 계산했고, 15구 미만인 구종은 제외했습니다.
+        평균 궤적 기준이라 구종마다 노리는 코스가 다른 효과가 함께 들어 있습니다.
+    </p>
+</div>
+{% endif %}
 
 <script>
     // [중요] 초기 데이터 처리 (랜덤 리스트 유지)
@@ -325,7 +366,8 @@
     //         -> Three.js (x, y=높이, z=-y, m, z=0은 홈플레이트 중심)
     // -------------------------------------------------------------------------
     const FT = 0.3048;
-    const PLATE_FRONT_FT = 17 / 12;          // 홈플레이트 앞면 (plate_x, plate_z가 측정되는 평면)
+    const PLATE_FRONT_FT = 17 / 12;          // 홈플레이트 앞면
+    const PLATE_MIDDLE_FT = 8.5 / 12;        // 홈플레이트 중앙
     const PLATE_CENTER_M = (8.5 / 12) * FT;  // 홈플레이트 중심
     const END_Z = 0.5;                       // 공이 사라지는 지점 (플레이트 뒤, 타격 판정 창의 끝)
 
@@ -348,8 +390,10 @@
             z: p.release_pos_z + vz * t + 0.5 * p.az * t * t,
         });
 
-        // 스트라이크/볼 판정용: 홈플레이트 앞면 통과 지점 (프레임과 무관하게 식으로 계산)
-        const plate = at(timeToY(p.release_pos_y, vy, p.ay, PLATE_FRONT_FT));
+        // 스트라이크/볼 판정용: 판정 평면 통과 지점 (프레임과 무관하게 식으로 계산)
+        // 판정 평면이자 plate_x, plate_z가 측정되는 평면은 2025년까지 홈플레이트 앞면, 2026년(ABS 존)부터 중앙이다.
+        const plateY = Number(String(p.game_date).slice(0, 4)) >= 2026 ? PLATE_MIDDLE_FT : PLATE_FRONT_FT;
+        const plate = at(timeToY(p.release_pos_y, vy, p.ay, plateY));
         return { at, plateX: plate.x, plateZ: plate.z };
     }
 

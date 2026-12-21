@@ -1,4 +1,5 @@
 {% extends 'core/base.html' %}
+{% load humanize %}
 
 {% block content %}
 <div class="space-y-8 animate-fade-in-up">
@@ -8,7 +9,7 @@
         <p class="text-lg text-gray-600 dark:text-gray-400">
             이닝 소화(Inning Eating) vs 실점 억제(Run Suppression)<br>
             팀 승리에 더 기여하는 투수는 누구일까요?<br>
-            최근 10년간 데이터 기반으로 직접 비교해보세요!
+            {% if seasons %}최근 {{ seasons|length }}시즌{% else %}실제 경기{% endif %} 데이터 기반으로 직접 비교해보세요!
         </p>
     </div>
 
@@ -71,8 +72,16 @@
         <h3 class="text-xl font-bold mb-2">승리 확률 매트릭스 (Win Probability Matrix)</h3>
         <p class="text-sm text-gray-500 mb-6">
             선발 투수의 이닝과 실점에 따른 팀의 기대 승률입니다. (범위: 3~9이닝, 0~7실점)<br>
-            2016~2025 시즌 데이터 총 22,758경기의 결과입니다.
+            {% if seasons %}{{ seasons|first }}~{{ seasons|last }} 시즌 데이터 총 {{ games|intcomma }}경기의 결과입니다.{% endif %}
         </p>
+        {% if tradeoff %}
+        <p class="text-sm mb-6 p-4 rounded-xl bg-blue-50 dark:bg-blue-900/20 text-blue-800 dark:text-blue-200">
+            <strong>📌 발견:</strong>
+            같은 이닝을 던졌다면 1실점을 덜 줄 때 팀 승률이 평균 {{ tradeoff.run|floatformat:1 }}%p 오르고,
+            같은 실점이라면 1이닝을 더 던질 때 평균 {{ tradeoff.inning|floatformat:1 }}%p 오릅니다.
+            (각 {{ min_cell_games }}경기 이상인 칸끼리 비교)
+        </p>
+        {% endif %}
 
         <div class="overflow-x-auto">
             <table class="w-full text-center border-collapse">

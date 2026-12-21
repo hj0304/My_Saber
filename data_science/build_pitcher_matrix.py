@@ -1,7 +1,9 @@
 # data_science/build_pitcher_matrix.py
 import pandas as pd
 import numpy as np
+import glob
 import os
+import re
 import json
 
 # --------------------------------------------------------------------------------------
@@ -17,7 +19,9 @@ DATA_DIR = os.path.join(BASE_DIR, 'simulation', 'data')
 OUTPUT_DIR = os.path.join(BASE_DIR, 'analysis', 'data')
 OUTPUT_FILE = os.path.join(OUTPUT_DIR, 'pitcher_meta_matrix.json')
 
-TARGET_YEARS = range(2016, 2026)
+# 수집된 시즌 전부 (statcast_{year}.parquet 파일 기준)
+TARGET_YEARS = sorted(int(re.search(r'statcast_(\d{4})\.parquet$', f).group(1))
+                      for f in glob.glob(os.path.join(DATA_DIR, 'statcast_*.parquet')))
 
 # --------------------------------------------------------------------------------------
 # 2. 헬퍼 함수
@@ -44,9 +48,10 @@ def get_event_outs(event):
 # --------------------------------------------------------------------------------------
 def build_matrix():
     print(f"📂 데이터 경로: {DATA_DIR}")
-    print("⚾ 선발 투수 승리 확률 매트릭스 생성 시작 (2016-2025)...")
+    print(f"⚾ 선발 투수 승리 확률 매트릭스 생성 시작 ({TARGET_YEARS[0]}-{TARGET_YEARS[-1]})...")
     
     all_starters_data = []
+    total_games = 0
 
     for year in TARGET_YEARS:
         file_name = f"statcast_{year}.parquet"
@@ -128,6 +133,7 @@ def build_matrix():
                 
                 game_count += 1
             
+            total_games += game_count
             print(f"완료 ({game_count}경기)")
 
         except Exception as e:
@@ -165,7 +171,7 @@ def build_matrix():
     
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     with open(OUTPUT_FILE, 'w', encoding='utf-8') as f:
-        json.dump(output_data, f, indent=4)
+        json.dump({'seasons': TARGET_YEARS, 'games': total_games, 'matrix': output_data}, f, indent=4)
         
     print(f"✅ 결과 파일 저장 완료: {OUTPUT_FILE}")
 

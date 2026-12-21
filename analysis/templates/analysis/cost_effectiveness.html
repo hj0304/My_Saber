@@ -13,6 +13,13 @@
             선수의 실제 활약 가치(Dollars)와 연봉 대비 효율(Surplus)을 분석합니다.<br>
             <span class="text-xs text-gray-500">*AAV(Average Annual Value)기준</span>
         </p>
+        {% if summary %}
+        <p class="text-sm text-blue-800 dark:text-blue-200">
+            <strong>📌 발견:</strong>
+            {{ selected_year }}년 가치 상위 {{ summary.total }}명 중 {{ summary.positive }}명이 연봉보다 큰 가치를 만들었습니다.
+            잉여 가치 1위는 {{ summary.best.name }} (+${{ summary.best.surplus_value|intcomma }})입니다.
+        </p>
+        {% endif %}
     </div>
 
     <div class="bg-white dark:bg-cardDark p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-700 flex flex-col md:flex-row justify-between items-center gap-4">

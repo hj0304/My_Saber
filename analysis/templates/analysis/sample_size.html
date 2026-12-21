@@ -8,7 +8,7 @@
             스탯 안정화 시점 (Stabilization Point)</span>
         </h1>
         <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            MLB Statcast(2016-2025) 실제 데이터 기반 반분 신뢰도 계산.<br>
+            MLB Statcast{% if seasons %}({{ seasons.0 }}-{{ seasons.1 }}){% endif %} 실제 데이터 기반 반분 신뢰도 계산.<br>
             <span class="text-sm text-gray-500">* 선수-시즌별 첫 N개 표본을 홀·짝으로 나눠 상관을 구하고 Spearman-Brown으로 보정했습니다.</span><br>
             <span class="text-sm text-gray-500">* 상관계수(Correlation) <strong class="text-primary">0.7 이상</strong>이면 신뢰할 수 있는 구간으로 간주합니다.</span>
         </p>
@@ -58,7 +58,7 @@
             </h3>
             <ul class="list-disc list-inside text-sm text-gray-700 dark:text-gray-300 space-y-1">
                 <li><strong>Contact%:</strong> 스윙 약 100개면 선수의 성향 파악 가능</li>
-                <li><strong>K% (삼진율):</strong> 타자 약 120 타석, 투수 약 140 타석</li>
+                <li><strong>K% (삼진율):</strong> 타자 약 120 타석, 투수 약 145 타석</li>
                 <li><strong>GB% (땅볼 비율):</strong> 타자 타구 약 150개, 투수 타구 약 110개</li>
             </ul>
         </div>
@@ -67,12 +67,87 @@
                 🐢 느리게 안정화되는 스탯 (Slow Stabilizers)
             </h3>
             <ul class="list-disc list-inside text-sm text-gray-700 dark:text-gray-300 space-y-1">
-                <li><strong>AVG (타율):</strong> 600 타수에서도 신뢰도 0.53 (한 시즌 데이터로도 부족함)</li>
-                <li><strong>OBP, SLG:</strong> 타율보다는 빠르지만 600에서도 0.64~0.66</li>
+                <li><strong>AVG (타율):</strong> 600 타수에서도 신뢰도 0.56 (한 시즌 데이터로도 부족함)</li>
+                <li><strong>OBP, SLG:</strong> 타율보다는 빠르지만 600에서도 0.63~0.67</li>
                 <li><strong>투수 HR/PA (피홈런율):</strong> 600 타석에서도 0.32, 한 시즌 기록으로는 판단하기 어려움</li>
             </ul>
         </div>
     </div>
+    <div id="regressionSection" class="hidden bg-white dark:bg-cardDark rounded-2xl p-6 shadow-sm border border-gray-200 dark:border-gray-700 space-y-5">
+        <div>
+            <h2 class="text-xl font-bold text-gray-900 dark:text-white">평균 회귀 계산기 (Regression to the Mean)</h2>
+            <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">
+                표본이 적을수록 기록은 운의 영향을 크게 받습니다. 표본 N개의 기록은 <strong>N / (N + M)</strong> 만큼만 믿고
+                나머지는 리그 평균으로 채운 값이 실력에 더 가깝습니다. M은 위 신뢰도 곡선이 0.5가 되는 표본 수입니다.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="space-y-1">
+                <label for="regCategory" class="block text-xs font-semibold text-gray-600 dark:text-gray-300">대상</label>
+                <select id="regCategory" class="w-full bg-white dark:bg-darkBg text-gray-900 dark:text-white border border-gray-300 dark:border-gray-600 rounded-lg py-2 px-3 text-sm">
+                    <option value="Offense">타자 (Offense)</option>
+                    <option value="Pitching">투수 (Pitching)</option>
+                </select>
+            </div>
+            <div class="space-y-1">
+                <label for="regStat" class="block text-xs font-semibold text-gray-600 dark:text-gray-300">스탯</label>
+                <select id="regStat" class="w-full bg-white dark:bg-darkBg text-gray-900 dark:text-white border border-gray-300 dark:border-gray-600 rounded-lg py-2 px-3 text-sm"></select>
+            </div>
+            <div class="space-y-1">
+                <label for="regObserved" class="block text-xs font-semibold text-gray-600 dark:text-gray-300">관측값 (소수, 예: 0.350)</label>
+                <input id="regObserved" type="number" step="0.001" min="0" class="w-full bg-white dark:bg-darkBg text-gray-900 dark:text-white border border-gray-300 dark:border-gray-600 rounded-lg py-2 px-3 text-sm">
+            </div>
+            <div class="space-y-1">
+                <label for="regSample" class="block text-xs font-semibold text-gray-600 dark:text-gray-300">표본 수 (<span id="regUnit"></span>)</label>
+                <input id="regSample" type="number" step="1" min="0" value="100" class="w-full bg-white dark:bg-darkBg text-gray-900 dark:text-white border border-gray-300 dark:border-gray-600 rounded-lg py-2 px-3 text-sm">
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+            <div class="bg-blue-50 dark:bg-blue-900/20 rounded-xl p-4">
+                <div class="text-xs text-gray-500 dark:text-gray-400">실력 추정치</div>
+                <div id="regEstimate" class="text-2xl font-bold text-primary">-</div>
+            </div>
+            <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-4">
+                <div class="text-xs text-gray-500 dark:text-gray-400">관측값 반영 비율</div>
+                <div id="regWeight" class="text-2xl font-bold text-gray-900 dark:text-white">-</div>
+            </div>
+            <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-4">
+                <div class="text-xs text-gray-500 dark:text-gray-400">리그 평균 (<span id="regMeanSeason"></span>)</div>
+                <div id="regMean" class="text-2xl font-bold text-gray-900 dark:text-white">-</div>
+            </div>
+            <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-4">
+                <div class="text-xs text-gray-500 dark:text-gray-400">회귀 상수 M</div>
+                <div id="regM" class="text-2xl font-bold text-gray-900 dark:text-white">-</div>
+            </div>
+        </div>
+
+        <div>
+            <h3 class="text-lg font-bold text-gray-900 dark:text-white">검증: 전반기 기록으로 후반기 예측하기</h3>
+            <p id="regValidationNote" class="text-sm text-gray-600 dark:text-gray-400 mt-1 mb-3"></p>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-right">
+                    <thead>
+                        <tr class="text-xs text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-gray-700">
+                            <th class="py-2 text-left">스탯</th>
+                            <th class="py-2">M</th>
+                            <th class="py-2">선수-시즌 수</th>
+                            <th class="py-2">전반기 그대로</th>
+                            <th class="py-2">리그 평균만</th>
+                            <th class="py-2">평균 회귀</th>
+                            <th class="py-2">오차 감소</th>
+                        </tr>
+                    </thead>
+                    <tbody id="regValidationBody" class="text-gray-800 dark:text-gray-200"></tbody>
+                </table>
+            </div>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">
+                * 숫자는 후반기 실제 기록과의 오차(RMSE)이며 작을수록 좋습니다. '오차 감소'는 전반기 기록을 그대로 쓸 때 대비입니다.
+            </p>
+        </div>
+    </div>
+
     <p class="text-xs text-gray-500 dark:text-gray-400">
         * 널리 인용되는 Carleton(2012)의 값(K% 60 타석, BB% 120 타석)보다 약 2배 늦게 도달합니다. 여기서는 단일 시즌 안에서 선수별 첫 N개 표본만 사용했고, 추정 방법과 대상 시즌이 달라 직접 비교는 어렵습니다.
     </p>
@@ -284,5 +359,79 @@
         renderStatToggles('Offense');
     });
 
+</script>
+
+<script>
+    // --------------------------------------------
+    // 평균 회귀 계산기 + 전반기 -> 후반기 예측 검증 표
+    // --------------------------------------------
+    const regression = JSON.parse('{{ regression_data|default:"null"|escapejs }}');
+
+    if (regression) {
+        const regCategory = document.getElementById('regCategory');
+        const regStat = document.getElementById('regStat');
+        const regObserved = document.getElementById('regObserved');
+        const regSample = document.getElementById('regSample');
+
+        // 실력 추정치 = 관측값 x N/(N+M) + 리그 평균 x M/(N+M)
+        function calculateEstimate() {
+            const stat = regression.stats[regCategory.value][regStat.value];
+            const observed = parseFloat(regObserved.value);
+            const n = parseFloat(regSample.value);
+
+            document.getElementById('regUnit').innerText = stat.unit;
+            document.getElementById('regMean').innerText = stat.league_mean.toFixed(3);
+            document.getElementById('regM').innerText = `${stat.m} ${stat.unit}`;
+
+            const valid = !isNaN(observed) && !isNaN(n) && n >= 0;
+            const weight = valid ? n / (n + stat.m) : null;
+            document.getElementById('regEstimate').innerText =
+                valid ? (weight * observed + (1 - weight) * stat.league_mean).toFixed(3) : '-';
+            document.getElementById('regWeight').innerText = valid ? `${(weight * 100).toFixed(0)}%` : '-';
+        }
+
+        function renderRegression() {
+            const stats = regression.stats[regCategory.value];
+
+            regStat.innerHTML = Object.keys(stats).map(name => `<option value="${name}">${name}</option>`).join('');
+
+            document.getElementById('regValidationBody').innerHTML = Object.entries(stats).map(([name, s]) => {
+                const gain = (1 - s.rmse_regressed / s.rmse_raw) * 100;
+                return `<tr class="border-b border-gray-100 dark:border-gray-800">
+                    <td class="py-2 text-left font-medium">${name}</td>
+                    <td class="py-2">${s.m}</td>
+                    <td class="py-2">${s.players.toLocaleString()}</td>
+                    <td class="py-2">${s.rmse_raw.toFixed(4)}</td>
+                    <td class="py-2">${s.rmse_league.toFixed(4)}</td>
+                    <td class="py-2 font-bold text-primary">${s.rmse_regressed.toFixed(4)}</td>
+                    <td class="py-2">${gain.toFixed(0)}%</td>
+                </tr>`;
+            }).join('');
+
+            onStatChange();
+        }
+
+        // 스탯을 바꾸면 관측값 칸을 그 스탯의 리그 평균으로 채워 예시로 보여준다
+        function onStatChange() {
+            regObserved.value = regression.stats[regCategory.value][regStat.value].league_mean.toFixed(3);
+            calculateEstimate();
+        }
+
+        const all = Object.values(regression.stats).flatMap(category => Object.values(category));
+        const better = all.filter(s => s.rmse_regressed < s.rmse_raw && s.rmse_regressed < s.rmse_league).length;
+        document.getElementById('regValidationNote').innerText =
+            `${regression.seasons[0]}-${regression.seasons[1]} 시즌에서 전반기·후반기 표본이 각각 ${regression.min_half_sample}개 이상인 선수-시즌을 대상으로, `
+            + `전반기 기록으로 후반기 기록을 예측했습니다. ${all.length}개 스탯 중 ${better}개에서 평균 회귀 값이 `
+            + `'전반기 기록 그대로'와 '리그 평균만' 두 방법보다 모두 정확했습니다.`;
+        document.getElementById('regMeanSeason').innerText = regression.league_mean_season;
+
+        regCategory.addEventListener('change', renderRegression);
+        regStat.addEventListener('change', onStatChange);
+        regObserved.addEventListener('input', calculateEstimate);
+        regSample.addEventListener('input', calculateEstimate);
+
+        document.getElementById('regressionSection').classList.remove('hidden');
+        renderRegression();
+    }
 </script>
 {% endblock %}

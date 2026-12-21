@@ -25,13 +25,17 @@ simulation/data/
 
 # Analysis 앱 데이터
 # RP_stats, Strong_2nd 관련 CSV 파일들을 무시.
-analysis/data/
+analysis/data/*
+# 스크립트가 만드는 작은 결과 파일은 추적 (배포 서버가 git pull만으로 받을 수 있게)
+!analysis/data/strong_second_data.json
+!analysis/data/pitcher_meta_matrix.json
 
 # D.S에서 또 무거운 것들
 data_science/*.json
 data_science/*.csv
 # 안정화 분석 결과는 직접 계산한 작은 파일이라 추적 (샘플 사이즈 페이지가 읽음)
 !data_science/stabilization_results_v2.csv
+!data_science/regression_results.json
 data_science/*.xlsx
 
 
